@@ -1,0 +1,215 @@
+TAP version 13
+# Subtest: budget bounds full request, preserves latest prompt and selects sources
+ok 1 - budget bounds full request, preserves latest prompt and selects sources
+  ---
+  duration_ms: 2.38933
+  type: 'test'
+  ...
+# Subtest: continuation retains original question and stopping point
+ok 2 - continuation retains original question and stopping point
+  ---
+  duration_ms: 0.387612
+  type: 'test'
+  ...
+# Subtest: length triggers continuation, retries 413 and 429 with smaller budget and preserves visible answer
+ok 3 - length triggers continuation, retries 413 and 429 with smaller budget and preserves visible answer
+  ---
+  duration_ms: 44.498801
+  type: 'test'
+  ...
+# Subtest: continuation stops after four segments
+ok 4 - continuation stops after four segments
+  ---
+  duration_ms: 9.502508
+  type: 'test'
+  ...
+# Subtest: daily quota failure is not retried
+ok 5 - daily quota failure is not retried
+  ---
+  duration_ms: 4.211007
+  type: 'test'
+  ...
+# Subtest: classifies by folder, filename and content; exam scope retrieves relevant categories
+ok 6 - classifies by folder, filename and content; exam scope retrieves relevant categories
+  ---
+  duration_ms: 5.293753
+  type: 'test'
+  ...
+# Subtest: semantic matching retrieves synonyms without exact keyword overlap
+ok 7 - semantic matching retrieves synonyms without exact keyword overlap
+  ---
+  duration_ms: 0.547673
+  type: 'test'
+  ...
+# Subtest: follow-up inherits recent topic; new topic does not inherit unrelated queries
+ok 8 - follow-up inherits recent topic; new topic does not inherit unrelated queries
+  ---
+  duration_ms: 0.204758
+  type: 'test'
+  ...
+# Subtest: local vectors are persisted, reused and removed with resources
+ok 9 - local vectors are persisted, reused and removed with resources
+  ---
+  duration_ms: 12.042384
+  type: 'test'
+  ...
+# Local semantic indexing unavailable; using keyword retrieval: simulated offline
+# Subtest: unavailable semantic runtime retains keyword search
+ok 10 - unavailable semantic runtime retains keyword search
+  ---
+  duration_ms: 10.082435
+  type: 'test'
+  ...
+# Subtest: context budget includes different resource categories, preserving generation budget
+ok 11 - context budget includes different resource categories, preserving generation budget
+  ---
+  duration_ms: 1.605012
+  type: 'test'
+  ...
+# Subtest: screenshot regression: both comparison topics represented, unrelated Rankine page excluded
+ok 12 - screenshot regression: both comparison topics represented, unrelated Rankine page excluded
+  ---
+  duration_ms: 6.119604
+  type: 'test'
+  ...
+# Subtest: multi-topic question independent retrieval covers three named cycles
+ok 13 - multi-topic question independent retrieval covers three named cycles
+  ---
+  duration_ms: 1.983139
+  type: 'test'
+  ...
+# Subtest: vs, contrast, compare-with query variants separate named topics
+ok 14 - vs, contrast, compare-with query variants separate named topics
+  ---
+  duration_ms: 0.268394
+  type: 'test'
+  ...
+# Subtest: retrieved comparison evidence survives the real teaching prompt and token budgeting
+ok 15 - retrieved comparison evidence survives the real teaching prompt and token budgeting
+  ---
+  duration_ms: 0.974955
+  type: 'test'
+  ...
+# Subtest: textbook abbreviations and topic-wise lecture material classified correctly
+ok 16 - textbook abbreviations and topic-wise lecture material classified correctly
+  ---
+  duration_ms: 0.165679
+  type: 'test'
+  ...
+# Subtest: simple conceptual doubt avoids exam report; direct follow-up retains topic without repeat report
+ok 17 - simple conceptual doubt avoids exam report; direct follow-up retains topic without repeat report
+  ---
+  duration_ms: 0.389625
+  type: 'test'
+  ...
+# Subtest: whole-module historical share deduplicates shared question marks
+ok 18 - whole-module historical share deduplicates shared question marks
+  ---
+  duration_ms: 3.975173
+  type: 'test'
+  ...
+# Subtest: unreconciled totals never display a fabricated overall percentage
+ok 19 - unreconciled totals never display a fabricated overall percentage
+  ---
+  duration_ms: 0.626391
+  type: 'test'
+  ...
+# Subtest: different exam types never combine into expected weightage
+ok 20 - different exam types never combine into expected weightage
+  ---
+  duration_ms: 0.708094
+  type: 'test'
+  ...
+# Subtest: four importance tiers come from disclosed paper occurrence thresholds
+ok 21 - four importance tiers come from disclosed paper occurrence thresholds
+  ---
+  duration_ms: 2.532965
+  type: 'test'
+  ...
+# Subtest: local arithmetic checks numerical errors from the old Otto example, beam and Laplace formulas
+ok 22 - local arithmetic checks numerical errors from the old Otto example, beam and Laplace formulas
+  ---
+  duration_ms: 0.701714
+  type: 'test'
+  ...
+# Subtest: persists multiple courses, deduplicates, retrieves only matching course, deletes files
+ok 23 - persists multiple courses, deduplicates, retrieves only matching course, deletes files
+  ---
+  duration_ms: 50.075715
+  type: 'test'
+  ...
+# Subtest: Office XML text extraction preserves paragraphs and decodes entities
+ok 24 - Office XML text extraction preserves paragraphs and decodes entities
+  ---
+  duration_ms: 0.50577
+  type: 'test'
+  ...
+# Subtest: resource API uploads and sends retrieved excerpts to mocked Groq; streams source IDs
+ok 25 - resource API uploads and sends retrieved excerpts to mocked Groq; streams source IDs
+  ---
+  duration_ms: 101.240156
+  type: 'test'
+  ...
+# Subtest: DOCX and PPTX imports via installed parser
+ok 26 - DOCX and PPTX imports via installed parser
+  ---
+  duration_ms: 14.90796
+  type: 'test'
+  ...
+# Subtest: PDF page extraction via installed parser
+ok 27 - PDF page extraction via installed parser
+  ---
+  duration_ms: 20.022934
+  type: 'test'
+  ...
+# Subtest: renders shell, keeps secrets private, and streams visible content only
+ok 28 - renders shell, keeps secrets private, and streams visible content only
+  ---
+  duration_ms: 72.288646
+  type: 'test'
+  ...
+# Subtest: rejects missing keys and foreign origins
+ok 29 - rejects missing keys and foreign origins
+  ---
+  duration_ms: 18.271684
+  type: 'test'
+  ...
+# Subtest: handles upstream quota errors and invalid models
+ok 30 - handles upstream quota errors and invalid models
+  ---
+  duration_ms: 8.782711
+  type: 'test'
+  ...
+# Subtest: whole-paper analysis ranks module topics by detected marks, excludes other exam types and solutions
+ok 31 - whole-paper analysis ranks module topics by detected marks, excludes other exam types and solutions
+  ---
+  duration_ms: 9.620535
+  type: 'test'
+  ...
+# Subtest: missing marks and unknown topic are not zero weightage; exact exam selection is conservative
+ok 32 - missing marks and unknown topic are not zero weightage; exact exam selection is conservative
+  ---
+  duration_ms: 1.13828
+  type: 'test'
+  ...
+# Subtest: calculator corrects earlier Otto example and safely evaluates operations
+ok 33 - calculator corrects earlier Otto example and safely evaluates operations
+  ---
+  duration_ms: 1.16449
+  type: 'test'
+  ...
+# Subtest: streamed calculator call is assembled and local results sent to model before solution
+ok 34 - streamed calculator call is assembled and local results sent to model before solution
+  ---
+  duration_ms: 62.260572
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 345.803279

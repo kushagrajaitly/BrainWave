@@ -15,11 +15,20 @@ async function extract(name,buffer){
  if(['.txt','.md','.csv'].includes(ext))return [{label:'Text',text:buffer.toString('utf8')}];
  if(ext==='.pdf'){
   if(!buffer.subarray(0,1024).includes(Buffer.from('%PDF-')))fail('Not a valid PDF file.');
-  const {PDFParse}=require('pdf-parse'); const parser=new PDFParse({data:new Uint8Array(buffer)});
+  let PDFParse;try{({PDFParse}=require('pdf-parse'));}catch(e){
+   if(e.code!=='MODULE_NOT_FOUND')throw e;
+   // Optional offline fallback when Poppler is installed; Windows normally uses pdf-parse.
+   const {execFile}=require('node:child_process');const {promisify}=require('node:util');
+   const tmp=await fs.mkdtemp(path.join(require('node:os').tmpdir(),'bw-pdf-'));try{
+    const file=path.join(tmp,'input.pdf');await fs.writeFile(file,buffer);
+    const {stdout}=await promisify(execFile)('pdftotext',['-layout',file,'-'],{timeout:60000,maxBuffer:64*1024*1024});
+    const pages=stdout.split('\f');if(pages.at(-1)==='')pages.pop();return pages.map((text,i)=>({label:`Page ${i+1}`,text}));
+   }finally{await fs.rm(tmp,{recursive:true,force:true});}
+  }const parser=new PDFParse({data:new Uint8Array(buffer)});
   try{const result=await parser.getText();return result.pages.map((p,i)=>({label:`Page ${p.num||i+1}`,text:p.text}));}finally{await parser.destroy();}
  }
  if(ext==='.docx'||ext==='.pptx'){
-  const JSZip=require('jszip');const zip=await JSZip.loadAsync(buffer);
+  const JSZip=require('./vendor/jszip.js');const zip=await JSZip.loadAsync(buffer);
   if(ext==='.docx'){const item=zip.file('word/document.xml');if(!item)fail('Invalid DOCX document.');return [{label:'Document',text:extractXml(await item.async('string'),'w')}];}
   const slides=Object.keys(zip.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>Number(a.match(/(\d+)\.xml$/)[1])-Number(b.match(/(\d+)\.xml$/)[1]));
   if(!slides.length)fail('No slides found.');

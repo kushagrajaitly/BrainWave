@@ -1,0 +1,667 @@
+[
+  {
+    "name": "Minimal centered homepage",
+    "group": "Workflow",
+    "status": "PASS"
+  },
+  {
+    "name": "Create named course",
+    "group": "Workflow",
+    "status": "PASS"
+  },
+  {
+    "name": "Bulk upload 10 mixed PDF DOCX PPTX TXT MD CSV resources",
+    "group": "Uploads",
+    "status": "PASS"
+  },
+  {
+    "name": "Resource categories include textbook handout paper solution lecture",
+    "group": "Uploads",
+    "status": "PASS"
+  },
+  {
+    "name": "Duplicate resource is not added again",
+    "group": "Uploads",
+    "status": "PASS"
+  },
+  {
+    "name": "Duplicate count shown",
+    "group": "Uploads",
+    "status": "PASS"
+  },
+  {
+    "name": "Exam lesson: weightage, tables, fraction, diagrams, graph, simulation, practice",
+    "group": "Workflow",
+    "status": "PASS"
+  },
+  {
+    "name": "Otto efficiency slider recomputes without any API request",
+    "group": "Interactions",
+    "status": "PASS"
+  },
+  {
+    "name": "Guided numerical: wrong/correct choices, wrong/correct mass, completion, restart",
+    "group": "Interactions",
+    "status": "PASS"
+  },
+  {
+    "name": "Comparison retrieves separate Ericsson and Diesel textbook pages; no unwanted weightage",
+    "group": "Retrieval",
+    "status": "PASS"
+  },
+  {
+    "name": "Follow-up preserves chat history and retrieves previous topic",
+    "group": "Workflow",
+    "status": "PASS"
+  },
+  {
+    "name": "Tool call executes actual local mass calculation",
+    "group": "Numerical",
+    "status": "PASS"
+  },
+  {
+    "name": "Malformed visual and unsafe HTML/TeX do not break next text",
+    "group": "Security",
+    "status": "PASS"
+  },
+  {
+    "name": "Create independent second course",
+    "group": "Workflow",
+    "status": "PASS"
+  },
+  {
+    "name": "Upload second course in multiple formats",
+    "group": "Uploads",
+    "status": "PASS"
+  },
+  {
+    "name": "Explain beam bending with correct source and visual",
+    "group": "Retrieval",
+    "status": "PASS"
+  },
+  {
+    "name": "Teach stress strain with correct source and visual",
+    "group": "Retrieval",
+    "status": "PASS"
+  },
+  {
+    "name": "Explain working memory psychology with correct source and visual",
+    "group": "Retrieval",
+    "status": "PASS"
+  },
+  {
+    "name": "Teach Laplace transform with correct source and visual",
+    "group": "Retrieval",
+    "status": "PASS"
+  },
+  {
+    "name": "Whole folder with nested subfolders and paths",
+    "group": "Uploads",
+    "status": "PASS"
+  },
+  {
+    "name": "Empty and corrupted documents fail without changing index",
+    "group": "Uploads",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 1: \\frac{pV}{RT}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 2: \\frac{1}{1+\\frac{a}{b}}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 3: x^{n+1}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 4: v_{\\max}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 5: \\sqrt{x^2+y^2}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 6: \\sqrt[3]{27}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 7: \\int_0^\\infty e^{-st}dt",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 8: \\sum_{k=1}^{n}k^2",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 9: \\lim_{x\\to0}\\frac{\\sin x}{x}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 10: \\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 11: \\begin{aligned}a&=b+c\\\\d&=e-f\\end{aligned}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 12: \\begin{cases}x^2&x>0\\\\0&x\\le0\\end{cases}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 13: \\boxed{\\eta=1-r^{1-\\gamma}}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 14: \\vec{F}=m\\vec{a}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 15: \\dot{m}=\\rho A v",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 16: \\frac{\\partial u}{\\partial x}+\\frac{\\partial v}{\\partial y}=0",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 17: \\mathcal{L}\\{f(t)\\}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 18: \\oint_C\\vec{F}\\cdot d\\vec{r}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 19: 10^{-4}\\,\\text{kg}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 20: \\frac{\\sigma}{E}=\\varepsilon",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 21: \\binom{n}{k}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 22: \\frac{d^2y}{dx^2}+\\omega^2 y=0",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 23: \\log_{10}(100)",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 24: \\mathbf{A}^{-1}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 25: \\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 26: \\alpha+\\beta\\ge\\theta",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 27: \\overline{x}=\\frac{1}{n}\\sum x_i",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 28: \\nabla\\cdot\\vec{v}=0",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 29: \\underbrace{a+b}_{\\text{sum}}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Equation 30: \\mathrm{Re}=\\frac{\\rho VD}{\\mu}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Reject unsafe/malformed \\href{https://evil.invalid}{click}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Reject unsafe/malformed \\require{html}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Reject unsafe/malformed \\frac{a}{",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Reject unsafe/malformed \\includegraphics{file:///x}",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Reject unsafe/malformed \\newcommand{\\x}{\\x}\\x",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Heading",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Bold",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Italic",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Numbered list",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Bullet list",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Quote",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Code fence",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Inline code",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Table aligned",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "No outer pipes",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Escaped pipe",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Inline math table",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Table Unicode",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Dollar display",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Latex fenced",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Wide table scrolls within a phone viewport",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "linear",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "parabola",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "sinusoid",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "exponential",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "logarithm",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "reciprocal discontinuity",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "square root domain",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "constant function",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "explicit points",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "vertical segment",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "closed cycle",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "multi series",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "annotations",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "fixed axes",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "gap points",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "reverse domain rejected",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "unknown variable rejected",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "division by zero rejected",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "too few points rejected",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "bad series rejected",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "axis inverted rejected",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "process flow",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "circle nodes",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "ellipse node",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "line primitive",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "cylinder piston",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "crystal circles",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "polygon",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "long node labels",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "missing edge node rejected",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "duplicate node rejected",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "unsupported primitive rejected",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "no nodes or shapes rejected",
+    "group": "Diagrams",
+    "status": "PASS"
+  },
+  {
+    "name": "quadratic slider result",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "inverse slider result",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "sine radians slider result",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "exponential slider result",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "Otto slider result",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "Hooke slider result",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "graph dependency slider result",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "reserved variable rejected",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "reversed range rejected",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "zero step rejected",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "Singular simulation result does not crash",
+    "group": "Simulations",
+    "status": "PASS"
+  },
+  {
+    "name": "numeric tolerance",
+    "group": "Guided practice",
+    "status": "PASS"
+  },
+  {
+    "name": "negative value",
+    "group": "Guided practice",
+    "status": "PASS"
+  },
+  {
+    "name": "zero value",
+    "group": "Guided practice",
+    "status": "PASS"
+  },
+  {
+    "name": "wrong answer",
+    "group": "Guided practice",
+    "status": "PASS"
+  },
+  {
+    "name": "empty answer",
+    "group": "Guided practice",
+    "status": "PASS"
+  },
+  {
+    "name": "Hint and solution reveal",
+    "group": "Guided practice",
+    "status": "PASS"
+  },
+  {
+    "name": "Invalid later answer key fails safely",
+    "group": "Guided practice",
+    "status": "PASS"
+  },
+  {
+    "name": "Invalid visual JSON gets readable fallback",
+    "group": "Security",
+    "status": "PASS"
+  },
+  {
+    "name": "Unclosed visual fence gets readable fallback",
+    "group": "Security",
+    "status": "PASS"
+  },
+  {
+    "name": "Unfinished stream avoids rendering incomplete visual",
+    "group": "Streaming",
+    "status": "PASS"
+  },
+  {
+    "name": "Formula inside a table with an absolute-value pipe",
+    "group": "Markdown",
+    "status": "PASS"
+  },
+  {
+    "name": "Visual JSON fence compatibility",
+    "group": "Graphs",
+    "status": "PASS"
+  },
+  {
+    "name": "Unclosed math preserves following heading",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "MathJax assistive MathML is visually hidden; one visible equation",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Math delimiters following prose",
+    "group": "Math rendering",
+    "status": "PASS"
+  },
+  {
+    "name": "Markdown HTML displayed as text, no script execution",
+    "group": "Security",
+    "status": "PASS"
+  },
+  {
+    "name": "No uncaught browser errors",
+    "group": "Browser",
+    "status": "PASS"
+  }
+]

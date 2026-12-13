@@ -6,6 +6,12 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+node -e "if(!(Number(process.versions.node.split('.')[0]) >= 22)) process.exit(1)"
+if errorlevel 1 (
+  echo BrainWave requires Node.js 22 or newer.
+  pause
+  exit /b 1
+)
 if not exist .env.local (
   copy .env.example .env.local >nul
   echo Paste your Groq key after GROQ_API_KEY=, save and close Notepad.
@@ -16,13 +22,6 @@ if not exist node_modules\pdf-parse\package.json (
   call npm install --no-audit --no-fund
   if errorlevel 1 (
     echo Dependency installation failed. Check your internet connection and retry.
-    pause
-    exit /b 1
-  )
-)
-if not exist node_modules\jszip\package.json (
-  call npm install --no-audit --no-fund
-  if errorlevel 1 (
     pause
     exit /b 1
   )
