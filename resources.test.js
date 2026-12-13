@@ -1,13 +1,13 @@
 'use strict';
 const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs/promises');const path=require('node:path');const os=require('node:os');const {createServer}=require('./server');const {createResourceStore,extractXml,extract}=require('./resources');
-async function withStore(fn){const root=await fs.mkdtemp(path.join(os.tmpdir(),'studychat-'));try{await fn(createResourceStore(root),root);}finally{await fs.rm(root,{recursive:true,force:true});}}
+async function withStore(fn){const root=await fs.mkdtemp(path.join(os.tmpdir(),'studychat-'));try{await fn(createResourceStore(root,{embedder:null}),root);}finally{await fs.rm(root,{recursive:true,force:true});}}
 test('persists multiple courses, deduplicates, retrieves only matching course, deletes files',()=>withStore(async(store,root)=>{
  const a=await store.create('Applied Thermodynamics'),b=await store.create('Materials Science');
  const first=await store.upload(a.id,'Otto lecture.txt',Buffer.from('Otto cycle: compression ratio determines ideal thermal efficiency. Constant volume heat addition.'));
  await store.upload(a.id,'Rankine.txt',Buffer.from('Steam turbine and condenser. Rankine cycle with feedwater pump.'));
  await store.upload(b.id,'Crystal.txt',Buffer.from('Otto cycle is not a crystal structure. Unique other course content.'));
  const dup=await store.upload(a.id,'copy.txt',Buffer.from('Otto cycle: compression ratio determines ideal thermal efficiency. Constant volume heat addition.'));assert.equal(dup.duplicate,true);
- const again=createResourceStore(root);const courses=await again.list();assert.equal(courses.length,2);assert.equal(courses.find(c=>c.id===a.id).files.length,2);
+ const again=createResourceStore(root,{embedder:null});const courses=await again.list();assert.equal(courses.length,2);assert.equal(courses.find(c=>c.id===a.id).files.length,2);
  const refs=await again.retrieve(a.id,[{role:'user',content:'Teach Otto compression ratio'}]);assert.equal(refs[0].name,'Otto lecture.txt');assert.ok(refs.every(r=>r.name!=='Crystal.txt'));
  assert.deepEqual(await again.retrieve(a.id,[{role:'user',content:'zebra'}]),[]);
  await again.remove(a.id,first.id);assert.equal((await again.docs(a.id)).length,1);
@@ -20,7 +20,7 @@ test('resource API uploads and sends retrieved excerpts to mocked Groq; streams 
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}`;
  try{const create=async(name)=>(await(await fetch(base+'/api/resources/course',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})})).json());const a=await create('Thermo'),b=await create('Other');const upload=async(c,name,text)=>fetch(base+`/api/resources/upload?course=${c.id}&name=${encodeURIComponent(name)}`,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:text});assert.equal((await upload(a,'handout.txt','Otto compression ratio is 8')).status,201);assert.equal((await upload(b,'other.txt','Otto Other course secret')).status,201);assert.equal(calls,0);
  const list=await(await fetch(base+'/api/resources')).json();assert.equal(list.courses.length,2);assert.equal(list.courses[0].files[0].chunks,undefined);
- const res=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',courseId:a.id,messages:[{role:'user',content:'Otto compression ratio'}]})});assert.equal(res.status,200);const events=(await res.text()).trim().split('\n').map(JSON.parse);assert.equal(events[0].type,'sources');assert.equal(events[0].sources[0].name,'handout.txt');assert.equal(events[1].text,'Answer [S1]');assert.equal(calls,1);
+ const res=await fetch(base+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',courseId:a.id,messages:[{role:'user',content:'Otto compression ratio'}]})});assert.equal(res.status,200);const events=(await res.text()).trim().split('\n').map(JSON.parse);assert.equal(events[0].type,'exam');assert.match(events[0].lines.join(' '),/No matching past papers/);assert.equal(events[1].type,'sources');assert.equal(events[1].sources[0].name,'handout.txt');assert.equal(events[2].text,'Answer [S1]');assert.equal(calls,1);
  assert.equal((await fetch(base+'/resources/course.json')).status,404);assert.equal((await fetch(base+'/api/resources',{headers:{Origin:'https://evil.example'}})).status,403);
  }finally{server.closeAllConnections();await new Promise(r=>server.close(r));}
 }));

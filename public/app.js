@@ -2,27 +2,28 @@
 const $=s=>document.querySelector(s);
 const list=$('#messages'),welcome=$('#welcome'),input=$('#prompt'),send=$('#send'),stop=$('#stop'),model=$('#model'),status=$('#status'),feedback=$('#feedback'),newChat=$('#new-chat');
 let history=[], controller=null, configured=false;
-const normalFeedback='Enter to send · Shift+Enter for a new line';
-function setBusy(busy){send.disabled=busy||!configured||(typeof resourceBusy!=='undefined'&&resourceBusy);stop.hidden=!busy;model.disabled=busy;newChat.disabled=busy;feedback.textContent=busy?'Generating response…':normalFeedback;if(typeof lockResources==='function')lockResources(busy);}
+const normalFeedback='';
+function setBusy(busy){send.disabled=busy||!configured||(typeof resourceBusy!=='undefined'&&resourceBusy);stop.hidden=!busy;model.disabled=busy;newChat.disabled=busy;feedback.textContent=busy?'Retrieving resources and generating response…':normalFeedback;if(typeof lockResources==='function')lockResources(busy);}
 function message(role,text=''){
-  welcome.hidden=true;const node=document.createElement('article');node.className='message '+role;
+  welcome.hidden=true;document.body.classList.remove('home');const node=document.createElement('article');node.className='message '+role;
   const label=document.createElement('div');label.className='role';label.textContent=role==='user'?'YOU':'AI TUTOR';
   const content=document.createElement('div');content.className='content';content.textContent=text;node.append(label,content);list.append(node);return {node,content};
 }
 function notice(node,text){const n=document.createElement('div');n.className='notice';n.textContent=text;node.append(n);}
 function scrollEnd(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});}
 function nearEnd(){return document.documentElement.scrollHeight-window.scrollY-window.innerHeight<240;}
-async function check(){try{const r=await fetch('/api/status');const d=await r.json();configured=d.configured;status.textContent=configured?'● API key configured · local session':'API key missing. Edit .env.local and refresh this page.';status.className=configured?'ready':'error';}catch{status.textContent='Local server unavailable. Open Start.bat again.';status.className='error';}setBusy(false);}
+async function check(){try{const r=await fetch('/api/status');const d=await r.json();configured=d.configured;status.textContent=configured?'● API key configured · local session':'API key missing. Edit .env.local and refresh this page.';status.className=configured?'ready':'error';status.hidden=configured;}catch{status.textContent='Local server unavailable. Open Start.bat again.';status.className='error';status.hidden=false;}setBusy(false);}
 async function submit(){
  const text=input.value.trim();if(!text||controller||!configured||resourceBusy)return;
  const requestMessages=[...history.slice(-20),{role:'user',content:text}];
+ panel.hidden=true;manage.setAttribute('aria-expanded','false');
  message('user',text);input.value='';const {node,content}=message('assistant');scrollEnd();
  controller=new AbortController();setBusy(true);let answer='',finished=false,reason=null;
  try{
   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:model.value,messages:requestMessages,courseId:coursesSelect.value}),signal:controller.signal});
   if(!response.ok){const data=await response.json();throw new Error(data.error||'Request failed.');}
   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='';
-  function event(line){if(!line.trim())return;const data=JSON.parse(line);if(data.type==='text'){const follow=nearEnd();answer+=data.text;content.textContent=answer;if(follow)scrollEnd();}else if(data.type==='status'){feedback.textContent=data.text;}else if(data.type==='sources'){node.querySelector('.sources')?.remove();const box=document.createElement('details');box.className='sources';const summary=document.createElement('summary');summary.textContent=data.sources.length?`Retrieved ${data.sources.length} source excerpts`:'No matching course excerpts';box.append(summary);for(const source of data.sources){const line=document.createElement('div');line.textContent=`[${source.id}] ${source.name} — ${source.location}`;box.append(line);}node.insertBefore(box,content);}else if(data.type==='done'){finished=true;reason=data.reason;}else if(data.type==='error')throw new Error(data.error);}
+  function event(line){if(!line.trim())return;const data=JSON.parse(line);if(data.type==='text'){const follow=nearEnd();answer+=data.text;content.textContent=answer;if(follow)scrollEnd();}else if(data.type==='status'){feedback.textContent=data.text;}else if(data.type==='exam'){const box=document.createElement('details');box.className='exam';box.open=true;const summary=document.createElement('summary');summary.textContent='Exam evidence & weightage';box.append(summary);for(const text of data.lines){const line=document.createElement('div');line.textContent=text;box.append(line);}node.insertBefore(box,content);}else if(data.type==='calculation'){let box=node.querySelector('.calculations');if(!box){box=document.createElement('details');box.className='calculations';const summary=document.createElement('summary');summary.textContent='Local calculation results';box.append(summary);node.insertBefore(box,content);}for(const result of data.results){const line=document.createElement('div');line.textContent=result.error?'Calculation error: '+result.error:result.results.map(r=>r.name+' = '+Number(r.value.toPrecision(9))).join(' · ');box.append(line);}}else if(data.type==='sources'){node.querySelector('.sources')?.remove();const box=document.createElement('details');box.className='sources';const summary=document.createElement('summary');summary.textContent=data.sources.length?`Retrieved ${data.sources.length} source excerpts (${data.sources[0].mode==='hybrid'?'hybrid':'keyword search'})`:'No matching course excerpts';box.append(summary);for(const source of data.sources){const line=document.createElement('div');line.textContent=`[${source.id}] ${source.name} — ${source.location}${source.category?` · ${source.category}`:""}`;box.append(line);}node.insertBefore(box,content);}else if(data.type==='done'){finished=true;reason=data.reason;}else if(data.type==='error')throw new Error(data.error);}
   while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});let i;while((i=buffer.indexOf('\n'))!==-1){event(buffer.slice(0,i));buffer=buffer.slice(i+1);}}
   buffer+=decoder.decode();if(buffer.trim())event(buffer);if(!finished)throw new Error('Response was interrupted.');if(!answer.trim())throw new Error('The model returned no visible text. Try a shorter question.');
   history=[...requestMessages,{role:'assistant',content:answer}];if(reason==='length')notice(node,'Automatic continuation reached its safety limit. Your partial answer is saved; type Continue to resume.');
@@ -34,7 +35,7 @@ async function submit(){
 $('#composer').addEventListener('submit',e=>{e.preventDefault();submit();});
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}});
 stop.addEventListener('click',()=>controller?.abort());
-function resetChat(){if(controller)return;history=[];list.querySelectorAll('.message').forEach(n=>n.remove());welcome.hidden=false;input.value='';input.focus();}
+function resetChat(){if(controller)return;history=[];list.querySelectorAll('.message').forEach(n=>n.remove());welcome.hidden=false;document.body.classList.add('home');input.value='';input.focus();}
 newChat.addEventListener('click',resetChat);
 document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;input.focus();}));
 check();

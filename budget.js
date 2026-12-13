@@ -13,14 +13,23 @@ function build({base,sourceIntro,sources,history,answer='',limit=7400}){
  // Leave more room for generation than for context whenever possible.
  const bare=total([system,last,...(continuation?[resume]:[])]);
  if(bare>limit-minimumOutput-100){const e=new Error('This question is too large for the current API request budget. Split the question into smaller parts.');e.status=413;throw e;}
- const inputCap=Math.min(limit-minimumOutput,Math.max(continuation?3300:2700, bare+(continuation?850:350)));
+ const inputCap=Math.min(limit-minimumOutput,Math.max(sources.length?(continuation?4000:3600):(continuation?3300:2700), bare+(continuation?850:350)));
  let remaining=inputCap-bare;
  const older=[];let resumed=[];
  if(continuation){const room=Math.min(1250,Math.max(100,Math.floor(remaining*.52)));resumed=[{role:'assistant',content:partial(answer,room)},resume];remaining-=cost(resumed[0]);}
  // Keep the latest full question intact; preserve a recent turn for follow-up intent.
  if(history.length>=3){const a=history.at(-2),u=history.at(-3);if(a.role==='assistant'&&u.role==='user'&&remaining>260){const room=Math.min(1050,Math.floor(remaining*.45));const uc=clip(u.content,Math.min(350,Math.floor(room*.33)));const ac=partial(a.content,Math.max(40,room-tokens(uc)-40));if(uc&&ac){older.unshift({role:'user',content:uc},{role:'assistant',content:ac});remaining-=total(older)-64;}}}
  const selected=[];
- for(const s of sources){const block=`\n\n[${s.id}] ${s.name} — ${s.location}\n${s.text}`;if(tokens(block)>remaining-50){if(remaining>180){const header=`\n\n[${s.id}] ${s.name} — ${s.location}\n`;const excerpt=clip(s.text,remaining-tokens(header)-50);if(excerpt){system.content+=header+excerpt;selected.push(s);}}break;}system.content+=block;selected.push(s);remaining-=tokens(block)+4;}
+ // Allocate space across the highest-ranked source types rather than allowing one long
+ // textbook excerpt to consume the entire course-context budget.
+ const priority=sources.slice(0,5);
+ for(let i=0;i<sources.length;i++){
+  const s=sources[i],header=`\n\n[${s.id}] ${s.name} — ${s.location}${s.category?' ('+s.category+')':''}\n`;
+  const share=i<priority.length?Math.floor((remaining-60)/Math.max(1,priority.length-i)):remaining-60;
+  const cap=share-tokens(header)-8;if(cap<70){if(i<priority.length)continue;break;}
+  const excerpt=clip(s.text,cap);if(!excerpt)continue;
+  system.content+=header+excerpt;selected.push({...s,text:excerpt});remaining-=tokens(header+excerpt)+4;
+ }
  if(sourceIntro&&!selected.length)system.content+='\nNo resource excerpts fit or matched this request. Do not make source-specific claims.';
  for(let i=history.length-2-older.length;i>=1;i-=2){const a=history[i],u=history[i-1];if(a.role!=='assistant'||u.role!=='user'||cost(a)+cost(u)>remaining-100)break;older.unshift(u,a);remaining-=cost(a)+cost(u);}
  const messages=[system,...older,last,...resumed];const estimatedInput=total(messages);const maxCompletion=Math.min(5500,limit-estimatedInput);if(maxCompletion<minimumOutput){const e=new Error('Not enough API budget to generate a useful answer. Shorten the question.');e.status=413;throw e;}
