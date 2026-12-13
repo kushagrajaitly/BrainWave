@@ -1,27 +1,27 @@
-# Study Chat v0.1
+# BrainWave v0.3 — API reliability
 
-A local, dependency-free Node.js chat prototype for testing Groq text responses. No hosting or npm install needed. Node.js 22 or newer is recommended.
+A local Groq-powered learning playground. This version retains course libraries, keyword retrieval and text streaming. It adds approximate token budgeting, bounded automatic continuation, smaller-context retries for HTTP 413 and bounded waits for short HTTP 429 rate limits.
 
 ## Windows quick start
-1. Install Node.js LTS from https://nodejs.org/ if you don't already have Node.js 22+.
-2. Extract the ZIP to a folder on your computer. Double-click `Start.bat` inside the extracted folder.
-3. On the first run Notepad opens `.env.local`. Paste your existing Groq API key immediately after `GROQ_API_KEY=`, save, and close Notepad. (If editing later, open this file directly.) Do not share this file or paste the key into chat.
-4. The browser opens at http://127.0.0.1:3000. Leave the terminal window running. Ctrl+C stops the server. If the browser does not open automatically, visit the address manually.
+1. Stop your previous version (close its terminal or press Ctrl+C). Extract the new ZIP into a separate folder. Do not run both versions on port 3000.
+2. Double-click `Start.bat`. If you prefer, copy the `.env.local` file from your previous version into the new folder before starting. Otherwise, Notepad opens and you can paste the existing key after `GROQ_API_KEY=`, save and close. Never share the key.
+3. First run installs the document parsing dependencies through npm; internet access is required. Leave the terminal open. The browser opens at http://127.0.0.1:3000. If it does not, open that address manually after the terminal says the server is running.
+4. Under Resources, enter a course name (for example Applied Thermodynamics) and click Create course. Click Add files (select multiple files) or Add whole folder (includes subfolders). Wait until the status shows which files were added and which were skipped or failed. Then ask a question with the course selected.
+5. To use a different course, create or select it in the dropdown. Switching courses resets chat to prevent mixing contexts. New chat resets conversation but preserves the selected course and files. Resources persist across restarts.
 
-Alternatively: copy `.env.example` to `.env.local`, add the key, then run `node server.js` from the project folder and open the address above.
+## Supported resources
+- Searchable PDFs (physical PDF page numbers), Word DOCX, PowerPoint PPTX (slide file number), plain TXT, MD, CSV. Up to 100 MB per file. Original files and extracted chunks are stored under `resources/` on your computer. Identical files in a course are deduplicated. Resource removal deletes the local copy and index.
+- Parsing is text-only: embedded diagrams, handwritten notes, images, scanned pages, Office equations and complex tables may be missed. Convert scanned material to searchable PDFs first. The resource list flags low-text sections; this is not an exhaustive scan detector. Old .doc/.ppt and ZIP are unsupported (extract or convert them first).
+- The server splits extracted text into overlapping excerpts, ranks them using keyword relevance (including recent user messages), and sends a bounded selection to Groq with the course name, instructions and recent chat. It does not use paid embeddings or send entire textbooks per message. It shows the sources retrieved for each response; the AI is instructed to cite them. These are retrieved excerpts, not a guarantee every source was consulted or that citations are correct. Broad tasks such as complete exam-weightage analysis can miss material. Ask specific questions and verify important answers.
+- Files are processed locally, but the selected excerpts and chat are transmitted to Groq for inference. Only import/share materials you have permission to use. No public hosting or accounts. Keep the server bound to localhost.
 
-## What works
-- Multi-turn text chat and streamed visible answer text.
-- GPT-OSS 120B (default) or GPT-OSS 20B, subject to Groq availability.
-- Stop generation and reset conversation. Conversation history is held in browser memory and is cleared on reload; incomplete turns are not included in follow-up context.
-- Edit `teaching-prompt.txt` to experiment with tutor behavior; changes are loaded on every request.
-- API key is read by the local server, never sent to the browser. The server listens on loopback only, not the public internet.
+## Models and quotas
+Both models are available subject to your Groq account. GPT-OSS 120B is the default for difficult reasoning, 20B is useful for faster/simple tasks. They are both text models. Free quotas still apply; a long context, answer or repeated follow-ups may exhaust them. In course mode, recent history and retrieved context are bounded to conserve quota. The model may forget older turns. Requests use an estimated 7,400-token combined budget, reserving up to 5,500 completion tokens (including reasoning). If Groq returns 413, up to two retries reduce that budget. Up to four response segments are generated automatically, with the original request and a bounded excerpt of the partial response included for continuity. Short retry-after quota waits are retried up to twice; permanent/daily quota failures stop. Token estimation is approximate; the provider limit is authoritative. Long prior messages and some resource excerpts may be omitted. Partial visible responses are retained for follow-ups. No live key is included; no paid billing is enabled by the app. Check your account's billing and limits.
 
-## GitHub
-Create a private repository from the extracted folder in GitHub Desktop, then commit the starter files. `.gitignore` excludes `.env.local` and resources. Verify that the key file is not staged before committing. If a key is exposed, revoke and replace it immediately. Do not upload textbooks or private academic resources without permission.
+## Customize and version control
+Edit `teaching-prompt.txt` to change the tutor instructions; they are read on every request. `resources/`, `.env.local` and `node_modules/` are ignored by Git. Use a private GitHub repo, commit code and prompts only, and confirm that credentials and copyrighted material are not staged. The generated package-lock.json can be committed after installation. To move your course library from v0.2, copy the entire local `resources/` directory from the old folder into this new folder before launch. Do not overwrite your original backup. Copy `.env.local` privately to reuse the existing key.
 
-## Limits
-This is deliberately text-only: no RAG, PDF uploads, rendered mathematics, illustrations, graphs, account system, or persistent chat history yet. Actual inference runs on Groq and requires internet access. The project does not enable paid billing; check your Groq account's quota and billing settings. Groq may charge for usage on paid accounts. Each new message resends conversation history, so long chats use more tokens. The completion cap is 4096 tokens including reasoning where applicable. The model selector can be used to compare responses and quotas; availability varies by account. The local status indicator only checks whether a key is configured, not whether Groq accepts it.
+## Test
+`npm test` runs mocked API/streaming tests, real text-resource persistence and retrieval tests, and parser smoke tests when dependencies are installed. The build environment could not reach npm to install the PDF/Office dependencies, so those parser tests were skipped there. No live Groq request or Windows installer run was performed. API retry/continuation tests simulate provider behavior. After installing dependencies on your laptop, run `npm test` from the project folder if you want to verify the parser smoke tests.
 
-## Testing
-Run `npm test` (or `node --test server.test.js`) for local mocked API tests. The mock verifies request/stream handling, not live model quality or account access. No real key is included. API documentation: https://console.groq.com/docs/text-chat
+This is still a plain-text prototype: no rendered mathematical notation, illustrations, OCR or interactive graphs yet.

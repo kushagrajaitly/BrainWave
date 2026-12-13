@@ -1,1 +1,1 @@
-{"name":"study-chat-prototype","version":"0.1.0","private":true,"scripts":{"start":"node server.js","test":"node --test server.test.js"},"engines":{"node":">=22"}}
+{"name":"brainwave-prototype","version":"0.3.0","private":true,"scripts":{"start":"node server.js","test":"node --test server.test.js resources.test.js budget.test.js"},"engines":{"node":">=22"},"dependencies":{"pdf-parse":"2.4.5","jszip":"3.10.1"}}
