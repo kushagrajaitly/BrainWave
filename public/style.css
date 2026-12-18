@@ -56,3 +56,32 @@ dialog button,#clarify,.complete{padding:7px 12px;border-radius:12px;font-size:1
 #status.error{color:#d7b58b}
 #resource-panel{z-index:6}
 @media(max-width:540px){.weight-card .weight-topic{grid-template-columns:1fr auto}.weight-card .weight-topic small{grid-column:1/-1}}
+.brand{position:absolute;top:18px;left:22px;font-size:19px}
+body:not(.home) main{padding-top:62px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.chips button,#clarify{border:1px solid #40655f;color:#abf0db;background:#162824;border-radius:24px;padding:9px 15px;font:14px system-ui}
+.chips button:hover{background:#25473f}.chips button:last-child{background:none;color:#b0bcc6;border-color:transparent}
+.chips input{accent-color:#86ebd0;width:min(200px,95%)}
+.sketch{max-width:590px;margin:24px auto}.sketch svg{width:100%;background:linear-gradient(155deg,#182737,#12191f);border-radius:16px}
+.sketch figcaption{color:#adc0cf;font-size:15px;line-height:1.5}
+#aside:not([hidden]){position:fixed;display:flex;flex-direction:column;inset:0 0 0 auto;width:min(410px,100vw);margin:0;box-sizing:border-box;background:#15191f;z-index:30;border-left:1px solid #303842;padding:20px;gap:15px}
+.sidehead{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:600}
+#exit{border:0;background:transparent;color:#c5cbd0;font-size:25px}
+#quote{margin:0;padding:0 12px;border-left:3px solid #79d9bf;max-height:22dvh;font-size:15px;overflow:auto}
+#reply{flex:1;overflow:auto;min-height:0;overflow-wrap:anywhere}
+#reply .content{font:16px/1.6 system-ui}
+.my-doubt{background:#28323a;padding:9px 16px;width:fit-content;max-width:85%;margin:18px 0 16px auto;border-radius:18px}
+#ask{display:flex;align-items:center;gap:8px;padding:8px}
+#doubt{min-width:0;resize:none;min-height:40px;line-height:1.5;font-size:16px}
+#ask button{border-radius:100%;background:#90e4c9;color:#0e2520;width:36px;height:36px;flex:none}
+#clarify{box-shadow:0 4px 16px #0007;z-index:40;touch-action:manipulation}
+.assistant [data-tex]{cursor:pointer}.assistant [data-tex]:hover{outline:1px solid #78c6b6;border-radius:5px}
+.assistant [data-tex] *{pointer-events:none}
+@media(min-width:960px){body.clarifying{padding-right:410px}}
+@media(max-width:959px){#aside:not([hidden]){top:28dvh;width:100%;border-radius:22px 22px 0 0;box-shadow:0 -8px 36px #0004}}
+.thinking{color:#91d7c1}
+#aside [data-tex]{max-width:100%;overflow-x:auto}
+#aside .math-block{padding:5px;background:transparent;border:0}
+#aside .content mjx-container[display=true],.message .content .math-block mjx-container[display=true]{background:none;border:0;padding:0}
+#quote p{margin:4px 0}
+#clarify[hidden]{display:none}

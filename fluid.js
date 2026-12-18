@@ -8,9 +8,9 @@ const paperMap={
  2024:[[2,0,12],[4,0,11],[5,0,11],[4,1,12],[6,2,11],[7,2,11],[8,1,11],[9,2,11]]
 };
 const rows=Object.entries(paperMap).flatMap(([year,a])=>a.map(([m,k,marks],i)=>({year,module:m,topic:labels[m][k],marks,q:i+1,page:i<(year==='2024'?3:4)?1:2,doc:catalog.find(d=>d.name==='ME-F212_Compre_'+year+'_Paper.pdf').hash})));
-const patterns=[null,/tensor|divergence|gradient and curl/i,/hydrostat|fluid statics|manomet|submerged gate|buoyan/i,/material derivative|reynolds transport|flow theorem/i,/control volume|angular momentum|linear momentum|jet.*vane|elbow/i,/couette|navier.stokes|differential relations|poiseuille/i,/similitude|dimensional analysis|buckingham|ship model|non.?dimensional/i,/rankine (oval|half)|potential flow|inviscid flow|rotating cylinder|bernoulli/i,/moody|pipe|duct flow|siphon|minor loss/i,/flat.plate|boundary.layer|immersed bod|displacement thickness|skin friction/i,/mach number|\bcompressible flow|shock wave/i];
+const patterns=[null,/tensor|divergence|gradient and curl/i,/buoy|archimedes|floating|submerged|pressure distribution|hydrostat|fluid statics|manomet|submerged gate|buoyan/i,/material derivative|reynolds transport|flow theorem/i,/jet impact|water jet|momentum equation|control volume|angular momentum|linear momentum|jet.*vane|elbow/i,/couette|navier.stokes|differential relations|poiseuille/i,/similitude|dimensional analysis|buckingham|ship model|non.?dimensional/i,/rankine (oval|half)|potential flow|inviscid flow|rotating cylinder|bernoulli/i,/moody|pipe|duct flow|siphon|minor loss/i,/flat.plate|boundary.layer|immersed bod|displacement thickness|skin friction/i,/mach number|\bcompressible flow|shock wave/i];
 function modules(t){
- const a=[...t.matchAll(/\bmodule\s*(10|[1-9])\b/gi)].map(x=>+x[1]);
+ const a=[...t.matchAll(/\b(?:module|mod)\s*[-:]?\s*0?(10|[1-9])\b/gi)].map(x=>+x[1]);
  const multi=t.match(/modules?\s+\d+(?:(?:\s*,\s*|\s+(?:and|&)\s+)(?:module\s*)?\d+)+/i);
  if(multi)a.push(...multi[0].match(/\d+/g).map(Number));
  return [...new Set(a.length?a:patterns.flatMap((r,i)=>r?.test(t)?[i]:[]))].filter(i=>names[i]).slice(0,3)

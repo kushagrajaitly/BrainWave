@@ -4,7 +4,7 @@ const NS='http://www.w3.org/2000/svg',palette=['#76b9ff','#7ee2b0','#ffcb77','#f
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n;};
 const svg=(tag,attrs={},text)=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=String(text);return n;};
 const txt=(v,n=160)=>typeof v==='string'?v.slice(0,n):'';
-const num=(v,lo=-1e12,hi=1e12)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<lo||v>hi)throw Error('Invalid numeric parameter');return v;};
+const num=(v,lo=-1e12,hi=1e12)=>{if(typeof v==='string'&&v.trim())v=Number(v);if(typeof v!=='number'||!Number.isFinite(v)||v<lo||v>hi)throw Error('Invalid numeric parameter');return v;};
 const arr=(v,max,min=1)=>{if(!Array.isArray(v)||v.length<min||v.length>max)throw Error('Invalid array length');return v;};
 const safeEval=(expr,vars)=>window.BWMath.evaluate(txt(expr,220),vars);
 const fmt=n=>!Number.isFinite(n)?'undefined':Math.abs(n)>=1e5||(n!==0&&Math.abs(n)<.001)?n.toExponential(3):Number(n.toPrecision(5)).toString();
@@ -55,7 +55,18 @@ window.BWVisual={render};
 
 const originalVisual=BWVisual.render;
 BWVisual.render=function(s){
- if(s?.type!=='plate')return originalVisual(s);
+ if(s?.type!=='plate'){
+ if(s?.type!=='practice')return originalVisual(s);
+ const steps=Array.isArray(s.steps)?s.steps:[];
+ for(const t of steps)if(t&&typeof t==='object')for(const k of ['answer','correct','tolerance'])if(typeof t[k]==='string'&&t[k].trim()&&Number.isFinite(+t[k]))t[k]=Number(t[k]);
+ const result=originalVisual(s);if(!result.classList.contains('visual-error'))return result;
+ const box=document.createElement('section');box.className='visual-card';
+ const line=(tag,text,parent=box)=>{const e=document.createElement(tag);e.textContent=text;parent.append(e);return e};
+ line('strong',s.title||'Practice');if(s.question)line('p',s.question);
+ for(const t of [...steps,s]){if(!t)continue;if(t.prompt)line('p',t.prompt);if(Array.isArray(t.choices))line('p',t.choices.join(' · '));for(const [k,l] of [['hint','Hint'],['solution','Show solution']])if(t[k]){const d=line('details','');line('summary',l,d);line('p',t[k],d)}}
+ if(!s.question&&!steps.some(t=>t?.prompt))line('p','Which principle applies here, and what units should the result have?');
+ return box;
+ }
  const box=document.createElement('figure');box.style.margin='20px 0';
  box.innerHTML=`<svg viewBox="0 0 580 216" role="img" aria-label="Boundary layer growing downstream along a flat plate" style="width:100%;font:16px system-ui" fill="#c3d6e8">
  <defs><marker id="flowArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#90d9f4"/></marker></defs>
