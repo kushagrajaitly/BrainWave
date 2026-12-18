@@ -52,3 +52,20 @@ function practice(s){const box=card(s,'Guided practice');box.append(rich(el('div
 function render(spec){try{if(!spec||typeof spec!=='object'||Array.isArray(spec))throw Error('Invalid visual');if(spec.type==='simulation')return simulation(spec);if(spec.type==='practice')return practice(spec);if(spec.type==='graph'||spec.type==='diagram'){const box=card(spec,spec.type==='graph'?'Scientific graph':'Concept diagram');box.append(spec.type==='graph'?graph(spec):diagram(spec));caption(box,spec);ask(box,()=>txt(spec.title)||spec.type);return box;}throw Error('Unsupported visual type');}catch(e){return el('div','visual-error',`Visual could not be displayed: ${txt(e.message,120)}. Ask BrainWave to regenerate it.`);}}
 window.BWVisual={render};
 })();
+
+const originalVisual=BWVisual.render;
+BWVisual.render=function(s){
+ if(s?.type!=='plate')return originalVisual(s);
+ const box=document.createElement('figure');box.style.margin='20px 0';
+ box.innerHTML=`<svg viewBox="0 0 580 216" role="img" aria-label="Boundary layer growing downstream along a flat plate" style="width:100%;font:16px system-ui" fill="#c3d6e8">
+ <defs><marker id="flowArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#90d9f4"/></marker></defs>
+ <path d="M45 169 Q45 103 529 52 V169Z" fill="#255c57" opacity=".6"/>
+ <path d="M45 169 Q45 103 529 52" fill="none" stroke="#83e9cb" stroke-dasharray="6 4" stroke-width="2"/>
+ <path d="M45 169H543" stroke="#e0e8eb" stroke-width="5"/>
+ <text x="40" y="26">Free stream · U</text><text x="332" y="39" fill="#83e9cb">Boundary layer edge</text>
+ <text x="43" y="199">Leading edge</text><text x="341" y="199">Distance x →</text>
+ <g stroke="#90d9f4" stroke-width="2" marker-end="url(#flowArrow)"><path d="M42 46h85"/><path d="M42 78h85"/><path d="M42 110h85"/>
+ ${[155,325].map((x,i)=>Array.from({length:7},(_,j)=>`<path d="M${x} ${160-j*17}h${80*Math.sin(Math.min(1,(9+j*17)/(62+i*32))*Math.PI/2)}"/>`).join('')).join('')}</g></svg>
+ <figcaption>Speed rises from zero at the surface toward U. The affected layer grows downstream. Schematic, not to scale.</figcaption>`;
+ return box;
+};

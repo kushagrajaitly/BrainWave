@@ -5,3 +5,54 @@
 /* Standalone MathJax SVG conversion also emits assistive MathML. Keep it accessible
    to screen readers but visually hidden, so every formula is drawn exactly once. */
 mjx-container{display:inline-block;position:relative;vertical-align:middle}mjx-container[display="true"]{display:block;text-align:center}mjx-container>svg{display:inline-block;overflow:visible}mjx-assistive-mml{position:absolute!important;clip:rect(1px,1px,1px,1px)!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;white-space:nowrap!important;padding:0!important;margin:-1px!important;border:0!important}
+body{background:#101319;color:#e1e6ed}
+body.home{background:radial-gradient(ellipse at 50% 39%,#182927,#101319 62%)}
+body.home h1{font-size:clamp(34px,5vw,58px);font-weight:550}
+body.home h1:before{content:"";display:block;margin:0 auto 30px;width:48px;height:48px;border-radius:99px;background:radial-gradient(circle at 50% 48%,#162321 54%,transparent 63%),conic-gradient(#397d78,#c7ffe6,#648fad,#397d78);box-shadow:0 0 40px #73ffca25}
+main{max-width:820px}
+.message .content{font:400 18px/1.72 system-ui,sans-serif;letter-spacing:-.012em}
+.message .content table,.message .content table :is(th,td){font-size:17px;line-height:1.5}
+.content table th{color:#9ae7ce;background:#1b302e}
+.content table td{background:transparent}
+.message .content p{margin:.86em 0}
+.content mjx-container[display=true]{background:#162724;border-left:2px solid #74dcbc;padding:15px;overflow-x:auto}
+footer{background:#101319ee;backdrop-filter:blur(14px);padding:6px 12px;border:0;z-index:4}
+#composer{display:flex;padding:5px 8px;align-items:center;border-radius:17px}
+#prompt{min-height:36px;flex:1;height:39px;font-size:16px}
+#feedback:not(:empty){position:absolute;bottom:100%;background:#172422;padding:6px 10px;border-radius:10px;left:8%}
+.controls{justify-content:center;font-size:12px;color:#b0bfcb;flex-wrap:wrap;gap:5px}
+.controls>*{font-size:12px!important;padding:4px 6px!important}
+body.home .controls{display:none}
+body:not(.home) .composer-stack{display:grid;grid-template-columns:1fr auto;align-items:center}
+#composer,#status{grid-column:1/-1}
+body:not(.home) #manage-resources{font-size:12px;padding:4px;background:transparent;border:0;min-height:26px;justify-content:start}
+body:not(.home) #resource-mini{display:none}
+body:not(.home) .resources{margin:0;min-width:0}
+#resource-button-label{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#resource-panel{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);width:min(94vw,780px);max-height:60dvh;overflow:auto;z-index:12;background:#171e28}
+.home footer{backdrop-filter:none}
+.home #resource-panel{position:relative;bottom:auto;left:auto;transform:none;width:100%;max-height:36vh}
+dialog{width:min(92vw,425px);max-height:85dvh;border:1px solid #344449;color:inherit;background:#161e26;padding:20px;border-radius:20px}
+dialog::backdrop{background:#050a11aa}
+dialog label{display:grid;gap:6px;margin:18px 0}
+dialog input{max-width:100%;accent-color:#9eeed8}
+dialog button,#clarify,.complete{padding:7px 12px;border-radius:12px;font-size:14px;color:#a4ebd8;background:#203835}
+#clarify{position:fixed;z-index:10}
+#clarify svg{vertical-align:middle}
+#aside{margin:auto 2vw auto auto}
+#quote{margin:12px 0;color:#a9b9c3;max-height:120px;overflow:auto}
+.weight-card{background:transparent;border:0;border-left:2px solid #80cdb5;padding:6px 16px;box-shadow:none}
+.weight-card .weight-overall{font-size:21px}
+.content details{margin:12px 0}
+.content summary{color:#a1dcce;cursor:pointer}
+@media(max-width:580px){body:not(.home) .composer-stack{grid-template-columns:minmax(0,1fr) auto}body:not(.home) #resource-button-label{display:none}.controls{gap:0}.controls>*{font-size:11px!important}#prompt{min-width:0}.content table{min-width:0}}
+@media(prefers-reduced-motion:no-preference){.message,.content>p:last-child{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:.35}to{opacity:1}}}
+.weight-card .weight-topic{padding:4px 0;grid-template-columns:1fr auto auto;line-height:1.35}
+.weight-card .weight-topic small{grid-column:auto}
+.weight-card details,.message .content .weight-card details{font-size:13px;margin:5px 0;color:#a4b5c4}
+.weight-card summary{cursor:pointer}
+.original img{display:block;width:100%;margin:10px auto;border-radius:8px}
+#status{font-size:12px;margin:0;text-align:center}
+#status.error{color:#d7b58b}
+#resource-panel{z-index:6}
+@media(max-width:540px){.weight-card .weight-topic{grid-template-columns:1fr auto}.weight-card .weight-topic small{grid-column:1/-1}}

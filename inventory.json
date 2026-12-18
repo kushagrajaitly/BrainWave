@@ -1,0 +1,793 @@
+[
+  {
+    "name": "ME-F212_Inventory_2026-12-18_Resource-Inventory.pdf",
+    "file": "ME-F212_Inventory_2026-12-18_Resource-Inventory.pdf",
+    "status": "excluded",
+    "hash": "026374f6fab4d08a2769c6e479dcf724db3a8666b0a01fd0d719158707f09f1d"
+  },
+  {
+    "name": "ME-F212_Handout_2023-24.pdf",
+    "file": "Course Handout/ME-F212_Handout_2023-24.pdf",
+    "status": "indexed",
+    "hash": "31e305e2b833dae0ada70391283a6d5bfcabad8640b30798004cea5f8be45b78",
+    "pages": 3,
+    "low": 0,
+    "chunks": 6
+  },
+  {
+    "name": "ME-F212_Handout_2024-25.pdf",
+    "file": "Course Handout/ME-F212_Handout_2024-25.pdf",
+    "status": "indexed",
+    "hash": "cb0e6e1a135c763fbd4a817ddf6525d4995bfaa67f03473f549328f22b64320e",
+    "pages": 3,
+    "low": 0,
+    "chunks": 6
+  },
+  {
+    "name": "ME-F212_Handout_2025-26.pdf",
+    "file": "Course Handout/ME-F212_Handout_2025-26.pdf",
+    "status": "indexed",
+    "hash": "50c6ed235562f019d2667756dbefa5551f06e9312f351e97d54fbfb5642b4864",
+    "pages": 4,
+    "low": 0,
+    "chunks": 7
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch2-Fluid-Statics.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch2-Fluid-Statics.pdf",
+    "status": "indexed",
+    "hash": "0e95121a948bc3eda2821b5646a9fd258f95384dca65f88a76a5b4ebc6c5b2b9",
+    "pages": 15,
+    "low": 0,
+    "chunks": 21
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch3-Integral-Relations-Control-Volume.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch3-Integral-Relations-Control-Volume.pdf",
+    "status": "indexed",
+    "hash": "c9b91a839599c066fba085ddb711007a6a0ff2201973d77c9eeeac3f9f05051e",
+    "pages": 15,
+    "low": 0,
+    "chunks": 21
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch3-SFEE-Lecture-Notes.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch3-SFEE-Lecture-Notes.pdf",
+    "status": "indexed",
+    "hash": "0b28d784a26089b9a242059f3e49a4460ee875d7c166091212321cf997e11a18",
+    "pages": 3,
+    "low": 0,
+    "chunks": 5
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch4-Differential-Relations-L1-2.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch4-Differential-Relations-L1-2.pdf",
+    "status": "indexed",
+    "hash": "0378c8699c59040fc3386f30e2cfe4512025425ecc340aca57ebef15fcd377f0",
+    "pages": 27,
+    "low": 0,
+    "chunks": 27
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch4-Differential-Relations-L3-4.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch4-Differential-Relations-L3-4.pdf",
+    "status": "indexed",
+    "hash": "36bac5eaa265c59c7ff2f287532c4d0d159604cb34f964437f53822a73613ef1",
+    "pages": 32,
+    "low": 0,
+    "chunks": 32
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch4-Differential-Relations-L5-6.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch4-Differential-Relations-L5-6.pdf",
+    "status": "indexed",
+    "hash": "5ef6611a07ef7b1b7732b89b827f7ff6df200ac1f14c31562e8a3e12ea24a068",
+    "pages": 10,
+    "low": 0,
+    "chunks": 11
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch5-Dimensional-Analysis-Similitude.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch5-Dimensional-Analysis-Similitude.pdf",
+    "status": "indexed",
+    "hash": "91b0d0278f41b2f516cab2778dab0911623cf7950071c6d5ad557b3471d965b5",
+    "pages": 10,
+    "low": 0,
+    "chunks": 14
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch6-Viscous-Flow-Overview.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch6-Viscous-Flow-Overview.pdf",
+    "status": "indexed",
+    "hash": "09a97f9d1f050fd2593c3d58cc84594e23ab3bc2ac839d41a76f794938d44eab",
+    "pages": 17,
+    "low": 0,
+    "chunks": 19
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch7-External-Flows-L1.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch7-External-Flows-L1.pdf",
+    "status": "indexed",
+    "hash": "eec01c90f5f5ab440d08257c96341fd7b8e0bb7c88ebb7acd2a98e02add6b8bb",
+    "pages": 7,
+    "low": 0,
+    "chunks": 11
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch7-External-Flows-L2-3.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch7-External-Flows-L2-3.pdf",
+    "status": "indexed",
+    "hash": "5acbe1333fd7f12b701a046178142a1231eabcdb5e0fd10373d55dfac4ca5106",
+    "pages": 10,
+    "low": 0,
+    "chunks": 14
+  },
+  {
+    "name": "ME-F212_Slides_2016_Ch8-Inviscid-Potential-Flows.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2016_Ch8-Inviscid-Potential-Flows.pdf",
+    "status": "indexed",
+    "hash": "4420cbabb8ef35fc196a876b0dc06cc1095d1a49327e1095484152a0641eadc3",
+    "pages": 42,
+    "low": 0,
+    "chunks": 42
+  },
+  {
+    "name": "ME-F212_Slides_2019_Ch6-Minor-Losses-Handout.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2019_Ch6-Minor-Losses-Handout.pdf",
+    "status": "indexed",
+    "hash": "4a10ea7e4bc80ade8c31dd7d706dc458bcc8ec1bee2bb334c285c6ebedfdef37",
+    "pages": 15,
+    "low": 0,
+    "chunks": 15
+  },
+  {
+    "name": "ME-F212_Slides_2021_Ch5-Dimensional-Analysis-Buckingham-Pi.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2021_Ch5-Dimensional-Analysis-Buckingham-Pi.pdf",
+    "status": "indexed",
+    "hash": "6d58db9b6f56acdd3873d2e13452aebb025391abfccf2e1d8a7dfafbfe6352df",
+    "pages": 35,
+    "low": 0,
+    "chunks": 35
+  },
+  {
+    "name": "ME-F212_Slides_2021_Ch5-Similitude-Worked-Problems.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2021_Ch5-Similitude-Worked-Problems.pdf",
+    "status": "indexed",
+    "hash": "e888ce29cabbc408ced74d4a423bad640a42be0074ff21432cffa335ed9cf323",
+    "pages": 11,
+    "low": 0,
+    "chunks": 11
+  },
+  {
+    "name": "ME-F212_Slides_2021_Ch6-Internal-Flow-Inside-Pipes.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2021_Ch6-Internal-Flow-Inside-Pipes.pdf",
+    "status": "indexed",
+    "hash": "cb659815b2781bb0b0714020a1d1b6e0c207d0e286fba3c661f9a9451ebed966",
+    "pages": 30,
+    "low": 0,
+    "chunks": 30
+  },
+  {
+    "name": "ME-F212_Slides_2021_Ch7-Boundary-Layers-Momentum-Integral.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2021_Ch7-Boundary-Layers-Momentum-Integral.pdf",
+    "status": "indexed",
+    "hash": "bad375cdee4036e4fc29393fd730b134599a61de18157debf88acb0937a38fe9",
+    "pages": 26,
+    "low": 0,
+    "chunks": 26
+  },
+  {
+    "name": "ME-F212_Slides_2021_Ch7-Boundary-Layers.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2021_Ch7-Boundary-Layers.pdf",
+    "status": "indexed",
+    "hash": "1e4349fb7dc2dc7549022c68fc1aabe74d66db7f95b4db616307b52ecd335e43",
+    "pages": 24,
+    "low": 0,
+    "chunks": 24
+  },
+  {
+    "name": "ME-F212_Slides_2022_Ch0-Mathematical-Prerequisites.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2022_Ch0-Mathematical-Prerequisites.pdf",
+    "status": "indexed",
+    "hash": "a71013ca17ba9078c88bd263bd83d73bb12f2ff681a183cad300873b9ad04c44",
+    "pages": 48,
+    "low": 0,
+    "chunks": 48
+  },
+  {
+    "name": "ME-F212_Slides_2022_Ch4-Differential-Relations.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2022_Ch4-Differential-Relations.pdf",
+    "status": "indexed",
+    "hash": "92f859c98442d3ed6aa9f19c0f85aec2d5fa11ba88d7f7be62d508f5922da13a",
+    "pages": 39,
+    "low": 0,
+    "chunks": 39
+  },
+  {
+    "name": "ME-F212_Slides_2022_Ch5-Dimensional-Analysis-Buckingham-Pi.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2022_Ch5-Dimensional-Analysis-Buckingham-Pi.pdf",
+    "status": "indexed",
+    "hash": "a3e6bf6d5caa8e6e5a2414e32ef7c837cc43bc35716c791cdc07109b085a33fe",
+    "pages": 41,
+    "low": 0,
+    "chunks": 41
+  },
+  {
+    "name": "ME-F212_Slides_2022_Ch8-Potential-Flows.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2022_Ch8-Potential-Flows.pdf",
+    "status": "indexed",
+    "hash": "787716eac902c507c0b7d2b3ff778e606f02a9c061122f76ba24fa20fdb0e50e",
+    "pages": 17,
+    "low": 0,
+    "chunks": 17
+  },
+  {
+    "name": "ME-F212_Slides_2023_Ch0-Mathematical-Prerequisites.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2023_Ch0-Mathematical-Prerequisites.pdf",
+    "status": "indexed",
+    "hash": "c3f090424700fc739b17513f738e58ec48c14a03535a4d25fdd1faec5d468c31",
+    "pages": 48,
+    "low": 0,
+    "chunks": 48
+  },
+  {
+    "name": "ME-F212_Slides_2023_Ch6-Internal-Flow-Inside-Pipes.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2023_Ch6-Internal-Flow-Inside-Pipes.pdf",
+    "status": "indexed",
+    "hash": "bba4825e518c5b4e2ec53d5a400c475854a0d4562f4a32004f502de4e5631bb7",
+    "pages": 34,
+    "low": 0,
+    "chunks": 34
+  },
+  {
+    "name": "ME-F212_Slides_2023_Ch7-Boundary-Layers-Blasius-Solution.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2023_Ch7-Boundary-Layers-Blasius-Solution.pdf",
+    "status": "indexed",
+    "hash": "89785a20a9426f082758c04e2634e966b5445f72c6d0fa5a13df0c9dea089a8d",
+    "pages": 23,
+    "low": 0,
+    "chunks": 23
+  },
+  {
+    "name": "ME-F212_Slides_2023_Ch7-Boundary-Layers-Momentum-Integral.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_2023_Ch7-Boundary-Layers-Momentum-Integral.pdf",
+    "status": "indexed",
+    "hash": "18701f4540764614b9ff2e17e8ccfe27a8853fc2a6757319fad184b5d06a8ff7",
+    "pages": 26,
+    "low": 0,
+    "chunks": 26
+  },
+  {
+    "name": "ME-F212_Slides_Undated_Ch2-Fluid-Statics-Textbook-Slides.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_Undated_Ch2-Fluid-Statics-Textbook-Slides.pdf",
+    "status": "indexed",
+    "hash": "45d214968e0554e56ac73954ef4a584d1016aba10939472ad3472d27ac88b363",
+    "pages": 41,
+    "low": 7,
+    "chunks": 36
+  },
+  {
+    "name": "ME-F212_Slides_Undated_Ch7-Dimensional-Analysis-Textbook-Slides.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_Undated_Ch7-Dimensional-Analysis-Textbook-Slides.pdf",
+    "status": "indexed",
+    "hash": "fd61b223baac21f2c05423c97cf01f818579415b62f34451fdcb7f64cab36d03",
+    "pages": 39,
+    "low": 10,
+    "chunks": 30
+  },
+  {
+    "name": "ME-F212_Slides_Undated_Ch8-External-Flow-Textbook-Slides.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_Undated_Ch8-External-Flow-Textbook-Slides.pdf",
+    "status": "indexed",
+    "hash": "60b28a5547541296c916acec5c6be3817acd5208fd07fb3088c35b856dfbbcbb",
+    "pages": 81,
+    "low": 23,
+    "chunks": 81
+  },
+  {
+    "name": "ME-F212_Slides_Undated_Ch8-Internal-Flow-Textbook-Slides.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_Undated_Ch8-Internal-Flow-Textbook-Slides.pdf",
+    "status": "indexed",
+    "hash": "ed3a2c24eff59acf664a54b3c6208ba1a799c4298b904813ccdea7d9ba30a4fe",
+    "pages": 97,
+    "low": 30,
+    "chunks": 96
+  },
+  {
+    "name": "ME-F212_Slides_Undated_Reynolds-Transport-Diagram.pdf",
+    "file": "Lecture Slides/ME-F212_Slides_Undated_Reynolds-Transport-Diagram.pdf",
+    "status": "indexed",
+    "hash": "6b250282bcc0c05e822c95a088af2531a262b151a0f613f3e975cdfd77084219",
+    "pages": 1,
+    "low": 0,
+    "chunks": 1
+  },
+  {
+    "name": "ME-F212_Notes_Undated_Ch6-Minor-Loss-Coefficient-Tables.pdf",
+    "file": "Study Notes/ME-F212_Notes_Undated_Ch6-Minor-Loss-Coefficient-Tables.pdf",
+    "status": "indexed",
+    "hash": "94a9bd4ad3265a5da6920c7ed24a520d0149deaece31d812383acce99fe79d5f",
+    "pages": 4,
+    "low": 0,
+    "chunks": 4
+  },
+  {
+    "name": "ME-F212_Notes_Undated_Elementary-Flow-Fields-Handwritten.pdf",
+    "file": "Study Notes/ME-F212_Notes_Undated_Elementary-Flow-Fields-Handwritten.pdf",
+    "status": "needs OCR",
+    "hash": "d0dfbb5bbda30b5a7957b142cf36c198713c423608b9352fb77c8f4876c81d2d",
+    "pages": 1,
+    "low": 1
+  },
+  {
+    "name": "ME-F212_Notes_Undated_Potential-Flows-Handwritten.pdf",
+    "file": "Study Notes/ME-F212_Notes_Undated_Potential-Flows-Handwritten.pdf",
+    "status": "needs OCR",
+    "hash": "74f5e34d5a773d6f7e776cb443b7c7da14540822bffc4862ee9ec4f3f0060511",
+    "pages": 1,
+    "low": 1
+  },
+  {
+    "name": "ME-F212_Weightage_2016-2025_StemLM-Topic-Weightage.pdf",
+    "file": "Study Notes/ME-F212_Weightage_2016-2025_StemLM-Topic-Weightage.pdf",
+    "status": "excluded",
+    "hash": "5c173c08fe38aaf272248cb2f4a4ed2f7ee744e6b4f0a7acc7bdf1d86a43bce0"
+  },
+  {
+    "name": "ME-F212_Textbook_Undated_Solutions-Manual-White.pdf",
+    "file": "Textbooks/ME-F212_Textbook_Undated_Solutions-Manual-White.pdf",
+    "status": "excluded",
+    "hash": "bf99298e3723958c4b07f8634300232b1f926e21ea37c03ba51b7543a89fc8c6"
+  },
+  {
+    "name": "ME-F212_Assignment_2014-15_Problem-Sheet-1.pdf",
+    "file": "Tutorials and Assignments/ME-F212_Assignment_2014-15_Problem-Sheet-1.pdf",
+    "status": "indexed",
+    "hash": "4428337f50fa067e13daa4a3c8db3ef6a3f33c26739d76e60ff1b39d35eb07f8",
+    "pages": 1,
+    "low": 0,
+    "chunks": 2
+  },
+  {
+    "name": "ME-F212_Tutorial_2015-16_Tutorial-1-Solutions.pdf",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_2015-16_Tutorial-1-Solutions.pdf",
+    "status": "excluded",
+    "hash": "6e118d790d3d998658246b962befcd0dbdb56b7def558bf57ce3378ed0ab8b73"
+  },
+  {
+    "name": "ME-F212_Tutorial_2022-23_Tutorial-1-Solutions.pdf",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_2022-23_Tutorial-1-Solutions.pdf",
+    "status": "excluded",
+    "hash": "a65d39466986f30c92debb8d8aa9ef0e1acaaefa7bd444ff3784443d028b6e18"
+  },
+  {
+    "name": "ME-F212_Tutorial_2022-23_Tutorial-3-Problems.pdf",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_2022-23_Tutorial-3-Problems.pdf",
+    "status": "indexed",
+    "hash": "da6afe52c49fbbebc18b67e4912ed557b7e229898eebc8b660659f18126e3703",
+    "pages": 3,
+    "low": 0,
+    "chunks": 3
+  },
+  {
+    "name": "ME-F212_Tutorial_2022-23_Tutorial-6-Solutions.pdf",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_2022-23_Tutorial-6-Solutions.pdf",
+    "status": "excluded",
+    "hash": "8fcb59dddc8451556502e00596474f81e33555112a2396c5eaa04667055508a7"
+  },
+  {
+    "name": "ME-F212_Tutorial_Undated_Tutorial-4-Problems.pptx",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_Undated_Tutorial-4-Problems.pptx",
+    "status": "needs OCR",
+    "hash": "2f08b6e3c5e7ed7f41f9ff567b2ab1b859d06f1a213f3dda9543a6b93cb330bf",
+    "pages": 12,
+    "low": 12
+  },
+  {
+    "name": "ME-F212_Tutorial_Undated_Tutorial-5-Problems.pptx",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_Undated_Tutorial-5-Problems.pptx",
+    "status": "needs OCR",
+    "hash": "35cbb65679894c22a629218e142cc387838456e16256795a5ec4d1eda95c6692",
+    "pages": 15,
+    "low": 15
+  },
+  {
+    "name": "ME-F212_Tutorial_Undated_Tutorial-6-Problems.pptx",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_Undated_Tutorial-6-Problems.pptx",
+    "status": "needs OCR",
+    "hash": "f4c51711fbf70616c688780f35e82d9abd1332c388d9593323672223c111eb39",
+    "pages": 9,
+    "low": 9
+  },
+  {
+    "name": "ME-F212_Tutorial_Undated_Tutorial-7-Problems.pptx",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_Undated_Tutorial-7-Problems.pptx",
+    "status": "needs OCR",
+    "hash": "dc9dd3b2909e51c21d0309a24201a3f7b909da315b84e8b28b940e05e05ecf7e",
+    "pages": 10,
+    "low": 10
+  },
+  {
+    "name": "ME-F212_Tutorial_Undated_Tutorial-8-Problems.pptx",
+    "file": "Tutorials and Assignments/ME-F212_Tutorial_Undated_Tutorial-8-Problems.pptx",
+    "status": "needs OCR",
+    "hash": "8861eb3ffcc9cdacfb07e2660cf1219d03fd8e9c0d842f0eac1b4a1e6292d682",
+    "pages": 20,
+    "low": 20
+  },
+  {
+    "name": "ME-F212_Compre_2016_Paper.pdf",
+    "file": "Previous Year Questions/Compre/ME-F212_Compre_2016_Paper.pdf",
+    "status": "indexed",
+    "hash": "4d95a9216606bc74f13187e2bcc119f880d26ecdf2240be8223fcaef1289fa05",
+    "pages": 3,
+    "low": 0,
+    "chunks": 8
+  },
+  {
+    "name": "ME-F212_Compre_2018_Paper.pdf",
+    "file": "Previous Year Questions/Compre/ME-F212_Compre_2018_Paper.pdf",
+    "status": "indexed",
+    "hash": "7cdf99879790d3548762f2852c61f9b658ee36f85b596c95b329c03ad1e0988a",
+    "pages": 2,
+    "low": 0,
+    "chunks": 3
+  },
+  {
+    "name": "ME-F212_Compre_2019_Paper.pdf",
+    "file": "Previous Year Questions/Compre/ME-F212_Compre_2019_Paper.pdf",
+    "status": "indexed",
+    "hash": "4dd4be0ca6f22a3da243df951357710b43699e018db96936f289c366120bba3a",
+    "pages": 2,
+    "low": 0,
+    "chunks": 4
+  },
+  {
+    "name": "ME-F212_Compre_2022_Paper.pdf",
+    "file": "Previous Year Questions/Compre/ME-F212_Compre_2022_Paper.pdf",
+    "status": "indexed",
+    "hash": "de526fed0fc9a12f269b7ab52427d2edc81d515f6322e7d88b8d8e9fdc316d0b",
+    "pages": 3,
+    "low": 0,
+    "chunks": 5
+  },
+  {
+    "name": "ME-F212_Compre_2022_Sample-Paper.pdf",
+    "file": "Previous Year Questions/Compre/ME-F212_Compre_2022_Sample-Paper.pdf",
+    "status": "excluded",
+    "hash": "177556db5109d96089f78f779b0600c0851b34bfc619eaddd1f2da7216b2f1b3"
+  },
+  {
+    "name": "ME-F212_Compre_2023_Paper.pdf",
+    "file": "Previous Year Questions/Compre/ME-F212_Compre_2023_Paper.pdf",
+    "status": "indexed",
+    "hash": "4f2e92dc90e4c2758e461ee535e97c6b965be6833ceba35f3e266cc0a3860d75",
+    "pages": 4,
+    "low": 0,
+    "chunks": 6
+  },
+  {
+    "name": "ME-F212_Compre_2024_Paper.pdf",
+    "file": "Previous Year Questions/Compre/ME-F212_Compre_2024_Paper.pdf",
+    "status": "indexed",
+    "hash": "ad99f2c18d0dd44aad72503b053e5584161ffe9469136ca4a25f0dfc03278770",
+    "pages": 4,
+    "low": 0,
+    "chunks": 6
+  },
+  {
+    "name": "ME-F212_Compre_2025_Paper.pdf",
+    "file": "Previous Year Questions/Compre/ME-F212_Compre_2025_Paper.pdf",
+    "status": "indexed",
+    "hash": "73959df1079d76c164ee1d8626abb8b819a69c29cf05aab23e283321dbdcf69c",
+    "pages": 5,
+    "low": 1,
+    "chunks": 6
+  },
+  {
+    "name": "ME-F212_Midsem_2012_Paper.pdf",
+    "file": "Previous Year Questions/Midsem/ME-F212_Midsem_2012_Paper.pdf",
+    "status": "needs OCR",
+    "hash": "151bd066750baac0acc9779b01306e62cd06a85254530b57d915e7d4c14f5214",
+    "pages": 1,
+    "low": 1
+  },
+  {
+    "name": "ME-F212_Midsem_2017_Paper.pdf",
+    "file": "Previous Year Questions/Midsem/ME-F212_Midsem_2017_Paper.pdf",
+    "status": "indexed",
+    "hash": "dc12e67e07d2637031784744bb64222bb0ff221e8af073cc0de286f7bcedbc09",
+    "pages": 4,
+    "low": 0,
+    "chunks": 6
+  },
+  {
+    "name": "ME-F212_Midsem_2022_Paper.pdf",
+    "file": "Previous Year Questions/Midsem/ME-F212_Midsem_2022_Paper.pdf",
+    "status": "indexed",
+    "hash": "2bcd82567e0cac4a2ae1243c24df6be26af7b54d0bdda11c47c4599f7c231459",
+    "pages": 3,
+    "low": 0,
+    "chunks": 4
+  },
+  {
+    "name": "ME-F212_Midsem_2023_MakeUp-Paper.pdf",
+    "file": "Previous Year Questions/Midsem/ME-F212_Midsem_2023_MakeUp-Paper.pdf",
+    "status": "indexed",
+    "hash": "ab3f73b6ef9e04011e3426bcc6ce06779c58e928c4de6d28bf5a25eed495ef9f",
+    "pages": 3,
+    "low": 0,
+    "chunks": 4
+  },
+  {
+    "name": "ME-F212_Midsem_2024_Paper.pdf",
+    "file": "Previous Year Questions/Midsem/ME-F212_Midsem_2024_Paper.pdf",
+    "status": "indexed",
+    "hash": "c39d4d80783bd5ab9a7daf2b1ea657fba11cd444f68b69923ad80cf86bc37284",
+    "pages": 3,
+    "low": 0,
+    "chunks": 4
+  },
+  {
+    "name": "ME-F212_Midsem_2025_Paper.pdf",
+    "file": "Previous Year Questions/Midsem/ME-F212_Midsem_2025_Paper.pdf",
+    "status": "indexed",
+    "hash": "f2cb47a86faaaf91fe0d69ee65f177e5fdf6c41ac2bd40c6b9ba026ada5fde6f",
+    "pages": 3,
+    "low": 0,
+    "chunks": 5
+  },
+  {
+    "name": "ME-F212_Quiz_2022_Quiz-3-Paper.pdf",
+    "file": "Previous Year Questions/Quizzes/ME-F212_Quiz_2022_Quiz-3-Paper.pdf",
+    "status": "indexed",
+    "hash": "734cd272c73a4bf79df58f39e41c8af90df12f81c720a58be1a2ea954b0dc1b7",
+    "pages": 2,
+    "low": 0,
+    "chunks": 3
+  },
+  {
+    "name": "ME-F212_Compre_2016_Paper-1_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2016_Paper-1_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "95898e12ae100900e93c1e29cf8383e67eb1d574f9089e1c33e4698fa2acedf0"
+  },
+  {
+    "name": "ME-F212_Compre_2016_Paper-2_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2016_Paper-2_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "1711ae525d7d9c8af4be2d401839eedc4c071e7d7093356c72f70016b4c95c58"
+  },
+  {
+    "name": "ME-F212_Compre_2018_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2018_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "7754a394d047dca67a0611f2d6beb96b454d77774e789dc99f5cf77c404ad18e"
+  },
+  {
+    "name": "ME-F212_Compre_2019_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2019_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "a77a7242d956dab7da0fb10b14c872253051744caa911a84c205cbded20c7e89"
+  },
+  {
+    "name": "ME-F212_Compre_2022_Paper-1_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2022_Paper-1_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "687d3101e6593d3da6a50296eefe9e0d3439d270af41dc46fc442ac2a7867526"
+  },
+  {
+    "name": "ME-F212_Compre_2022_Paper-2_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2022_Paper-2_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "46475ce8564ec7d70b125de4d3712ca7c17f27d304b04db17b4e37a866269d67"
+  },
+  {
+    "name": "ME-F212_Compre_2022_Solved-Script.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2022_Solved-Script.pdf",
+    "status": "excluded",
+    "hash": "94d3b256241fa8fff4cb39dbeff606b067092b33edac8505bce0c6832704cbe9"
+  },
+  {
+    "name": "ME-F212_Compre_2023_Paper-1_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2023_Paper-1_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "9196d0ec065a2f6c5a664360a7a5fe7555ca5ea2ff94fff26ace4b3eb14e4a63"
+  },
+  {
+    "name": "ME-F212_Compre_2023_Paper-2_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2023_Paper-2_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "198c698d63736be3b5f08c36644d3f79d40d1bedaade760d264323d14a86f621"
+  },
+  {
+    "name": "ME-F212_Compre_2024_Paper-1_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2024_Paper-1_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "9f268f6dd08ef982613633485a3b4107e50d2bcb06d2d575c82d0ce76f3fe8ca"
+  },
+  {
+    "name": "ME-F212_Compre_2024_Paper-2_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2024_Paper-2_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "7e3212e3c652ea210a3c0efdcd00f882c767655c8c0e217f5fd2e3efd2d406b2"
+  },
+  {
+    "name": "ME-F212_Compre_2024_Solved-Script.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2024_Solved-Script.pdf",
+    "status": "excluded",
+    "hash": "c4bc5fb51c584ab45f7240009f92281ab6c4255cb083de78ad0996adc53b3c84"
+  },
+  {
+    "name": "ME-F212_Compre_2025_Paper-1_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2025_Paper-1_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "4678165d73b16e6dda7b0fa0b7924b83903fb0a8e15b571148106dffbef9924f"
+  },
+  {
+    "name": "ME-F212_Compre_2025_Paper-2_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2025_Paper-2_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "715035096293bd91af3f33112cd9128cb4fefc4e3889399c2d504c4dcfa294fa"
+  },
+  {
+    "name": "ME-F212_Compre_2025_Paper-3_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Compre/ME-F212_Compre_2025_Paper-3_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "4e55f3035057869208b428afdf52c414c39d5de0b4ddd33c8e7c4176f59e6dd8"
+  },
+  {
+    "name": "ME-F212_Midsem_2017_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2017_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "2b471a177747df6bcf10df8fb681bba43d1a77e77c1107d580426f74e1675b11"
+  },
+  {
+    "name": "ME-F212_Midsem_2022_Paper-1_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2022_Paper-1_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "f19c154abb2b5f011454c29319c944fd0d1864078ffde69d5305f4a24352b0a9"
+  },
+  {
+    "name": "ME-F212_Midsem_2022_Paper-2_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2022_Paper-2_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "7028c9dabc7e1a918b6a0bcf02270d4d6968c7ca2c2d0e555137e8eb26dbea58"
+  },
+  {
+    "name": "ME-F212_Midsem_2022_Solved-Script.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2022_Solved-Script.pdf",
+    "status": "excluded",
+    "hash": "cc6ddaa9677a9dbc4dc9af265ee297558b8d70921ea75e2f82630e1b0a62f6c9"
+  },
+  {
+    "name": "ME-F212_Midsem_2023_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2023_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "c79b2fd9d05ad2b22f4d2c935d3cdc64edcb2fa43d83241be681fc43cae41469"
+  },
+  {
+    "name": "ME-F212_Midsem_2024_Paper-1_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2024_Paper-1_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "8d647731e891e1a7aeec16a4091e1802f5214b185ae783ff8d970672c13f15a6"
+  },
+  {
+    "name": "ME-F212_Midsem_2024_Paper-2_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2024_Paper-2_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "f384b920ae767ef80f7ed919e07f31502dd9d174dbb41894b3c45e821d2ec08f"
+  },
+  {
+    "name": "ME-F212_Midsem_2024_Solved-Script.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2024_Solved-Script.pdf",
+    "status": "excluded",
+    "hash": "4be469b6006b3055b3fc9effdb335c48bb4d20e21ffe63f1d2516f23f214a5c5"
+  },
+  {
+    "name": "ME-F212_Midsem_2025_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem_2025_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "6975c752cca5e97528341f57a21906abc1276416fbb082f56795ad4784aca20c"
+  },
+  {
+    "name": "ME-F212_Midsem-MakeUp_2023_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Midsem/ME-F212_Midsem-MakeUp_2023_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "7215df8c0bcb7273dfab6fadc65970ddb674b865ac7d7626229a04823255ba1a"
+  },
+  {
+    "name": "ME-F212_Quiz_2015-16_Quiz-2-Solutions_CHE-F212.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Quiz_2015-16_Quiz-2-Solutions_CHE-F212.pdf",
+    "status": "excluded",
+    "hash": "0a39e42907741a863d0ccb4344fee65af8f83ece77d67070aaa51d72509d68ea"
+  },
+  {
+    "name": "ME-F212_Quiz_2015-16_Quiz-3-Solutions_CHE-F212.docx",
+    "file": "Solutions/Quizzes/ME-F212_Quiz_2015-16_Quiz-3-Solutions_CHE-F212.docx",
+    "status": "unavailable"
+  },
+  {
+    "name": "ME-F212_Quiz_2015-16_Quiz-4-Solutions_CHE-F212.docx",
+    "file": "Solutions/Quizzes/ME-F212_Quiz_2015-16_Quiz-4-Solutions_CHE-F212.docx",
+    "status": "unavailable"
+  },
+  {
+    "name": "ME-F212_Quiz_2015-16_Quiz-6-Solutions_CHE-F212.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Quiz_2015-16_Quiz-6-Solutions_CHE-F212.pdf",
+    "status": "excluded",
+    "hash": "48d713e783983a7de9f306c0a402f73f1173697bbaa273b111929c0cdc171e79"
+  },
+  {
+    "name": "ME-F212_Quiz_2022_Quiz-3_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Quiz_2022_Quiz-3_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "7010ee8b073eb432afdf54fb7b186013cf0a61f15d419cfb67c86db421354391"
+  },
+  {
+    "name": "ME-F212_Quiz_Undated_Quiz-5-Solutions-Handwritten.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Quiz_Undated_Quiz-5-Solutions-Handwritten.pdf",
+    "status": "excluded",
+    "hash": "c085fc6c2f55076ae758ec7f714c86a24dac8dfb59cadcaf4f0b1862e1b41c3c"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-1_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-1_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "f912cd835767056ee1ee23c665014137eff200a605ccc0e91befcad3877889e6"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-2_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-2_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "3bf9fa66ceb6a83c9ec6a2c1aa4e3faf8a6300a3d06493f8e4d19ab902e63562"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-2-Solutions.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-2-Solutions.pdf",
+    "status": "excluded",
+    "hash": "2cec8b513c48fe5e0d7f4da6593de6f14408b35390224988cc95a162a325d37a"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-3_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-3_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "8c88153b0462dacd3454a6e25db219e1d0d7d2d8a5da9cd6174088e942e6c00b"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-4_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-4_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "cfc9dc9aa09058c48b4f3a017f9ff19419c46a2579504c035e4af6c368a7216d"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-4-Solutions.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-4-Solutions.pdf",
+    "status": "excluded",
+    "hash": "e22fc8caf174d01c0ed5b6427e7cf518515860b16af51daa12299037ce752b13"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-5_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-5_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "5d05ffb5de58e2cc6fa0c24c6a8f0dcf33a14de88f47efc4900a7a842a2317b2"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-6_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-6_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "28d40c39172c0149d66025a38153d2462788ff09801b768f9b5d3835c0be25c0"
+  },
+  {
+    "name": "ME-F212_Test_2022_Test-7_Solutions_StemLM-AI.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_2022_Test-7_Solutions_StemLM-AI.pdf",
+    "status": "excluded",
+    "hash": "7f7d889c015489dc2950a87a141ff78e481291463561dbfa72b49f00530930ba"
+  },
+  {
+    "name": "ME-F212_Test_Undated_Buffer-Test-Solutions-Handwritten.pdf",
+    "file": "Solutions/Quizzes/ME-F212_Test_Undated_Buffer-Test-Solutions-Handwritten.pdf",
+    "status": "excluded",
+    "hash": "0849515e6746f1aa2b2be9ec6437a04e260db0f9ee1d75a5b93aa398636b89c7"
+  }
+]
