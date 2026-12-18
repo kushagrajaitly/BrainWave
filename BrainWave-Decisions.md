@@ -1,0 +1,59 @@
+# BrainWave · V0.7 decision record
+18 December 2026 · Read before editing. This is the product brief and acceptance checklist, not a claim that every item ships today. Reconstructed from available conversation, screenshots and project files.
+
+**Keep the product at V0.7 until Kush explicitly requests another version.** Update this record with decisions, exceptions and tests. Later corrections override older suggestions. Keep the capital W. Never silently drop an existing feature.
+
+## What success feels like
+A BITS student with limited time, no personal notes and an upcoming exam can start with a topic and leave able to attempt a representative question. Teach like a mentor. Spend more time where it earns exam preparation value while keeping prerequisites in conceptual order. Reuse indexed facts and calculations, write the explanation for this learner each time.
+
+## Exam coverage
+- Begin with a small historical overview. Show module or topic marks as a share of the whole exam and concise subtopic priorities. Use Compre by default. Keep midsem and quizzes separate. No repeated warning banners.
+- Repeat the priority beside each topic heading. Use Low, Medium, High or Very High where supported. Tap to see paper and question evidence. Separate direct allocations from concepts used inside another question. Foundation means prerequisite with no standalone allocation established. Limited evidence does not mean low importance.
+- Count shared marks once, check optional questions and totals, flag conflicts. Never present estimates as official marks. If evidence is missing, teach using judgment without inventing a percentage. Completing a module adds its unique historical share to Exam coverage once. This is scope studied, never a guaranteed score.
+- Fluid Mechanics reference set covers 2022–24 Compre, 80 + 90 + 90 marks. Topic attribution is estimated. Keep inconsistent 2025 data out pending review. Regression example: Fluid Properties & Units → Foundation. Hydrostatic Pressure → High, applied in 2023 Q1 and 2024 Q1. The gate questions account for about 9.2% together. Pressure alone does not inherit their marks.
+
+## Lesson experience
+Follow handout and textbook sequence. Explain intuition before equations, define symbols and units, show how to choose a method and typical exam variations. Brief coverage for minor material. After major topics, include a representative worked question with setup, substitutions, signs, final units and a reasonableness check. Distinguish original PYQs from new examples. Offer a fresh question with hint and solution hidden independently. Keep a single module flowing. Use two or three slides only for multiple modules.
+
+Use short readable paragraphs. Tables assist comparisons. Highlight stacked fractions, powers and equations. Keep calculator JSON and invalid visual parameters out of chat. Verify arithmetic locally where possible. Test a 0.1 m steel cube at 7870 kg/m³ in water at 998 kg/m³ with g = 9.81. Weight is 77.2047 N and maximum buoyancy is 9.79038 N. Clarify must preserve the same numbers.
+
+Put useful diagrams beside the relevant explanation or numerical. Label axes, dimensions, directions and forces as appropriate. Explain what to notice. Use sliders or simulations when changing a variable teaches the relationship. Avoid decorative filler. If a visual fails, retain a usable text explanation and practice problem.
+
+## Personalization
+Ask 2–4 relevant unanswered questions when needed, one at a time inside chat. No modal questionnaire. Use tappable answers, sliders where natural, free text and a visible “Skip?” action. Reuse saved preferences locally, allow editing and reset. Skip should start teaching immediately.
+
+Approved bank, preserving original numbers:
+- 3 Exam preparation or understanding? 4 How familiar are the prerequisites? 6 Which part is difficult? 7 Which exam?
+- 13 Can you solve basic numericals? 14 Concepts or calculations? 15 Trouble choosing formulas?
+- 20 Understand or memorize? 22 Trouble distinguishing similar concepts? 23 Would real examples help?
+- 26 Would simulations help? 27 Explain diagrams step by step? 28 Experiment with variables?
+- 29 Which subtopics are complete? 30 Where are you least confident? 31 Start with a diagnostic? 32 How much time for practice?
+
+## Clarify interaction contract
+1. Drag to select a phrase or several lines without losing selection as output appears. Show a small floating outlined raised hand and Clarify near the selection. No takeover on selection alone.
+2. Let students tap a rendered formula directly. Preserve the original TeX including numerator, denominator and indices. Show the selected quote or rendered formula in the side conversation.
+3. Open a quiet right drawer on desktop, compact sheet on mobile. Keep the lesson readable, undimmed and at the same position. Provide an obvious close control, comfortable wrapping input and send action. Avoid a centered blocking dialog.
+4. Send the selection, nearby explanation and recent side thread. Answer the exact doubt in 1–3 sentences, with a short derivation if essential. Allow follow-ups without polluting the lesson. Keep usage separate. Closing returns to the same reading position.
+5. Regression checks include reverse selection, touch, long formulas, changed selection, scrolling during generation, repeated follow-ups and agreement with lesson arithmetic.
+
+## Interface
+Minimal dark and mint, BrainWave logo top left, no full top bar. Large opening invitation, centered composer, resource drop below. Transition to conversation on input. Compact bottom composer with model and New chat nearby, usage in settings. Body 18 px, tables 17 px. No focus mode. Reveal in smooth readable parts. Scrolling up immediately stops following output. Never yank the reader down or shake as math loads.
+
+## Resources and retrieval
+Fluid Mechanics first, then other course folders for Mathematics III, Mechanics of Solids, Materials Science and Applied Thermodynamics. Keep Drive originals intact. Separate handouts, textbooks, notes, slides, tutorials, assignments, papers by exam and year, and solutions. Provide local import fallback. Audit duplicates, scans, unreadable pages, edition differences and omissions. Keep source pages and references. Summaries alone lose evidence.
+
+Index once locally. Target private Supabase metadata and searchable passages. Split multi-topic requests, reserve evidence per topic, include handout scope, relevant textbook pages and PYQs, check neighbors and coverage. Combine exact and semantic retrieval where available. Resolve Reynolds number using geometry and surrounding context. Ask when pipe and flat plate remain ambiguous. A separate structured planner is optional. Report gaps honestly.
+
+## Operations and open checks
+Local Windows testing first. Free services only, no bundled keys, no public deployment. Track lesson and Clarify usage separately. Prefer a suitable smaller model for short doubts. When all free capacity runs out pause generation with reset information, no waiting list. Invite-only hosting, BITS login and orb transition remain later work.
+
+Current limitations include finite heading aliases and visual templates, partial personalization bank, optional semantic retrieval, incomplete OCR and cloud synchronization. Full quota handling, physical Windows and touch testing, and live model quality remain to verify. Do not infer readiness from automated test counts.
+
+This edit passed 102 automated tests (qa/v07.log). Chromium used a scripted lesson with real local exam data, checked the three labels, opened the pressure explanation and checked width at 375 px. No live Groq generation in this check. Earlier QA documents describe earlier runs.
+
+## Clarify and numerical priority update
+Use one continuous Clarify chat per main conversation. No tabs. The raised hand on the left of the composer opens it directly without selection. Text and formulas become removable attachments for the next message. Keep previous selections with their questions. Use independent scrolling, expand and hide. Preserve messages while hidden until new main chat, course reset or reload. The model receives up to five recent exchanges and up to 3,500 characters of the current selection.
+
+For exam prep, prioritize recurring numerical tasks within a topic. Teach recognition, essential theory, setup, solution, variations and hidden practice. Do not assign the full marks of a compound question to each task. Task-level paper mapping and enforcement against invented exam percentages remain open.
+
+Browser regression used scripted replies and malformed visual inputs. The profile is a labeled quadratic approximation. Recovery for arbitrary unsupported illustrations remains limited. No live Groq or native Windows validation.

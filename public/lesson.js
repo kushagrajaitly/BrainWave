@@ -1,6 +1,6 @@
 'use strict';
 const originalHint=input.placeholder,side=$('#aside'),hand=$('#clarify');
-let quoteText='',quoteContext='',interview=null,context='',selectionText='',sideRun=null,turns=[];
+let interview=null,context="",selectionText="";
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function personalise(text,start){
  if(start){message('user',text);input.value=''}
@@ -48,10 +48,11 @@ function cleanReply(raw){
 function showLesson(target,raw,prompt){
  const text=cleanReply(raw);
  present(target,text||'I couldn’t verify that calculation. Please try again.');
+ priorityTags(target,target.exam);
  if(!target.querySelector('figure,.visual-card svg')){
  const pattern=/buoy|archimedes|sink|float|submerged|flat.plate|boundary.layer|pipe flow|flow in a pipe|water jet|jet impact|hydrostatic|fluid statics|bernoulli/i;
- const first=[...target.querySelectorAll('p')].find(p=>pattern.test(p.textContent))||target.querySelector('p,h2,.math-block');
- const topic=(prompt+' '+text).match(pattern)?.[0]||(/module\s*2\b/i.test(prompt)&&/fluid mechanics/i.test(currentCourse()?.name)?'hydrostatic':'');
+ const anchor=[...target.querySelectorAll('p,h2,h3,h4')].find(p=>pattern.test(p.textContent));const first=(anchor?.nextElementSibling?.matches('p')&&anchor.matches('h2,h3,h4')?anchor.nextElementSibling:anchor)||target.querySelector('p,h2,.math-block');
+ const topic=(anchor?.textContent||prompt+' '+text).match(pattern)?.[0]||(/module\s*2\b/i.test(prompt)&&/fluid mechanics/i.test(currentCourse()?.name)?'hydrostatic':'');
  if(topic&&first)first.after(/plate|boundary/i.test(topic)?BWVisual.render({type:'plate'}):illustrate(topic))
  }
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -64,35 +65,72 @@ function showLesson(target,raw,prompt){
  for(const child of target.querySelectorAll(':scope > :not(p:has(.phrase)), :scope > p > .phrase')){child.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:350,delay,fill:'backwards',easing:'ease-out'});delay+=Math.min(450,130+child.textContent.length*1.3);delay=Math.min(delay,6000)}
  }
 }
-function closeSide(){sideRun?.abort();sideRun=null;side.hidden=true;hand.hidden=true;document.body.classList.remove('clarifying');turns=[];$('#ask button').disabled=false}
-function choose(txt,rect,node){
- selectionText=txt.slice(0,1400);context=(node.closest('p,li,.math-block')?.parentElement?.innerText||'').slice(0,450);
- hand.hidden=false;hand.style.top=Math.min(innerHeight-55,rect.top>55?rect.top-48:rect.bottom+5)+'px';hand.style.left=Math.max(5,Math.min(innerWidth-125,rect.left))+'px'
+const draft=$('#doubt'),log=$('#reply'),bodyLog=el('div'),launcher=$('#resume');
+log.append(bodyLog);
+let pending=null,dragging=false,run=null,turns=[];
+function closeSide(){
+ side.hidden=true;hand.hidden=true;document.body.classList.remove('clarifying','wide');launcher.setAttribute('aria-expanded','false')
 }
-document.addEventListener('selectionchange',()=>{
- const s=getSelection();if(!s.rangeCount||s.isCollapsed){hand.hidden=true;return}
- const r=s.getRangeAt(0),node=r.startContainer.parentElement;
- if(!node?.closest('.assistant .content')||!configured){hand.hidden=true;return}
- const frag=r.cloneContents();frag.querySelectorAll('[data-tex]').forEach(n=>n.replaceWith('\\('+n.dataset.tex+'\\)'));choose(frag.textContent.trim()||s.toString(),r.getBoundingClientRect(),node)
-});
+function detach(){pending=null;$('#attachment').hidden=true;$('#previewQuote').replaceChildren()}
+$('#detach').onclick=detach;
+function clearThreads(){
+ run?.abort();run=null;turns=[];detach();closeSide();draft.value='';bodyLog.replaceChildren();$('#ask button').disabled=false
+}
+function reveal(){
+ side.hidden=false;hand.hidden=true;document.body.classList.add('clarifying');launcher.setAttribute('aria-expanded','true');
+ draft.focus({preventScroll:true})
+}
+launcher.onclick=reveal;
+function choose(txt,rect,node){
+ selectionText=txt.trim();if(!selectionText)return;
+ const p=node.closest('p,li,tr,.math-block')||node;
+ context=[p.previousElementSibling,p,p.nextElementSibling].map(x=>x?.innerText||'').join(' ').slice(0,650);
+ hand.hidden=false;hand.style.top=Math.min(innerHeight-55,rect.top>60?rect.top-52:rect.bottom+5)+'px';hand.style.left=Math.max(5,Math.min(innerWidth-130,rect.left))+'px'
+}
+function pick(){
+ if(dragging)return;
+ const s=getSelection();hand.hidden=true;
+ if(!s.rangeCount||s.isCollapsed)return;
+ const r=s.getRangeAt(0),node=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+ const root=node?.closest('.assistant .content');if(!root||!root.contains(r.endContainer))return;
+ const frag=r.cloneContents();
+ frag.querySelectorAll('[data-tex]').forEach(n=>n.replaceWith('\\('+n.dataset.tex+'\\)'));
+ frag.querySelectorAll('.priority,.reason').forEach(n=>n.remove());
+ frag.querySelectorAll('p,li,tr,td,th').forEach(n=>n.after(' '));
+ choose(frag.textContent||s.toString(),r.getBoundingClientRect(),node)
+}
+list.addEventListener('pointerdown',()=>{dragging=true;hand.hidden=true});
+for(const name of ['pointerup','pointercancel'])document.addEventListener(name,()=>{if(dragging){dragging=false;requestAnimationFrame(pick)}});
+document.addEventListener('selectionchange',pick);
+window.addEventListener('scroll',()=>hand.hidden=true);
 function openSide(){
- quoteText=selectionText;quoteContext=context;closeSide();side.hidden=false;document.body.classList.add('clarifying');$('#reply').replaceChildren();$('#doubt').value='';BWRender.render($('#quote'),selectionText,{allowVisuals:false});$('#doubt').focus({preventScroll:true})
+ pending={quote:selectionText,ctx:context};reveal();$('#attachment').hidden=false;
+ BWRender.render($('#previewQuote'),pending.quote,{allowVisuals:false});getSelection().removeAllRanges()
 }
 hand.onpointerdown=e=>e.preventDefault();hand.onclick=openSide;
-list.addEventListener('click',e=>{const eq=e.target.closest('[data-tex]');if(!eq||!configured||!getSelection().isCollapsed)return;choose('\\('+eq.dataset.tex+'\\)',eq.getBoundingClientRect(),eq);openSide()});
-$('#exit').onclick=closeSide;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!side.hidden)closeSide()});
-$('#doubt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#ask').requestSubmit()}};
+list.addEventListener('click',e=>{const eq=e.target.closest('[data-tex]');if(!eq||!getSelection().isCollapsed)return;choose('\\('+eq.dataset.tex+'\\)',eq.getBoundingClientRect(),eq);openSide()});
+$('#exit').onclick=closeSide;
+$('#expand').onclick=()=>document.body.classList.toggle('wide');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!side.hidden)closeSide()});
+draft.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#ask').requestSubmit()}};
 $('#ask').onsubmit=async e=>{
- e.preventDefault();if(sideRun)return;
- const q=$('#doubt').value.trim();if(!q)return;
- const r=$('#reply'),out=el('div','Thinking…','content');r.append(el('div',q,'my-doubt'),out);r.scrollTop=r.scrollHeight;
- const ac=sideRun=new AbortController();$('#ask button').disabled=true;$('#doubt').value='';
+ e.preventDefault();const q=draft.value.trim();if(run||!q)return;
+ const out=el('div','Thinking…','content'),selected=pending;
+ if(selected){
+ const d=el('details'),quote=el('div',null,'excerpt');d.append(el('summary','1 selection'),quote);bodyLog.append(d);
+ BWRender.render(quote,selected.quote,{allowVisuals:false});detach()
+ }
+ bodyLog.append(el('div',q,'my-doubt'),out);
+ const ac=run=new AbortController();$('#ask button').disabled=true;draft.value='';log.scrollTop=log.scrollHeight;
+ const lesson=list.querySelector('.message.assistant:last-child .content')?.innerText||'';
+ const content=(selected?'Context: '+selected.ctx+'\nSelected: '+selected.quote.slice(0,3500):'Lesson: '+lesson.slice(0,550))+'\nQuestion: '+q;
  try{
- const resp=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({mode:'clarify',model:'openai/gpt-oss-20b',fallback:true,courseId:coursesSelect.value,messages:[...turns.slice(-4),{role:'user',content:'Context: '+quoteContext+'\nSelected: '+quoteText+'\nQuestion: '+q}]})});
+ const resp=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({mode:'clarify',model:'openai/gpt-oss-20b',fallback:true,courseId:coursesSelect.value,messages:[...turns.slice(-10),{role:'user',content}]})});
  if(!resp.ok)throw Error((await resp.json()).error);let answer='';
  for(const line of (await resp.text()).trim().split('\n')){const x=JSON.parse(line);if(x.type==='usage')count('Clarify',x);if(x.type==='text')answer+=x.text;if(x.type==='error')throw Error(x.error)}
- if(ac.signal.aborted)return;answer=cleanReply(answer);BWRender.render(out,answer||'Please rephrase that question.',{allowVisuals:false});turns.push({role:'user',content:q},{role:'assistant',content:answer||'No answer'});r.scrollTop=r.scrollHeight
- }catch(err){out.textContent=err.message}finally{if(sideRun===ac){sideRun=null;$('#ask button').disabled=false}}
+ if(ac.signal.aborted)return;answer=cleanReply(answer)||'Please rephrase that question.';BWRender.render(out,answer,{allowVisuals:false});
+ turns.push({role:'user',content:selected?'Selected: '+selected.quote.slice(0,800)+'\nQuestion: '+q:q},{role:'assistant',content:answer})
+ }catch(err){out.textContent=err.message}finally{if(run===ac){run=null;$('#ask button').disabled=false;log.scrollTop=log.scrollHeight}}
 };
 function illustrate(topic){
  const f=el('figure',null,'sketch');
@@ -115,4 +153,36 @@ function illustrate(topic){
  f.innerHTML=`<svg viewBox="0 0 540 250" fill="#dfebf4" font-size="17" aria-hidden="true"><defs>${['#77efd0','#ffc17d'].map((col,i)=>'<marker id="'+id+i+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="'+col+'" d="M0 0L6 3L0 6Z"/></marker>').join('')}</defs>${body}</svg>`;
  f.querySelectorAll('.mint,.gold').forEach(n=>{const g=n.classList.contains('gold');n.setAttribute('stroke',g?'#ffc17d':'#77efd0');n.setAttribute('stroke-width',4);n.setAttribute('marker-end','url(#'+id+Number(g)+')')});
  f.append(el('figcaption',caption));return f
+}
+
+function priorityTags(root,profile){
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ const aliases=[
+ [/hydrostatic pressure|pressure in a static fluid|pressure variation with depth/,'Hydrostatic gates',true],
+ [/hydrostatic force|relief gate|hydrostatic gate/,'Hydrostatic gates'],
+ [/buoyan|archimedes|floatation|flotation/,'Buoyancy'],
+ [/manomet/,'Manometry'],[/rankine oval/,'Rankine oval'],[/half body/,'Rankine half body'],
+ [/angular momentum|moment of momentum/,'Angular momentum'],[/linear momentum|jet impact/,'Linear momentum'],
+ [/moody|pipe friction/,'Pipe friction and Moody chart'],[/siphon/,'Siphons'],[/buckingham/,'Buckingham Pi'],
+ [/rotating cylinder/,'Rotating cylinder'],[/displacement thickness/,'Displacement thickness'],[/skin friction/,'Skin friction drag']
+ ];
+ for(const h of root.querySelectorAll('h2,h3,h4,h5,h6,p:has(>strong:only-child)')){
+ if(h.closest('.visual-card, .weight-card')||h.querySelector('.priority')||h.matches('p')&&h.textContent.trim()!==h.querySelector('strong').textContent.trim())continue;
+ const title=norm(h.textContent).replace(/^\d+\s*/,'');
+ if(!title||/^(?:module \d|practice|guided|worked|example|solution|step |summary|recap|quick check|try |key takeaway|references|revision|exam tips|common mistakes)/.test(title))continue;
+ const link=aliases.find(([r])=>r.test(title));
+ const base=/fluid properties|properties of fluids|units and dimensions|basic units/.test(title);
+ const t=profile?.topics?.find(x=>norm(x.topic)===title||link&&x.topic===link[1]);
+ let label=base?'Foundation':'Limited evidence',note=base?'Prerequisite. No standalone mark allocation established.':'No separate marks verified for this heading.',tone='neutral';
+ if(t?.papers&&profile.parsed&&t.importance!=='Unknown'){
+ const related=link?.[2]&&t.topic===link[1];
+ label=t.importance+' · '+(related?'used in ':'')+t.papers+'/'+profile.parsed+' papers';
+ if(!related&&Number.isFinite(t.share))label+=' · ≈'+t.share.toFixed(1)+'%';
+ note=profile.label+' · '+t.topic+' · '+(t.refs||[]).map(r=>r.paper+' Q'+r.q).join(', ')+(related?'. Application evidence only. No separate marks for pressure.':'. Historical estimate, not predicted marks.');
+ tone=t.importance.toLowerCase().replace(' ','-')
+ }
+ const tag=el('button',label,'priority '+tone);tag.type='button';tag.title=note;tag.setAttribute('aria-expanded','false');
+ tag.onclick=()=>{if(tag.nextElementSibling?.classList.contains('reason')){tag.nextElementSibling.remove();tag.setAttribute('aria-expanded','false')}else{tag.after(el('span',note,'reason'));tag.setAttribute('aria-expanded','true')}};
+ h.append(' ',tag)
+ }
 }

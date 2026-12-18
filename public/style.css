@@ -85,3 +85,90 @@ body:not(.home) main{padding-top:62px}
 #aside .content mjx-container[display=true],.message .content .math-block mjx-container[display=true]{background:none;border:0;padding:0}
 #quote p{margin:4px 0}
 #clarify[hidden]{display:none}
+.priority{display:inline-block;vertical-align:middle;font:550 12px/1.45 system-ui;letter-spacing:0;padding:4px 10px;border-radius:18px;background:#202c35;color:#b7c9d8;border:0;margin:3px 0 3px 5px;white-space:normal}
+.priority.high,.priority.very-high{background:#163b35;color:#94eed3}
+.priority.medium{background:#3c3322;color:#f5d18a}
+.reason{display:block;margin:6px 0;font:400 14px/1.5 system-ui;color:#b5c6d4;letter-spacing:0}
+body.clarifying{--split:49vw;padding-right:var(--split)}
+body.wide{--split:78vw}
+#aside:not([hidden]){width:var(--split);top:0;border-radius:0;padding:0;background:#16191e;gap:0}
+.sidehead{border-bottom:1px solid #33373d;padding:9px 12px;gap:4px;min-height:56px}
+.sidehead button{display:flex;align-items:center;gap:20px;font:15px system-ui;background:transparent;color:#eee;border:0;padding:7px 10px;white-space:nowrap}
+
+.sidehead button:hover{background:#2c3036}
+
+#expand{margin-left:auto}
+#reply{padding:30px clamp(16px,2vw,48px);overscroll-behavior:contain}
+#reply>div{max-width:780px;margin:auto}
+#reply details{text-align:right}
+#reply summary{cursor:pointer;display:inline-block;border-radius:30px;background:#2a2e34;padding:7px 14px;font-size:14px}
+.excerpt{text-align:left;border-left:2px solid #87cfbc;padding-left:14px;max-height:24vh;overflow:auto;margin:16px 0;color:#cad2de}
+#reply .my-doubt{background:#1d416c;margin:12px 0 30px auto;font-size:17px}
+#reply .content{font-size:17px;margin-bottom:32px}
+#ask{margin:12px 18px 18px;border-radius:24px;background:#2b2e33;padding:13px 16px;align-items:flex-end}
+#doubt{flex:1;background:none;color:white;border:0;outline:none;padding:6px;field-sizing:content;max-height:24vh}
+
+#resume[hidden]{display:none}
+.assistant .content,.assistant .content :is(p,span,li,strong,em,td){user-select:text;-webkit-user-select:text}
+::selection{background:#255496;color:white}
+@media(max-width:800px){body.clarifying{padding-right:0;--split:100%}#aside:not([hidden]){top:20dvh;border-radius:18px 18px 0 0}body.wide #aside:not([hidden]){top:0}}
+
+#composer #resume,.sidebrand{display:flex;align-items:center;justify-content:center;color:#9de4cf;gap:9px}
+#composer #resume{border:0;background:transparent;flex:none;padding:7px;width:34px;height:36px;align-self:center}
+#composer #resume:hover,#composer #resume[aria-expanded=true]{background:#213733}
+.sidebrand{padding-left:10px;font:600 16px system-ui}
+#attachment:not([hidden]){display:flex;margin:0 20px;align-items:center;border-left:2px solid #9de4cf;padding:0 10px;color:#bcc9ce;gap:8px}
+#previewQuote{flex:1;min-width:0;overflow:auto;max-height:15dvh;overflow-wrap:anywhere}
+#previewQuote p{margin:3px 0}
+#detach{background:transparent;border:0;font-size:20px}
+#reply>div:empty::after{content:'Ask about your lesson or select a passage.';display:block;color:#9ea7ae;text-align:center;margin-top:28vh}
+
+/* One writing surface, with a quiet secondary row. */
+footer .composer-stack{position:relative;container-type:inline-size;border:1px solid #343c47;border-radius:23px;padding:5px 10px 7px;background:linear-gradient(112deg,#1b2029,#181c25 62%,#192329);box-shadow:inset 0 1px #ffffff06,0 8px 24px #0002;transition:border-color .2s}
+footer .composer-stack:focus-within{border-color:#527971}
+footer #composer{background:none;box-shadow:none;border:0;padding:2px 0 5px;gap:5px}
+#composer .actions{margin:0;gap:4px}
+#composer #prompt{resize:none;height:auto;field-sizing:content;line-height:24px;padding:8px 3px;min-height:40px;max-height:128px;overflow-y:auto;scrollbar-width:thin}
+#composer #send{display:grid;place-items:center;background:#a7e9d3;width:35px;height:35px;box-shadow:0 1px 9px #72f5d51a}
+#composer #send[hidden]{display:none}
+#composer #send svg{stroke-width:2.2}
+#composer #resume{background:#91ead00c;border-radius:12px}
+footer #dropzone{background:none;border:none;margin:0;overflow:visible}
+footer #dropzone.dragging{outline:1px dashed #9adeca;border-radius:10px}
+footer #dropzone #manage-resources{padding:4px 8px;gap:8px;min-height:29px;font-size:13px;color:#b8c3cf;border-radius:10px;width:fit-content;max-width:100%}
+.resource-icon{display:flex;color:#95c7bd}
+#resource-mini{display:none}
+footer .controls{gap:5px;flex-wrap:nowrap;color:#bac5d0}
+footer .controls>*{padding:0!important;font-size:12px!important}
+footer .controls button,.picker select{background:none;border:0;color:inherit;cursor:pointer}
+footer .controls button{display:grid;place-items:center;width:30px;height:29px;border-radius:9px}
+footer .controls button:hover,footer #dropzone #manage-resources:hover,.picker:hover{background:#ffffff0b;color:#f0fffb}
+.picker{display:flex;align-items:center;position:relative;border-radius:9px}
+.picker select{appearance:none;padding:4px 23px 4px 8px;font:500 12px/20px system-ui}
+.picker svg{position:absolute;right:5px;width:14px;pointer-events:none}
+.picker option{background:#171e26}
+footer .sourceMode{display:flex;align-items:center;gap:7px;cursor:pointer;margin:0 8px;white-space:nowrap}
+.sourceMode input{appearance:none;width:25px;height:14px;border-radius:10px;background:#424c59;cursor:pointer;margin:0;position:relative;border:0;padding:0}
+.sourceMode input:before{content:'';position:absolute;top:3px;left:3px;background:#d4dde7;width:8px;height:8px;border-radius:50%;transition:transform .16s}
+.sourceMode input:checked{background:#8bdbc4}
+.sourceMode input:checked:before{transform:translateX(11px);background:#17362f}
+body:not(.home) footer #resource-panel{position:absolute;bottom:calc(100% + 9px);left:0;transform:none;width:100%;border:1px solid #394351;border-radius:18px;box-shadow:0 10px 30px #0005}
+footer #status{grid-row:3}
+body.home footer #resource-button-label{display:block}
+@container (max-width:555px){
+ body:not(.home) footer #resource-button-label{display:none}
+ footer .controls{gap:1px}
+ footer .sourceMode{margin:0 3px;gap:4px}
+}
+@container (max-width:345px){
+ footer .sourceMode{font-size:0!important;gap:0}
+ .picker select{font-size:11px}
+}
+@container (max-width:345px){
+ footer .sourceMode:after{content:'Sources';font:11px system-ui;margin-left:4px}
+}
+@container (max-width:295px){
+ footer .sourceMode:after{content:'Src';font-size:10px}
+ footer .controls button{width:24px}
+ footer #dropzone #manage-resources{padding:4px}
+}
