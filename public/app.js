@@ -5,24 +5,33 @@ let history=[], controller=null, configured=false;
 const normalFeedback='';
 function setBusy(busy){send.disabled=busy||(typeof resourceBusy!=='undefined'&&resourceBusy);stop.hidden=!busy;model.disabled=busy;newChat.disabled=busy;feedback.textContent=busy?'Retrieving resources and generating response…':normalFeedback;if(typeof lockResources==='function')lockResources(busy);}
 function message(role,text=''){
-  welcome.hidden=true;document.body.classList.remove('home');const node=document.createElement('article');node.className='message '+role;
-  const label=document.createElement('div');label.className='role';label.textContent=role==='user'?'YOU':'AI TUTOR';
+  if(document.body.classList.contains('home'))BWOcta.leave();welcome.hidden=true;const node=document.createElement('article');node.className='message '+role;
+  const label=document.createElement('div');label.className='role';if(role==='user')label.textContent='You';else label.append(BWOcta.mark(),'BrainWave AI');
   const content=document.createElement('div');content.className='content';content.textContent=text;node.append(label,content);list.append(node);return {node,content};
+}
+function thinking(node,on){node.classList.toggle('is-thinking',on);BWOcta.spin(node.querySelector('.role .octa'),on);}
+const explain=err=>err instanceof TypeError?'BrainWave’s local server isn’t responding. Open Start.bat again, then try once more.':err.message;
+// A failed reply says what happened and offers the same question again.
+function failed(content,err,again){
+ const stopped=err.name==='AbortError',p=document.createElement('p'),b=document.createElement('button');
+ p.className='failure';p.textContent=stopped?'You stopped this answer.':explain(err);
+ b.type='button';b.className='retry';b.textContent='Try again';b.onclick=()=>{if(!controller)again()};content.replaceChildren(p,b);
 }
 function notice(node,text){const n=document.createElement('div');n.className='notice';n.textContent=text;node.append(n);}
 function scrollEnd(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});}
 function nearEnd(){return document.documentElement.scrollHeight-window.scrollY-window.innerHeight<240;}
-async function check(){try{const r=await fetch('/api/status');const d=await r.json();configured=d.configured;status.textContent=configured?'● API key configured · local session':'Source search only · Add Groq key to .env.local for tutoring.';status.className=configured?'ready':'error';status.hidden=configured;}catch{status.textContent='Local server unavailable. Open Start.bat again.';status.className='error';status.hidden=false;}setBusy(false);}
+async function check(){try{const r=await fetch('/api/status');const d=await r.json();configured=d.configured;status.textContent=configured?'● API key configured · local session':'No Groq key yet, so BrainWave can search your sources but not teach. Add the key to .env.local, then restart.';status.className=configured?'ready':'error';status.hidden=configured;}catch{status.textContent='Local server unavailable. Open Start.bat again.';status.className='error';status.hidden=false;}setBusy(false);}
 async function submit(ready=false){
  const text=input.value.trim();if(interview&&text)return respond(text);if(!text||controller||resourceBusy)return;
  if(!configured||$('#inspect').checked)return explore(text);
  if(!ready&&!history.length&&!localStorage.getItem(profileKey())&&/teach|study|learn|module|revise|explain|compare/i.test(text))return personalise(text,true);
+ list.querySelectorAll('.retry').forEach(b=>b.remove());
  const requestMessages=[...history.slice(-20),{role:'user',content:text}];
  panel.hidden=true;manage.setAttribute('aria-expanded','false');
- if(!ready)message('user',text);input.value='';const {node,content}=message('assistant');scrollEnd();
+ if(!ready)message('user',text);input.value='';const {node,content}=message('assistant');thinking(node,true);scrollEnd();
  controller=new AbortController();setBusy(true);let answer='',finished=false,reason=null,renderTimer=null;
  function scheduleRender(){if(!content.children.length){content.innerHTML='<span class="thinking">Preparing your explanation…</span>'}}
- function finishRender(){if(answer.trim())showLesson(content,answer,text)}
+ function finishRender(){thinking(node,false);if(answer.trim())showLesson(content,answer,text)}
   try{
   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fallback:true,planner:$('#planner').checked,...profile(),model:model.value,messages:requestMessages,courseId:coursesSelect.value}),signal:controller.signal});
   if(!response.ok){const data=await response.json();throw new Error(data.error||'Request failed.');}
@@ -32,14 +41,13 @@ async function submit(ready=false){
   buffer+=decoder.decode();if(buffer.trim())event(buffer);if(!finished)throw new Error('Response was interrupted.');if(!answer.trim())throw new Error('The model returned no visible text. Try a shorter question.');
   history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];if(reason==='length')notice(node,'Automatic continuation reached its safety limit. Your partial answer is saved; type Continue to resume.');
  }catch(err){
-  if(!answer.trim())content.textContent='No complete response.';
-  if(answer.trim()){history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];notice(node,`${err.name==='AbortError'?'Stopped.':err.message} Partial answer saved. Type Continue when ready.`);input.value='Continue';}else{notice(node,err.name==='AbortError'?'Stopped.':err.message);input.value=text;}
+  if(answer.trim()){history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];notice(node,`${err.name==='AbortError'?'Stopped.':explain(err)} The part above is saved. Send Continue to carry on.`);input.value='Continue';}else{failed(content,err,()=>{node.remove();input.value=text;submit(true)});input.value=text;}
  }finally{finishRender();controller=null;setBusy(false);input.focus({preventScroll:true});}
 }
 $('#composer').addEventListener('submit',e=>{e.preventDefault();submit();});
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}});
 stop.addEventListener('click',()=>controller?.abort());
-function resetChat(){if(controller)return;interview=null;input.placeholder=originalHint;clearThreads();history=[];$('#clarify').hidden=true;list.querySelectorAll('.message').forEach(n=>n.remove());welcome.hidden=false;document.body.classList.add('home');input.value='';input.focus();}
+function resetChat(){if(controller)return;interview=null;input.placeholder=originalHint;clearThreads();history=[];$('#clarify').hidden=true;list.querySelectorAll('.message').forEach(n=>n.remove());welcome.hidden=false;if(!document.body.classList.contains('home'))BWOcta.enter();input.value='';input.focus({preventScroll:true});}
 newChat.addEventListener('click',resetChat);
 document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;input.focus();}));
 check();
@@ -48,9 +56,18 @@ const tools=document.querySelector('.controls');
 $('.composer-stack').append(tools);$('header').replaceWith($('.brand'));
 tools.insertAdjacentHTML('beforeend','<label><input type="checkbox" id="inspect"> Sources only</label><button id="stats" aria-label="Settings and usage">⚙</button>');
 const profileKey=()=> 'bw-profile-'+coursesSelect.value;
-const profile=()=>JSON.parse(localStorage.getItem(profileKey())||'{}');
+const saved=()=>JSON.parse(localStorage.getItem(profileKey())||'{}');
+const profile=()=>{const {exam,preferences}=saved();return exam?{exam,preferences}:{}};
 function count(kind,d){const k='bw-'+kind;localStorage.setItem(k,String(Number(localStorage.getItem(k)||0)+d.tokens))}
-$('#stats').onclick=()=>{$('#counts').textContent=['Lessons','Clarify','Routing'].map(k=>k+' · '+(localStorage.getItem('bw-'+k)||0)).join('  /  ')+' tokens reported by Groq on this browser. Missing usage is excluded.';$('#progress').textContent='Exam coverage · '+(localStorage.getItem('coverage-'+coursesSelect.value)||'No topics marked complete');$('#settings').showModal()};
+$('#stats').onclick=()=>{
+ const p=saved(),pairs=(box,rows)=>{box.replaceChildren();for(const [k,v] of rows){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=k;d.textContent=v;box.append(t,d)}};
+ const box=document.createElement(p.answers?.length?'dl':'p');
+ if(p.answers?.length){box.className='answers';pairs(box,p.answers)}else box.textContent=p.preferences||'None saved yet. BrainWave asks before your first lesson.';
+ $('#prefs').replaceChildren(box);$('#forget').hidden=!p.preferences;
+ $('#progress').textContent=localStorage.getItem('coverage-'+coursesSelect.value)||'Nothing marked complete yet. Use “Mark module complete” under a lesson’s exam importance.';
+ pairs($('#counts'),[['Lessons','Lessons'],['Clarify','Clarify'],['Search','Routing']].map(([k,id])=>[k,Number(localStorage.getItem('bw-'+id)||0).toLocaleString()+' tokens']));
+ $('#settings').showModal()};
+$('#settings').addEventListener('click',e=>{if(e.target===$('#settings'))$('#settings').close()});
 $('#dismiss').onclick=()=>$('#settings').close();
 $('#edit').onclick=()=>{$('#settings').close();if(!controller&&!interview)personalise('',false)};
 $('#forget').onclick=()=>{localStorage.removeItem(profileKey());$('#settings').close()};
@@ -63,13 +80,13 @@ function present(target,text){
 }
 async function explore(text){
  if(!coursesSelect.value){panel.hidden=false;resourceStatus.textContent='Select a course with files first.';return}
- controller=new AbortController();setBusy(true);panel.hidden=true;message('user',text);const {content}=message('assistant');scrollEnd();input.value='';
+ controller=new AbortController();setBusy(true);panel.hidden=true;message('user',text);const asked=list.lastElementChild,{node,content}=message('assistant');thinking(node,true);scrollEnd();input.value='';
  try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({mode:'sources',model:model.value,courseId:coursesSelect.value,messages:[{role:'user',content:text}],...profile()})});const d=await r.json();if(!r.ok)throw Error(d.error);
  if(d.examProfile)content.append(BWRender.weightage({...d,profile:d.examProfile}));
  if(d.missing?.length)notice(content,'Check coverage · '+d.missing.join(', '));
  notice(content,d.ambiguous?'Which case do you mean — pipe flow, a flat plate, or another geometry?':d.sources.length?'Local search · Check these passages against the original.':'No matches. Try a topic name or add resources.');
  for(const [i,s] of d.sources.entries()){const box=document.createElement('details'),title=document.createElement('summary'),p=document.createElement('p');title.textContent=s.location+' · '+s.name;p.textContent=s.text;box.open=i===d.sources.findIndex(x=>x.category!=='handout');box.append(title,p);content.append(box)}
- }catch(e){notice(content,e.message)}finally{controller=null;setBusy(false)}
+ }catch(e){failed(content,e,()=>{node.remove();asked.remove();explore(text)})}finally{thinking(node,false);controller=null;setBusy(false)}
 }
 $('#planner').checked=localStorage.getItem('bw-planner')==='true';
 $('#planner').onchange=()=>localStorage.setItem('bw-planner',$('#planner').checked);

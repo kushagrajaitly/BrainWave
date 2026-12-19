@@ -34,11 +34,11 @@ function createServer({fetcher = globalThis.fetch, getKey = loadKey, store = cre
       const img=path.join(ROOT,route);if(!fs.existsSync(img))return json(res,404,{error:'Page unavailable'});
       res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'private, max-age=300'});return fs.createReadStream(img).pipe(res);
     }
-    const allowed = ['/','/index.html','/style.css','/app.js','/lesson.js','/resources.js','/render.js','/visuals.js','/math-config.js','/vendor/mathjax.js','/calculator.js'];
+    const allowed = ['/','/index.html','/style.css','/fonts/hanken-latin.woff2','/fonts/hanken-latin-ext.woff2','/octahedron.js','/app.js','/lesson.js','/resources.js','/render.js','/visuals.js','/math-config.js','/vendor/mathjax.js','/calculator.js'];
     if (req.method === 'GET' && allowed.includes(route)) {
       const file = route === '/' ? '/index.html' : route;
-      const type = {'.html':'text/html','.css':'text/css','.js':'text/javascript'}[path.extname(file)];
-      res.writeHead(200, {'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});
+      const type = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.woff2':'font/woff2'}[path.extname(file)],font=type==='font/woff2';
+      res.writeHead(200, {'Content-Type':font?type:type+'; charset=utf-8','Cache-Control':font?'private, max-age=86400':'no-store'});
       return res.end(fs.readFileSync(file==='/calculator.js'?path.join(ROOT,'calculator.js'):path.join(ROOT,'public',file)));
     }
     if (req.method === 'GET' && route === '/api/status') return json(res,200,{configured:!!getKey(),models:MODELS});

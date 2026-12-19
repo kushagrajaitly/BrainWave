@@ -1,7 +1,7 @@
-# BrainWave · V0.7 decision record
+# BrainWave · V0.75 decision record
 18 December 2026 · Read before editing. This is the product brief and acceptance checklist, not a claim that every item ships today. Reconstructed from available conversation, screenshots and project files.
 
-**Keep the product at V0.7 until Kush explicitly requests another version.** Update this record with decisions, exceptions and tests. Later corrections override older suggestions. Keep the capital W. Never silently drop an existing feature.
+**V0.75 was requested on 19 December 2026. Keep the product at V0.75 until Kush explicitly requests another version.** Update this record with decisions, exceptions and tests. Later corrections override older suggestions. Keep the capital W. Never silently drop an existing feature.
 
 ## What success feels like
 A BITS student with limited time, no personal notes and an upcoming exam can start with a topic and leave able to attempt a representative question. Teach like a mentor. Spend more time where it earns exam preparation value while keeping prerequisites in conceptual order. Reuse indexed facts and calculations, write the explanation for this learner each time.
@@ -20,7 +20,7 @@ Use short readable paragraphs. Tables assist comparisons. Highlight stacked frac
 Put useful diagrams beside the relevant explanation or numerical. Label axes, dimensions, directions and forces as appropriate. Explain what to notice. Use sliders or simulations when changing a variable teaches the relationship. Avoid decorative filler. If a visual fails, retain a usable text explanation and practice problem.
 
 ## Personalization
-Ask 2–4 relevant unanswered questions when needed, one at a time inside chat. No modal questionnaire. Use tappable answers, sliders where natural, free text and a visible “Skip?” action. Reuse saved preferences locally, allow editing and reset. Skip should start teaching immediately.
+Ask 2–4 relevant unanswered questions when needed, all together in one card inside chat (changed 19 December 2026, previously one at a time). Every question is optional. No modal questionnaire. Use tappable answers, sliders where natural, free text and a visible “Skip?” action. Reuse saved preferences locally, allow editing and reset. Skip should start teaching immediately.
 
 Approved bank, preserving original numbers:
 - 3 Exam preparation or understanding? 4 How familiar are the prerequisites? 6 Which part is difficult? 7 Which exam?
@@ -37,7 +37,7 @@ Approved bank, preserving original numbers:
 5. Regression checks include reverse selection, touch, long formulas, changed selection, scrolling during generation, repeated follow-ups and agreement with lesson arithmetic.
 
 ## Interface
-Minimal dark and mint, BrainWave logo top left, no full top bar. Large opening invitation, centered composer, resource drop below. Transition to conversation on input. Compact bottom composer with model and New chat nearby, usage in settings. Body 18 px, tables 17 px. No focus mode. Reveal in smooth readable parts. Scrolling up immediately stops following output. Never yank the reader down or shake as math loads.
+Minimal dark, blue to grey (see V0.75 visual update), BrainWave logo top left, no full top bar. Large opening invitation, centered composer, resource drop below. Transition to conversation on input. Compact bottom composer with model and New chat nearby, usage in settings. Body 18 px, tables 17 px. No focus mode. Reveal in smooth readable parts. Scrolling up immediately stops following output. Never yank the reader down or shake as math loads.
 
 ## Resources and retrieval
 Fluid Mechanics first, then other course folders for Mathematics III, Mechanics of Solids, Materials Science and Applied Thermodynamics. Keep Drive originals intact. Separate handouts, textbooks, notes, slides, tutorials, assignments, papers by exam and year, and solutions. Provide local import fallback. Audit duplicates, scans, unreadable pages, edition differences and omissions. Keep source pages and references. Summaries alone lose evidence.
@@ -45,7 +45,7 @@ Fluid Mechanics first, then other course folders for Mathematics III, Mechanics 
 Index once locally. Target private Supabase metadata and searchable passages. Split multi-topic requests, reserve evidence per topic, include handout scope, relevant textbook pages and PYQs, check neighbors and coverage. Combine exact and semantic retrieval where available. Resolve Reynolds number using geometry and surrounding context. Ask when pipe and flat plate remain ambiguous. A separate structured planner is optional. Report gaps honestly.
 
 ## Operations and open checks
-Local Windows testing first. Free services only, no bundled keys, no public deployment. Track lesson and Clarify usage separately. Prefer a suitable smaller model for short doubts. When all free capacity runs out pause generation with reset information, no waiting list. Invite-only hosting, BITS login and orb transition remain later work.
+Local Windows testing first. Free services only, no bundled keys, no public deployment. Track lesson and Clarify usage separately. Prefer a suitable smaller model for short doubts. When all free capacity runs out pause generation with reset information, no waiting list. Invite-only hosting, BITS login remain later work.
 
 Current limitations include finite heading aliases and visual templates, partial personalization bank, optional semantic retrieval, incomplete OCR and cloud synchronization. Full quota handling, physical Windows and touch testing, and live model quality remain to verify. Do not infer readiness from automated test counts.
 
@@ -57,3 +57,20 @@ Use one continuous Clarify chat per main conversation. No tabs. The raised hand 
 For exam prep, prioritize recurring numerical tasks within a topic. Teach recognition, essential theory, setup, solution, variations and hidden practice. Do not assign the full marks of a compound question to each task. Task-level paper mapping and enforcement against invented exam percentages remain open.
 
 Browser regression used scripted replies and malformed visual inputs. The profile is a labeled quadratic approximation. Recovery for arbitrary unsupported illustrations remains limited. No live Groq or native Windows validation.
+
+## V0.75 visual update
+Requested by Kush on 19 December 2026. Design only. Teaching, retrieval and Clarify logic are unchanged from the V0.72 folder.
+- Permanently dark. Near-black charcoal grey surfaces with blue only as a touch: icons, selected answers, focus, main action (Kush asked for darker and greyer after the first navy pass). Tokens sit at the top of the V0.75 section in public/style.css. Importance badges brighten with priority. Right and wrong answers and warnings keep a muted hue because meaning comes before palette. Diagrams keep one sand tone for contrast.
+- Landing keeps the V0.72 layout. Behind it, a near full-height wireframe octahedron turns once every 30 s with a faint glow. It stays in the background and dims behind the headline.
+- Starting a chat shrinks that octahedron into the first BrainWave AI icon while the composer glides down. New chat reverses it.
+- The assistant is labelled BrainWave AI. The only BrainWave icon is the octahedron. It turns at 12 frames per second while thinking, also in Clarify. Do not add a second loader.
+- All octahedron code is in public/octahedron.js. No libraries. Canvas 2D fallback without WebGL. Reduced-motion users get a still shape and no flight.
+
+## V0.75 second design pass
+Approved by Kush on 19 December 2026.
+- Hanken Grotesk is bundled in public/fonts (open licence, OFL.txt) so every device looks the same. No font requests leave the computer.
+- The octahedron's edges brighten slightly while the chat box has focus. The Clarify hand is hidden on the landing page and returns with the conversation.
+- Diagrams, graphs and simulations sit directly on the page. Only practice gets a card. No type labels above titles. Graph axes use round marks, with a narrower drawing and larger text on phones.
+- Priority badges are skipped on structural headings such as Takeaway, Why and What you need.
+- Settings lead with learning preferences and exam coverage. Token usage is last. Resources copy is in plain words.
+- A failed reply states the reason and offers Try again, which resends the same question without duplicating it.

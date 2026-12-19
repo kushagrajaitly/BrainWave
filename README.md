@@ -1,4 +1,4 @@
-# BrainWave V0.7 · Private Windows test build
+# BrainWave V0.75 · Private Windows test build
 
 Extract the whole ZIP to a writable folder. Use Windows with Node.js 22 or newer and npm. Keep this build private because it contains your course materials.
 
@@ -9,6 +9,9 @@ Extract the whole ZIP to a writable folder. Use Windows with Node.js 22 or newer
 5. The two Groq models can fall back to each other on initial throttling or unavailability. Use a free-tier account. Requests include the question, recent context, preferences and selected excerpts. AI search is off by default. Token totals depend on provider reporting. Keep secrets out of course folders. This is a localhost prototype with no public login or hosting.
 6. Optional embeddings for new uploads may download a model. To index the full bundled library semantically, set BW_EMBED_ALL=1 before starting. This may be slow. The default prepared course uses local text ranking and topic rules. The app reads its local snapshot, independently of Supabase. Do not paste database credentials into the browser.
 7. Run node --test *.test.js in the extracted folder for regression checks on the original shipped dataset. QA fixtures use simulated API responses. Read the test report before using weights for study planning.
+
+V0.75 changes
+New look: permanently dark, blue to grey. A slow wireframe octahedron sits behind the landing page, then shrinks into the BrainWave AI icon when a chat starts. The same icon turns while the AI is thinking. Teaching, search and Clarify behave as in V0.7.
 
 V0.7 changes
 Questions appear in chat. Tap a reply, type an answer, or use Skip? to proceed. Use Settings to edit saved preferences. Click a formula to discuss it or select lesson prose and choose Clarify. The panel retains follow-ups until closed. Press Escape to dismiss. Answers are revealed in animated groups after generation. For local model access use your existing .env.local only on your own machine. The previous V0.7 PDF describes the base release. The current regression log is qa/v071.log. No live Groq requests were made during this patch.

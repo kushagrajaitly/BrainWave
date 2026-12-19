@@ -9,24 +9,40 @@ function personalise(text,start){
  if(!/compre\b|mid.?sem/i.test(text))qs.push(['Which exam are you preparing for?',['Compre','Midsem','Learning for understanding']]);
  if(!/from scratch|beginner/i.test(text))qs.push(['How familiar are you with the prerequisites?']);
  qs.push(/flow|cycle|beam|force|numerical|buoy|stress|fluid|reynold/i.test(text+' '+currentCourse()?.name)?['Where do you usually get stuck?',['Choosing a formula','Calculations','Concepts']]:['Would real-life examples help?',['Yes','Only if needed','No']]);
- interview={text,start,qs,answers:[],exam:/mid.?sem/i.test(text)?'midsem':'compre',draft:input.value};input.value='';askNext()
+ interview={text,start,qs,exam:/mid.?sem/i.test(text)?'midsem':'compre',draft:input.value};input.value='';askAll()
 }
-function askNext(){
- const [q,choices]=interview.qs[0],{content}=message('assistant',q),row=el('div','','chips');interview.row=row;content.append(row);
- const add=(s,fn)=>{const b=el('button',s);b.onclick=fn;row.append(b);return b};
- if(choices)choices.forEach(c=>add(c,()=>respond(c)));else{
- const range=el('input');range.type='range';range.min=0;range.max=4;range.value=2;range.setAttribute('aria-label',q);row.append(range);
- const b=add('',()=>respond(b.textContent));range.oninput=()=>b.textContent=['From scratch','A little','Know the basics','Comfortable','Very confident'][range.value];range.oninput()
+// Every question sits in one card. Each is optional, and one button sends them together.
+function askAll(){
+ const i=interview,{content}=message('assistant'),card=el('form','','questions');i.card=card;i.picked=i.qs.map(()=>'');
+ i.qs.forEach(([q,choices],n)=>{
+ const set=el('fieldset'),row=el('div','','chips');set.append(el('legend',q),row);card.append(set);
+ if(choices)for(const c of choices){
+ const b=el('button',c);b.type='button';b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{i.picked[n]=i.picked[n]===c?'':c;row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===i.picked[n])))};
+ row.append(b)
+ }else{
+ const range=el('input'),label=el('output','Slide to choose');range.type='range';range.min=0;range.max=4;range.value=2;range.setAttribute('aria-label',q);
+ range.oninput=range.onclick=()=>{i.picked[n]=label.textContent=['From scratch','A little','Know the basics','Comfortable','Very confident'][range.value];range.setAttribute('aria-valuetext',label.textContent);label.className='set'};
+ row.append(range,label)
  }
- add('Skip?',()=>respond('',true));input.placeholder='Or type your answer…';scrollEnd()
+ });
+ const actions=el('div','','question-actions'),go=el('button',i.start?'Start learning':'Save','primary'),skip=el('button','Skip?','skip');
+ go.type='submit';skip.type='button';skip.onclick=()=>respond('',true);actions.append(go,skip);card.append(actions);
+ card.onsubmit=e=>{e.preventDefault();respond()};
+ content.append(card);input.placeholder='Or type anything else I should know…';scrollEnd()
 }
-function respond(a,skip=false){
- const i=interview;if(!i)return;i.row.remove();const [q]=i.qs.shift();
- if(!skip){message('user',a);i.answers.push(q+' '+a.slice(0,110));if(/mid.?sem/i.test(a))i.exam='midsem'}
- input.value='';if(!skip&&i.qs.length)return askNext();
- if(i.answers.length)localStorage.setItem(profileKey(),JSON.stringify({exam:i.exam,preferences:i.answers.join(' ').slice(0,250)}));
- interview=null;input.placeholder=originalHint;input.value=i.start?i.text:i.draft;
- if(i.start)submit(true);else message('assistant',i.answers.length?'Preferences saved.':'Preferences unchanged.')
+// note: text typed in the composer instead of, or as well as, the card.
+function respond(note='',skip=false){
+ const i=interview;if(!i)return;interview=null;
+ const answers=skip?[]:i.qs.map(([q],n)=>i.picked[n]&&[q,i.picked[n]]).filter(Boolean);
+ if(answers.length){const sum=el('dl','','answers');for(const [q,v] of answers)sum.append(el('dt',q),el('dd',v));i.card.replaceWith(sum)}
+ else i.card.replaceWith(el('span',note?'Noted.':'Skipped.','muted'));
+ if(note)message('user',note);
+ if(/mid.?sem/i.test(answers.map(x=>x[1]).join(' ')+' '+note))i.exam='midsem';
+ const prefs=[note.slice(0,110),...answers.map(x=>x.join(' '))].filter(Boolean);
+ if(prefs.length)localStorage.setItem(profileKey(),JSON.stringify({exam:i.exam,preferences:prefs.join(' ').slice(0,250),answers:[...answers,...(note?[['You added',note.slice(0,110)]]:[])]}));
+ input.placeholder=originalHint;input.value=i.start?i.text:i.draft;
+ if(i.start)submit(true);else message('assistant',prefs.length?'Preferences saved.':'Preferences unchanged.')
 }
 function cleanReply(raw){
  const vars=Object.create(null);
@@ -115,12 +131,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!side.hidden)closeS
 draft.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#ask').requestSubmit()}};
 $('#ask').onsubmit=async e=>{
  e.preventDefault();const q=draft.value.trim();if(run||!q)return;
- const out=el('div','Thinking…','content'),selected=pending;
+ const out=el('div','','content'),selected=pending,spinner=BWOcta.mark(),wait=el('span','','thinking');wait.append(spinner,'Thinking…');out.append(wait);
  if(selected){
  const d=el('details'),quote=el('div',null,'excerpt');d.append(el('summary','1 selection'),quote);bodyLog.append(d);
  BWRender.render(quote,selected.quote,{allowVisuals:false});detach()
  }
- bodyLog.append(el('div',q,'my-doubt'),out);
+ bodyLog.append(el('div',q,'my-doubt'),out);BWOcta.spin(spinner,true);
  const ac=run=new AbortController();$('#ask button').disabled=true;draft.value='';log.scrollTop=log.scrollHeight;
  const lesson=list.querySelector('.message.assistant:last-child .content')?.innerText||'';
  const content=(selected?'Context: '+selected.ctx+'\nSelected: '+selected.quote.slice(0,3500):'Lesson: '+lesson.slice(0,550))+'\nQuestion: '+q;
@@ -130,28 +146,28 @@ $('#ask').onsubmit=async e=>{
  for(const line of (await resp.text()).trim().split('\n')){const x=JSON.parse(line);if(x.type==='usage')count('Clarify',x);if(x.type==='text')answer+=x.text;if(x.type==='error')throw Error(x.error)}
  if(ac.signal.aborted)return;answer=cleanReply(answer)||'Please rephrase that question.';BWRender.render(out,answer,{allowVisuals:false});
  turns.push({role:'user',content:selected?'Selected: '+selected.quote.slice(0,800)+'\nQuestion: '+q:q},{role:'assistant',content:answer})
- }catch(err){out.textContent=err.message}finally{if(run===ac){run=null;$('#ask button').disabled=false;log.scrollTop=log.scrollHeight}}
+ }catch(err){if(ac.signal.aborted)return;out.textContent=explain(err);if(!draft.value)draft.value=q}finally{if(run===ac){run=null;$('#ask button').disabled=false;log.scrollTop=log.scrollHeight}}
 };
 function illustrate(topic){
  const f=el('figure',null,'sketch');
  let caption,body;
  if(/pipe|bernoulli/i.test(topic)){
  caption='For steady incompressible flow, the same volume passes through both sections each second. A narrower section means faster flow.';
- body=`<path d="M20 54H200Q255 54 310 93H524V157H310Q255 196 200 196H20" fill="#193e50" stroke="#83cadf" stroke-width="3"/>
+ body=`<path d="M20 54H200Q255 54 310 93H524V157H310Q255 196 200 196H20" fill="#1b3150" stroke="#8fb0d8" stroke-width="3"/>
  <path d="M55 125h60M325 125h130" class="mint"/><text x="48" y="33">Larger area</text><text x="320" y="73">Higher speed</text><text x="190" y="233">A₁V₁ = A₂V₂</text>`
  }else if(/jet/i.test(topic)){
  caption='A jet strikes a stationary plate. Outgoing water has no normal velocity, so the plate receives the incoming normal momentum flux.';
  body=`<path d="M25 110H295Q330 110 330 36M25 140H295Q330 140 330 214" stroke="#73b8ef" fill="none" stroke-width="14"/><rect x="342" y="25" width="14" height="200" fill="#ccc"/><path d="M60 125H220" class="mint"/><path d="M356 125H490" class="gold"/><text x="45" y="83">Incoming jet</text><text x="365" y="103">Force on plate</text>`
  }else if(/hydrostatic|fluid statics/i.test(topic)){
  caption='Gauge pressure increases linearly with depth. Longer arrows show greater pressure against the wall.';
- body=`<rect x="38" y="45" width="268" height="170" fill="#193e50"/><path d="M38 45H306" stroke="#65c9e5" stroke-width="3"/><path d="M306 22V215H38" stroke="#adbfc9" stroke-width="6" fill="none"/>${[1,2,3,4].map(i=>'<path class="mint" d="M'+(290-42*i)+' '+(45+i*38)+'H292"/>').join('')}<text x="42" y="32">Free surface</text><text x="331" y="136">p = ρgh</text>`
+ body=`<rect x="38" y="45" width="268" height="170" fill="#1b3150"/><path d="M38 45H306" stroke="#8fb8ea" stroke-width="3"/><path d="M306 22V215H38" stroke="#adbfc9" stroke-width="6" fill="none"/>${[1,2,3,4].map(i=>'<path class="mint" d="M'+(290-42*i)+' '+(45+i*38)+'H292"/>').join('')}<text x="42" y="32">Free surface</text><text x="331" y="136">p = ρgh</text>`
  }else{
  caption='A fully immersed block. Compare the upward force from displaced water with the block’s weight. Arrows show direction only.';
- body=`<path fill="#193e50" d="M24 75H516V230H24Z"/><path d="M24 75H516" stroke="#79c8f7" stroke-width="2"/><text x="40" y="61">Water</text><path d="M220 98H310L330 85H240Z" fill="#bdd7eb"/><path d="M310 98L330 85V158L310 171Z" fill="#536885"/><rect x="220" y="98" width="90" height="73" fill="#869eb9"/><path d="M266 134V24" class="mint"/><path d="M266 134V217" class="gold"/><circle cx="266" cy="134" r="5" fill="white"/><text x="289" y="39">Buoyancy</text><text x="289" y="214">Weight</text>`
+ body=`<path fill="#1b3150" d="M24 75H516V230H24Z"/><path d="M24 75H516" stroke="#79c8f7" stroke-width="2"/><text x="40" y="61">Water</text><path d="M220 98H310L330 85H240Z" fill="#bdd7eb"/><path d="M310 98L330 85V158L310 171Z" fill="#536885"/><rect x="220" y="98" width="90" height="73" fill="#869eb9"/><path d="M266 134V24" class="mint"/><path d="M266 134V217" class="gold"/><circle cx="266" cy="134" r="5" fill="white"/><text x="289" y="39">Buoyancy</text><text x="289" y="214">Weight</text>`
  }
  const id='v'+crypto.randomUUID();
- f.innerHTML=`<svg viewBox="0 0 540 250" fill="#dfebf4" font-size="17" aria-hidden="true"><defs>${['#77efd0','#ffc17d'].map((col,i)=>'<marker id="'+id+i+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="'+col+'" d="M0 0L6 3L0 6Z"/></marker>').join('')}</defs>${body}</svg>`;
- f.querySelectorAll('.mint,.gold').forEach(n=>{const g=n.classList.contains('gold');n.setAttribute('stroke',g?'#ffc17d':'#77efd0');n.setAttribute('stroke-width',4);n.setAttribute('marker-end','url(#'+id+Number(g)+')')});
+ f.innerHTML=`<svg viewBox="0 0 540 250" fill="#dfebf4" font-size="17" aria-hidden="true"><defs>${['#9cc0f0','#d8be93'].map((col,i)=>'<marker id="'+id+i+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="'+col+'" d="M0 0L6 3L0 6Z"/></marker>').join('')}</defs>${body}</svg>`;
+ f.querySelectorAll('.mint,.gold').forEach(n=>{const g=n.classList.contains('gold');n.setAttribute('stroke',g?'#d8be93':'#9cc0f0');n.setAttribute('stroke-width',4);n.setAttribute('marker-end','url(#'+id+Number(g)+')')});
  f.append(el('figcaption',caption));return f
 }
 
@@ -169,7 +185,7 @@ function priorityTags(root,profile){
  for(const h of root.querySelectorAll('h2,h3,h4,h5,h6,p:has(>strong:only-child)')){
  if(h.closest('.visual-card, .weight-card')||h.querySelector('.priority')||h.matches('p')&&h.textContent.trim()!==h.querySelector('strong').textContent.trim())continue;
  const title=norm(h.textContent).replace(/^\d+\s*/,'');
- if(!title||/^(?:module \d|practice|guided|worked|example|solution|step |summary|recap|quick check|try |key takeaway|references|revision|exam tips|common mistakes)/.test(title))continue;
+ if(!title||/^(?:module \d|practice|guided|worked|example|solution|step |summary|recap|quick check|try |key |takeaway|takeaways|check your|what you|why |before you|next |overview|introduction|conclusion|in short|references|revision|exam tips|common mistakes)/.test(title))continue;
  const link=aliases.find(([r])=>r.test(title));
  const base=/fluid properties|properties of fluids|units and dimensions|basic units/.test(title);
  const t=profile?.topics?.find(x=>norm(x.topic)===title||link&&x.topic===link[1]);
