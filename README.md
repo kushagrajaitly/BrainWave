@@ -74,7 +74,7 @@ The server runs on your computer. When you ask for a lesson, your question, rece
 | Teaching instructions | `teaching-prompt.txt` |
 | Interface | `public/` |
 
-More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Product decisions are recorded in [BrainWave-Decisions.md](BrainWave-Decisions.md).
+More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Product decisions are recorded in [BrainWave-Decisions.md](BrainWave-Decisions.md). The [docs index](docs/README.md) lists every document in this repository.
 
 ## Tests
 
@@ -82,9 +82,9 @@ More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Product decision
 npm test
 ```
 
-V0.7.5 passes all 102 tests with the private Fluid Mechanics library in place. On a fresh clone, `fluid.test.js` fails because it reads that library.
+V0.7.5 passes all 102 tests with the private Fluid Mechanics library in place. On a fresh clone, 34 checks pass and `fluid.test.js` fails, because it reads that library. This was confirmed on 20 December 2026.
 
-The tests use simulated AI replies. They do not measure how good live lessons are.
+The tests use simulated AI replies. They do not measure how good live lessons are. For browser checks with scripted replies, see [qa/README.md](qa/README.md).
 
 ## Version history
 

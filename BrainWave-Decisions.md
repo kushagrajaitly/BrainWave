@@ -74,3 +74,10 @@ Approved by Kush on 19 December 2026.
 - Priority badges are skipped on structural headings such as Takeaway, Why and What you need.
 - Settings lead with learning preferences and exam coverage. Token usage is last. Resources copy is in plain words.
 - A failed reply states the reason and offers Try again, which resends the same question without duplicating it.
+
+## Repository documentation refresh
+20 December 2026. Documentation only. No product, design, teaching, retrieval or Clarify change. The product stays at V0.75.
+- Added docs/README.md (index of documents) and qa/README.md (how to run the mock server and the Clarify check).
+- README test note now states the fresh-clone result: 34 checks pass, fluid.test.js fails because it reads the private Fluid Mechanics library. The 102-test figure is for the full private library.
+- Open: docs/images/home.png does not show the large background octahedron described under V0.75 visual update. Retake it from a running app and confirm the shape draws before publishing. If it still does not draw, treat that as a bug.
+- Open: no open-source licence chosen. Run a full commit history check for secrets before the repository is made public.
