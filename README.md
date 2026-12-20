@@ -82,7 +82,7 @@ More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Product decision
 npm test
 ```
 
-V0.7.5 passes all 102 tests with the private Fluid Mechanics library in place. On a fresh clone, `fluid.test.js` and one resource test in `server.test.js` fail because they read that library.
+V0.7.5 passes all 102 tests with the private Fluid Mechanics library in place. On a fresh clone, `fluid.test.js` fails because it reads that library.
 
 The tests use simulated AI replies. They do not measure how good live lessons are.
 
