@@ -78,6 +78,8 @@ Approved by Kush on 19 December 2026.
 ## Repository documentation refresh
 20 December 2026. Documentation only. No product, design, teaching, retrieval or Clarify change. The product stays at V0.75.
 - Added docs/README.md (index of documents) and qa/README.md (how to run the mock server and the Clarify check).
-- README test note now states the fresh-clone result: 34 checks pass, fluid.test.js fails because it reads the private Fluid Mechanics library. The 102-test figure is for the full private library.
-- Open: docs/images/home.png does not show the large background octahedron described under V0.75 visual update. Retake it from a running app and confirm the shape draws before publishing. If it still does not draw, treat that as a bug.
+- On a fresh clone 34 checks pass and fluid.test.js fails because it reads the private Fluid Mechanics library (confirmed 20 December 2026). The 102-test figure is for the full private library.
+- Resolved 20 December 2026: docs/images/home.gif replaces the old landing screenshot and shows the turning octahedron, captured from the running app. docs/images/lesson-clarify.jpg shows a lesson beside Clarify, using scripted replies, and is labelled as such.
 - Open: no open-source licence chosen. Run a full commit history check for secrets before the repository is made public.
+- README positioning, requested by Kush on 20 December 2026: BrainWave arrives with the course material already inside, so students do not upload files. Import stays as a fallback for developers. The README no longer names Fluid Mechanics, which is only a test subject while more courses are added. The README no longer has a Tests section, and the version history is written as a short story of what each release added.
+- The Sources only checkbox and Search offline.bat are developer tools for inspecting retrieved passages without an AI call. They are not listed as product features.

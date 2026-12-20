@@ -17,8 +17,8 @@ The images used by the main README live in `images/`.
 
 | File | Shows |
 | --- | --- |
-| `images/home.png` | The landing page |
-| `images/lesson.jpg` | A lesson with a table and a boxed equation. It uses a scripted reply, not live AI output |
+| `images/home.gif` | The landing page, with the octahedron turning behind the headline |
+| `images/lesson-clarify.jpg` | A lesson with a diagram beside the Clarify side chat. It uses scripted replies, not live AI output |
 
 ## Before you edit
 

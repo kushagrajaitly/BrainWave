@@ -5,7 +5,7 @@ BrainWave is a Node.js server and a plain JavaScript web page. It has no build s
 ## What happens when you ask a question
 
 1. `intent.js` and `rag.js` work out the topics in the question.
-2. `rag.js` ranks passages from the selected course. `fluid.js` adds rules for Fluid Mechanics, such as separating pipe flow from flat-plate flow.
+2. `rag.js` ranks passages from the selected course. `fluid.js` adds the first prepared course's own rules, such as telling apart look-alike situations that need different treatment.
 3. `exam.js` and `fluid.js` collect past-paper evidence for the topic.
 4. `budget.js` trims the material to fit the model's limits.
 5. `server.js` sends the prompt to Groq and runs `calculator.js` when the model asks for a calculation.
@@ -22,7 +22,7 @@ BrainWave is a Node.js server and a plain JavaScript web page. It has no build s
 | `budget.js` | Approximate token budgeting |
 | `calculator.js` | Local arithmetic for the model and the page |
 | `exam.js` | General past-paper parsing |
-| `fluid.js` | Fluid Mechanics modules, topics and question map |
+| `fluid.js` | The first prepared course: modules, topics and question map |
 | `inventory.json` | File names and hashes that link questions to papers |
 | `teaching-prompt.txt` | Instructions for the tutor |
 | `public/app.js` | Chat, controls and settings |
