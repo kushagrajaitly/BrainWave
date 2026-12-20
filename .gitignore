@@ -4,3 +4,6 @@
 node_modules/
 resources/
 *.log
+
+# Course material stays on this computer
+figures/
