@@ -1,10 +1,11 @@
 {
-  "name": "brainwave-prototype",
+  "name": "brainwave-web",
   "version": "0.7.5",
   "private": true,
   "scripts": {
-    "start": "node server.js",
-    "test": "node --test *.test.js"
+    "start": "node local.js",
+    "test": "node --test test/*.test.js",
+    "upload": "node sync/upload.js"
   },
   "engines": {
     "node": ">=22"
@@ -12,7 +13,7 @@
   "dependencies": {
     "pdf-parse": "2.4.5"
   },
-  "optionalDependencies": {
-    "@huggingface/transformers": "3.8.1"
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
   }
 }

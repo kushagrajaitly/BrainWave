@@ -141,7 +141,7 @@ $('#ask').onsubmit=async e=>{
  const lesson=list.querySelector('.message.assistant:last-child .content')?.innerText||'';
  const content=(selected?'Context: '+selected.ctx+'\nSelected: '+selected.quote.slice(0,3500):'Lesson: '+lesson.slice(0,550))+'\nQuestion: '+q;
  try{
- const resp=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({mode:'clarify',model:'openai/gpt-oss-20b',fallback:true,courseId:coursesSelect.value,messages:[...turns.slice(-10),{role:'user',content}]})});
+ const resp=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({mode:'clarify',model:'openai/gpt-oss-20b',fallback:true,courseId:coursesSelect.value,messages:[...turns.slice(-10),{role:'user',content}]})});
  if(!resp.ok)throw Error((await resp.json()).error);let answer='';
  for(const line of (await resp.text()).trim().split('\n')){const x=JSON.parse(line);if(x.type==='usage')count('Clarify',x);if(x.type==='text')answer+=x.text;if(x.type==='error')throw Error(x.error)}
  if(ac.signal.aborted)return;answer=cleanReply(answer)||'Please rephrase that question.';BWRender.render(out,answer,{allowVisuals:false});

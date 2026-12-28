@@ -10,7 +10,7 @@ function message(role,text=''){
   const content=document.createElement('div');content.className='content';content.textContent=text;node.append(label,content);list.append(node);return {node,content};
 }
 function thinking(node,on){node.classList.toggle('is-thinking',on);BWOcta.spin(node.querySelector('.role .octa'),on);}
-const explain=err=>err instanceof TypeError?'BrainWave’s local server isn’t responding. Open Start.bat again, then try once more.':err.message;
+const explain=err=>err instanceof TypeError?'BrainWave can’t be reached. Check your internet connection, then try again.':err.message;
 // A failed reply says what happened and offers the same question again.
 function failed(content,err,again){
  const stopped=err.name==='AbortError',p=document.createElement('p'),b=document.createElement('button');
@@ -20,7 +20,28 @@ function failed(content,err,again){
 function notice(node,text){const n=document.createElement('div');n.className='notice';n.textContent=text;node.append(n);}
 function scrollEnd(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});}
 function nearEnd(){return document.documentElement.scrollHeight-window.scrollY-window.innerHeight<240;}
-async function check(){try{const r=await fetch('/api/status');const d=await r.json();configured=d.configured;status.textContent=configured?'● API key configured · local session':'No Groq key yet, so BrainWave can search your sources but not teach. Add the key to .env.local, then restart.';status.className=configured?'ready':'error';status.hidden=configured;}catch{status.textContent='Local server unavailable. Open Start.bat again.';status.className='error';status.hidden=false;}setBusy(false);}
+// Every request goes through here, so an expired invite asks for the password again.
+async function request(url,options){const r=await fetch(url,options);if(r.status===401)askInvite();return r;}
+function askInvite(){const box=$('#invite');if(!box.open)box.showModal();}
+$('#invite').addEventListener('cancel',e=>e.preventDefault());
+$('#invite-form').addEventListener('submit',async e=>{
+ e.preventDefault();const field=$('#invite-password'),error=$('#invite-error'),button=$('#invite-form button');error.textContent='';button.disabled=true;
+ try{
+  const r=await fetch('/api/enter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:field.value})});
+  if(!r.ok)throw Error((await r.json()).error);
+  field.value='';$('#invite').close();await check();await openCourses();input.focus({preventScroll:true});
+ }catch(err){error.textContent=explain(err);field.select();}finally{button.disabled=false;}
+});
+// A paused answer can end inside a diagram block. Drop that part; the next one starts it again.
+function wholeBlocks(text){return (text.match(/^```/gm)||[]).length%2?text.slice(0,text.lastIndexOf('```')).trimEnd():text;}
+function offerContinue(node,text){notice(node,text);const b=document.createElement('button');b.type='button';b.className='retry';b.textContent='Continue';b.onclick=()=>{if(!controller&&!interview){input.value='Continue';submit();}};node.append(b);}
+async function check(){
+ let problem='';
+ try{const d=await(await fetch('/api/status')).json();configured=d.configured;if(d.access==='locked')askInvite();
+  problem=d.access==='unset'?'This site has no invite password yet, so it is closed.':!d.library?'The course library is not connected yet.':!configured?'Teaching is not set up yet. You can still search the course sources.':'';
+ }catch{problem='BrainWave can’t be reached. Check your internet connection.';}
+ status.textContent=problem;status.className=problem?'error':'ready';status.hidden=!problem;setBusy(false);
+}
 async function submit(ready=false){
  const text=input.value.trim();if(interview&&text)return respond(text);if(!text||controller||resourceBusy)return;
  if(!configured||$('#inspect').checked)return explore(text);
@@ -33,15 +54,15 @@ async function submit(ready=false){
  function scheduleRender(){if(!content.children.length){content.innerHTML='<span class="thinking">Preparing your explanation…</span>'}}
  function finishRender(){thinking(node,false);if(answer.trim())showLesson(content,answer,text)}
   try{
-  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fallback:true,planner:$('#planner').checked,...profile(),model:model.value,messages:requestMessages,courseId:coursesSelect.value}),signal:controller.signal});
+  const response=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fallback:true,resume:/^continue$/i.test(text)&&history.length>0,planner:$('#planner').checked,...profile(),model:model.value,messages:requestMessages,courseId:coursesSelect.value}),signal:controller.signal});
   if(!response.ok){const data=await response.json();throw new Error(data.error||'Request failed.');}
   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='';
   function event(line){if(!line.trim())return;const data=JSON.parse(line);if(data.type==='usage')count(data.kind||'Lessons',data);else if(data.type==='text'){answer+=data.text;scheduleRender();}else if(data.type==='status'){feedback.textContent=data.text;}else if(data.type==='exam'){content.exam=data.profile;node.querySelector('.weight-card')?.remove();node.insertBefore(BWRender.weightage(data),content);}else if(data.type==='calculation'){let box=node.querySelector('.calculations');if(!box){box=document.createElement('details');box.className='calculations';const summary=document.createElement('summary');summary.textContent='Local calculation results';box.append(summary);node.append(box);}for(const result of data.results){const line=document.createElement('div');line.textContent=result.error?'Calculation error: '+result.error:result.results.map(r=>r.name+' = '+Number(r.value.toPrecision(9))).join(' · ');box.append(line);}}else if(data.type==='sources'){node.querySelector('.sources')?.remove();const box=document.createElement('details');box.className='sources';const summary=document.createElement('summary');summary.textContent=data.sources.length?`Retrieved ${data.sources.length} source excerpts (${data.sources[0].mode==='hybrid'?'hybrid':'keyword search'})`:'No matching course excerpts';box.append(summary);for(const source of data.sources){const line=document.createElement('div');line.textContent=`[${source.id}] ${source.name} — ${source.location}${source.category?` · ${source.category}`:""}`;box.append(line);}node.append(box);}else if(data.type==='done'){finished=true;reason=data.reason;}else if(data.type==='error')throw new Error(data.error);}
   while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});let i;while((i=buffer.indexOf('\n'))!==-1){event(buffer.slice(0,i));buffer=buffer.slice(i+1);}}
   buffer+=decoder.decode();if(buffer.trim())event(buffer);if(!finished)throw new Error('Response was interrupted.');if(!answer.trim())throw new Error('The model returned no visible text. Try a shorter question.');
-  history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];if(reason==='length')notice(node,'Automatic continuation reached its safety limit. Your partial answer is saved; type Continue to resume.');
+  const paused=reason==='length'||reason==='time';if(paused)answer=wholeBlocks(answer)||answer;history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];if(paused)offerContinue(node,'This lesson is longer than one answer. Pick up where it paused.');
  }catch(err){
-  if(answer.trim()){history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];notice(node,`${err.name==='AbortError'?'Stopped.':explain(err)} The part above is saved. Send Continue to carry on.`);input.value='Continue';}else{failed(content,err,()=>{node.remove();input.value=text;submit(true)});input.value=text;}
+  if(answer.trim()){history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];offerContinue(node,`${err.name==='AbortError'?'Stopped.':explain(err)} The part above is saved.`);}else{failed(content,err,()=>{node.remove();input.value=text;submit(true)});input.value=text;}
  }finally{finishRender();controller=null;setBusy(false);input.focus({preventScroll:true});}
 }
 $('#composer').addEventListener('submit',e=>{e.preventDefault();submit();});
@@ -79,13 +100,13 @@ function present(target,text){
  slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.match(/^## (Module \d+)/i)[1];nav.append(b);b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.disabled=false);b.disabled=true;BWRender.render(body,s);priorityTags(body,target.exam)};if(!i)b.click()})
 }
 async function explore(text){
- if(!coursesSelect.value){panel.hidden=false;resourceStatus.textContent='Select a course with files first.';return}
+ if(!coursesSelect.value){panel.hidden=false;resourceStatus.textContent='Choose a course first.';return}
  controller=new AbortController();setBusy(true);panel.hidden=true;message('user',text);const asked=list.lastElementChild,{node,content}=message('assistant');thinking(node,true);scrollEnd();input.value='';
- try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({mode:'sources',model:model.value,courseId:coursesSelect.value,messages:[{role:'user',content:text}],...profile()})});const d=await r.json();if(!r.ok)throw Error(d.error);
+ try{const r=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({mode:'sources',model:model.value,courseId:coursesSelect.value,messages:[{role:'user',content:text}],...profile()})});const d=await r.json();if(!r.ok)throw Error(d.error);
  if(d.examProfile)content.append(BWRender.weightage({...d,profile:d.examProfile}));
  if(d.missing?.length)notice(content,'Check coverage · '+d.missing.join(', '));
- notice(content,d.ambiguous?'Which case do you mean — pipe flow, a flat plate, or another geometry?':d.sources.length?'Local search · Check these passages against the original.':'No matches. Try a topic name or add resources.');
- for(const [i,s] of d.sources.entries()){const box=document.createElement('details'),title=document.createElement('summary'),p=document.createElement('p');title.textContent=s.location+' · '+s.name;p.textContent=s.text;box.open=i===d.sources.findIndex(x=>x.category!=='handout');box.append(title,p);content.append(box)}
+ notice(content,d.ambiguous?'Which case do you mean — pipe flow, a flat plate, or another geometry?':d.sources.length?'Local search · Where this topic appears in the course material.':'No matches. Try a topic name.');
+ for(const [i,s] of d.sources.entries()){const box=document.createElement('details'),title=document.createElement('summary'),p=document.createElement('div');p.className='passage';title.textContent=s.location+' · '+s.name;p.textContent=s.text;box.open=i===d.sources.findIndex(x=>x.category!=='handout');box.append(title,p);content.append(box)}
  }catch(e){failed(content,e,()=>{node.remove();asked.remove();explore(text)})}finally{thinking(node,false);controller=null;setBusy(false)}
 }
 $('#planner').checked=localStorage.getItem('bw-planner')==='true';
@@ -99,8 +120,8 @@ $('#planner').onchange=()=>localStorage.setItem('bw-planner',$('#planner').check
  newChat.title='New chat';newChat.setAttribute('aria-label',newChat.title);
  $('#stats').innerHTML=icon('<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>');
  $('#stats').title='Settings and usage';
- $('.resource-icon').innerHTML=icon('<path d="m20 11-8.5 8.5a6 6 0 1 1-8.5-8.5l8.5-8.5a4 4 0 1 1 5.7 5.7l-8.5 8.5a2 2 0 1 1-2.8-2.8l8-8"/>');
- $('#manage-resources').title='Add or manage course resources';
+ $('.resource-icon').innerHTML=icon('<path d="M4 5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2zm0 15a2 2 0 0 0 2 1h14"/>');
+ $('#manage-resources').title='Choose a course and see its files';
  $('#inspect').parentElement.title='Sources only';
  $('#inspect').parentElement.className='sourceMode';
  const picker=document.createElement('div');picker.className='picker';model.before(picker);picker.append(model);picker.insertAdjacentHTML('beforeend',icon('<path d="m6 9 6 6 6-6"/>'));

@@ -408,3 +408,14 @@ body.home footer #resource-panel{background:none;border-top:1px solid var(--line
  .visual-card.is-practice{padding:18px 16px}
  .field .resource-actions input{flex-basis:100%}
 }
+
+/* Web version: invite password */
+#invite form{display:block;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+#invite h2{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.02em}
+#invite label{margin:20px 0 6px;font-size:15px}
+#invite input{width:100%;padding:12px 14px;font:inherit;color:var(--text);background:#0f1216;border:1px solid var(--line);border-radius:12px}
+#invite #invite-error{min-height:24px;margin:8px 0;color:#d9b99a}
+#invite button{width:100%;padding:11px 16px;font-size:16px;border-radius:22px}
+.message>.retry{margin-top:10px}
+
+.passage{margin:1em 0}

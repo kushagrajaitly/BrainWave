@@ -1,9 +1,8 @@
+node_modules/
 .env
 .env.*
 !.env.example
-node_modules/
+.vercel/
 resources/
-*.log
-
-# Course material stays on this computer
 figures/
+*.log
