@@ -83,3 +83,12 @@ Approved by Kush on 19 December 2026.
 - Open: no open-source licence chosen. Run a full commit history check for secrets before the repository is made public.
 - README positioning, requested by Kush on 20 December 2026: BrainWave arrives with the course material already inside, so students do not upload files. Import stays as a fallback for developers. The README no longer names Fluid Mechanics, which is only a test subject while more courses are added. The README no longer has a Tests section, and the version history is written as a short story of what each release added.
 - The Sources only checkbox and Search offline.bat are developer tools for inspecting retrieved passages without an AI call. They are not listed as product features.
+
+## Web version, 0.8.0
+Started 26 December 2026. The earlier sections describe the local app. Where they differ, this section wins.
+- Hosting is Vercel, with course text in a private Supabase database. Original files stay on the owner's computer.
+- Course material is context for the AI only. Students cannot open or download it, and the page shows snippets of up to 160 characters.
+- Gemini Flash answers first, then Gemini Flash-Lite, then Groq. Clarify starts with Flash-Lite, to save the larger model's free quota for lessons.
+- Student pictures are sent to Gemini and not stored by BrainWave. Figures in books are stored as written descriptions, so no file storage is needed.
+- A subject is uploaded only after its files are fully prepared.
+- Access is by one shared invite password during the test with friends.

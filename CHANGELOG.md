@@ -2,6 +2,26 @@
 
 What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 have no saved copy here, so they are not in this repository.
 
+## 0.8.0 (28 December 2026)
+
+BrainWave becomes a website. Earlier versions ran only on a local computer.
+
+### Added
+- Gemini Flash as the main AI. If it is busy or out of free quota, Gemini Flash-Lite takes over, then Groq, even in the middle of an answer.
+- Pictures: add or paste a diagram, graph or question. Pictures go to Gemini only and are not saved by BrainWave.
+- Weightage files, which summarise past-paper marks for a subject, are searched first for exam questions.
+- Invite password, and a Continue button when a long lesson reaches the hosting time limit.
+- Upload tool that keeps the private database in step with a folder. It sends finished subjects only, and skips a scan when its converted text sits beside it.
+- Automatic tests on every push.
+
+### Changed
+- Runs as one Vercel function with a private Supabase database, instead of a server on your own computer.
+- The browser receives file names, page numbers and short snippets. Course files, page images and full passages are no longer reachable.
+- A plain notice explains what is sent to Google and Groq.
+
+### Removed
+- Importing files in the browser and semantic search. Both remain in the 0.7.5 tag.
+
 ## 0.7.5 (19 December 2026)
 
 ### Added

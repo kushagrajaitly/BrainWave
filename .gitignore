@@ -1,8 +1,19 @@
-node_modules/
+# Keys and settings
 .env
 .env.*
 !.env.example
 .vercel/
+
+# Course material stays on the owner's computer
 resources/
 figures/
+images/
+!docs/images/
+BrainWave Upload/
+*.pdf
+*.docx
+*.pptx
+*.zip
+
+node_modules/
 *.log

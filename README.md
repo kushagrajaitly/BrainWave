@@ -4,12 +4,12 @@
 
 **An AI study assistant that already knows your course and focuses on what the exam actually asks.**
 
-![Version](https://img.shields.io/badge/version-0.7.5-a9c7f5)
-![Status](https://img.shields.io/badge/status-local_beta-30333e)
+![Version](https://img.shields.io/badge/version-0.8.0-a9c7f5)
+![Status](https://img.shields.io/badge/status-private_beta-30333e)
 ![Node](https://img.shields.io/badge/node-22%2B-3c873a)
-![Platform](https://img.shields.io/badge/platform-Windows-30333e)
+[![Tests](https://github.com/kushagrajaitly/BrainWave/actions/workflows/test.yml/badge.svg)](https://github.com/kushagrajaitly/BrainWave/actions/workflows/test.yml)
 
-[Features](#features) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Version history](#version-history) · [Roadmap](#roadmap)
+[Features](#features) · [Tech](#tech) · [How it works](#how-it-works) · [Run it](#run-it) · [Changelog](CHANGELOG.md) · [Roadmap](#roadmap)
 
 <img src="docs/images/home.gif" alt="The BrainWave home screen with a wireframe octahedron slowly turning behind the headline Let's start studying" width="820">
 
@@ -23,88 +23,114 @@ It is being built first for students at BITS Pilani, one course at a time.
 
 ## Features
 
-- **Already knows your course.** Handouts, textbooks and past papers are built in ahead of time. There is nothing to upload and no long prompt to write. BrainWave finds the right passages for your question and shows the sources behind its answer.
+- **Already knows your course.** Handouts, textbooks and past papers are prepared ahead of time. There is nothing to upload and no long prompt to write. BrainWave finds the right passages for your question and names the file and page it used.
 - **Knows what the exam asks.** Topic importance comes from past exam papers and is shown as Low, Medium, High or Very High beside each heading. Tap a rating to see the papers and questions behind it. These are estimates from past papers, not predictions.
+- **Reads diagrams and graphs.** Add or paste a picture of a question. It is shrunk in the browser, sent with the question and not saved by BrainWave.
 - **Clarify.** Select a sentence or tap a formula to ask about it in a side chat, without losing your place in the lesson.
 - **Lessons you can read and try.** Formatted equations, tables, graphs, diagrams, sliders and practice questions with hidden hints and solutions.
-- **Numbers you can trust.** Calculations are done by a calculator built into BrainWave, not guessed by the AI. The model hands the arithmetic over, gets exact results back, and then writes the explanation.
-- **Teaches the way you learn.** A few optional questions, such as which exam you are preparing for and where you usually get stuck, shape the lesson. Skip them and teaching starts at once.
+- **Checked arithmetic.** The AI hands calculations to a built-in calculator, gets the results back, and then writes the explanation.
+- **Teaches the way you learn.** A few optional questions, such as which exam you are preparing for and where you usually get stuck, shape the lesson.
+- **Keeps going when a free limit runs out.** Gemini Flash answers first, then Gemini Flash-Lite, then Groq.
 
 <div align="center">
 <img src="docs/images/lesson-clarify.jpg" alt="A lesson with a boxed equation and a process diagram on the left, and the Clarify side chat on the right answering a question about the equation" width="860">
-<br><sub>Tap a formula and Clarify opens beside the lesson with a short answer. This screenshot uses scripted test replies, not live AI output.</sub>
+<br><sub>Tap a formula and Clarify opens beside the lesson with a short answer. This screenshot is from version 0.7.5 and uses scripted test replies, not live AI output.</sub>
 </div>
 
-## Quick start
+## Tech
 
-You need Windows and [Node.js](https://nodejs.org/) 22 or newer.
+| Part | Choice |
+| --- | --- |
+| Interface | Plain JavaScript, HTML and CSS, with MathJax for equations. No framework and no build step |
+| Server | One Node.js function on Vercel, streaming its replies |
+| Search | Keyword ranking (BM25) written in SQL, with a second ranking step in JavaScript |
+| Database | Supabase Postgres, closed to the public with row level security |
+| AI | Google Gemini, with Groq as the backup |
+| Tests | Node's built-in test runner, with a real Postgres running in memory |
 
-1. Download or clone this repository.
-2. Double-click **`Start.bat`**. The first run installs the dependencies.
-3. When Notepad opens, paste your own [Groq](https://console.groq.com/) API key after `GROQ_API_KEY=`, then save and close.
-4. Open <http://127.0.0.1:3000> if the browser does not open by itself.
-5. This repository has the app only, so the library starts empty. Choose **Add course resources** and import your own files to try it.
-
-To search without a key, run **`Search offline.bat`** instead.
-
-> [!IMPORTANT]
-> BrainWave is designed to arrive with its course material already inside. That material is not in this repository. Textbooks, past papers and their extracted text stay private and on your own computer, and so does your API key.
+The app has one runtime dependency, `pdf-parse`, plus bundled copies of MathJax and JSZip.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    Q[Your question] --> S[Split into topics]
-    S --> R[Search course material]
-    S --> E[Look up exam evidence]
-    R --> P[Build the prompt]
-    E --> P
-    P --> M[Groq model]
-    M <--> C[Built-in calculator]
-    M --> L[Lesson with maths and visuals]
+    F[Course files on the owner's laptop] -->|text only| D[(Private Supabase database)]
+    Q[Question and optional picture] --> S[Vercel function]
+    D -->|matching passages| S
+    S --> G[Gemini Flash]
+    G -.busy.-> L[Gemini Flash-Lite]
+    L -.busy.-> B[Groq]
+    S <--> C[Calculator]
+    S --> A[Lesson with maths and visuals]
 ```
 
-The server runs on your computer. When you ask for a lesson, your question, recent chat, preferences and the selected excerpts are sent to Groq. The original files are not.
+Choices worth knowing about:
 
-| Part | Files |
-| --- | --- |
-| Server and model calls | `server.js`, `planner.js`, `budget.js` |
-| Course search | `resources.js`, `rag.js`, `intent.js` |
-| Exam evidence | `exam.js`, `fluid.js` |
-| Teaching instructions | `teaching-prompt.txt` |
-| Interface | `public/` |
+- **Course files cannot be opened or downloaded from the site.** Only their text is stored. The browser gets file names, page numbers and snippets of up to 160 characters.
+- **Pictures in books become written descriptions** before upload, so the AI can use a figure without the image being online.
+- **Long lessons survive the time limit.** Vercel stops a request at 300 seconds, so BrainWave pauses at 270 and offers a Continue button.
+- **Changing AI in the middle of an answer works**, including after a calculation.
 
-More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Product decisions are recorded in [BrainWave-Decisions.md](BrainWave-Decisions.md). The [docs index](docs/README.md) lists every document in this repository.
+More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Product decisions are in [docs/DECISIONS.md](docs/DECISIONS.md). The [docs index](docs/README.md) lists every document.
+
+## Run it
+
+You need [Node.js](https://nodejs.org/) 22 or newer, a free [Supabase](https://supabase.com/) project and a [Gemini API key](https://aistudio.google.com/apikey). A [Groq key](https://console.groq.com/keys) is optional.
+
+1. Clone the repository and run `npm install`.
+2. In the Supabase SQL Editor, run all of [`supabase/schema.sql`](supabase/schema.sql).
+3. Copy `.env.example` to `.env.local` and fill it in. That file is ignored by Git.
+4. Put course files in a folder called `BrainWave Upload` beside this one, with one subfolder per subject, such as `ME F212 - Fluid Mechanics/01 Textbook/`.
+5. List the finished subjects in `sync/ready.json`, such as `["ME F212"]`, then run `npm run upload -- --dry-run` to preview and `npm run upload` to send.
+6. Run `npm start` and open <http://127.0.0.1:3000>.
+
+On Windows, `Upload.bat` and `Start.bat` do steps 5 and 6.
+
+To host it, import the repository in Vercel and add the same settings there, including `BW_INVITE`. The site stays closed until an invite password is set.
+
+> [!IMPORTANT]
+> No course material is in this repository. Textbooks, past papers and their text are private, so a fresh clone starts with an empty library.
+
+## Privacy
+
+Questions, pictures and matching passages go to Google Gemini or Groq to write the answer. On Gemini's free plan, [Google may use them to improve its products and people may review them](https://ai.google.dev/gemini-api/terms). The site tells students this and asks them to leave out personal details.
+
+## Tests
+
+```powershell
+npm test
+```
+
+The AI replies in the tests are simulated, so they check the app and not how good live lessons are. Tests that need the private Fluid Mechanics files are skipped on a fresh clone.
 
 ## Version history
 
-BrainWave went from a first chat prototype to the version below in seven days, 13 to 19 December 2026.
-
 | Version | What it added |
 | --- | --- |
-| **0.7.5** | A new dark design. A wireframe octahedron turns behind the home page, shrinks into the BrainWave AI icon when you start a chat, and spins while the AI thinks. Personalization questions arrive together in one card, and a failed reply can be retried in one tap |
-| **0.7.2** | Clarify becomes one continuous side chat beside the lesson. Priority labels sit next to every heading, with the exam evidence one tap away |
+| **0.8.0** | BrainWave moves online. Gemini becomes the main AI, with Groq as the backup, and can read pictures of diagrams and graphs. Course text moves to a private database |
+| **0.7.5** | A new dark design. A wireframe octahedron turns behind the home page and spins while the AI thinks |
+| **0.7.2** | Clarify becomes one continuous side chat. Priority labels sit next to every heading |
 | **0.7.1** | Personalization moves into the chat. Tap any formula to ask about it |
-| **0.7.0** | The first fully prepared course, with exam evidence from three years of Compre papers: 23 questions and 260 marks. Search learns to tell look-alike situations apart. Clarify, saved preferences and exam coverage arrive |
-| **0.6.0** | Lessons come alive: formatted equations, graphs, diagrams, sliders and guided practice, plus an exam weightage card |
-| **0.5.0** | Exam-first teaching based on marks found in past papers, and a built-in calculator for worked numericals |
-| **0.3.0** | Renamed from Study Chat to BrainWave. Long answers continue automatically and API limits are handled gracefully |
+| **0.7.0** | The first fully prepared course, with exam evidence from three years of Compre papers: 23 questions and 260 marks |
+| **0.6.0** | Formatted equations, graphs, diagrams, sliders and guided practice |
+| **0.5.0** | Exam-first teaching and a built-in calculator |
+| **0.3.0** | Renamed from Study Chat to BrainWave. Long answers continue automatically |
 | **0.1.0** | The first prototype: a chat with streamed answers |
 
-See the [changelog](CHANGELOG.md) for details. Each version has its own tag, so you can browse the code as it was.
+Versions up to 0.7.5 ran only on a local computer. Each has its own tag, so you can browse the code as it was. See the [changelog](CHANGELOG.md) for details.
 
 ## Roadmap
 
+- [ ] Finish preparing all five subjects: Fluid Mechanics, Mechanics of Solids, Mathematics III, Materials Science and Applied Thermodynamics
+- [ ] Run a small private beta with students
+- [ ] Test live lessons for accuracy, units and teaching quality
 - [ ] Stop the model from stating exam percentages that the papers do not support
 - [ ] Map past papers by type of numerical question, not only by topic
-- [ ] Test live lessons for accuracy, units and teaching quality
-- [ ] Add more courses, starting with Mathematics III, Mechanics of Solids, Materials Science and Applied Thermodynamics
-- [ ] Run a small private beta with students
 
 ## Limitations
 
-BrainWave is an early local beta. Search can miss material, scanned pages may not be readable, and AI answers can be wrong. Check important results against your textbook.
+BrainWave is an early beta. Search can miss material, scanned pages may not be readable, and AI answers can be wrong. Check important results against your textbook.
 
 ## License
 
-No open-source license has been chosen yet, so all rights are reserved. Bundled libraries and fonts keep their own licenses, found in `vendor/` and `public/fonts/`.
+No open-source license has been chosen yet, so all rights are reserved. Bundled libraries and fonts keep their own licenses, found in `lib/vendor/`, `public/vendor/` and `public/fonts/`.
