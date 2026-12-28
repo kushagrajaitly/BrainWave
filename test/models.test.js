@@ -7,9 +7,9 @@ const chunk=o=>'data: '+JSON.stringify(o)+'\n\n';
 const reply=(text,reason='stop')=>new Response(chunk({choices:[{delta:{content:text},finish_reason:reason}]})+'data: [DONE]\n\n');
 const quota=()=>new Response(JSON.stringify([{error:{code:429,details:[{quotaId:'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}]}}]),{status:429});
 // Runs one chat request against a scripted AI and records what each model was sent.
-async function chat(script,{keys=both,...body}={}){
+async function chat(script,{keys=both,stallSeconds,...body}={}){
  const sent=[];let result;
- await using(createServer({getKeys:()=>keys,wait:async()=>{},fetcher:async(url,o)=>{const p=JSON.parse(o.body);sent.push({url,key:o.headers.Authorization,...p});return script(p,sent.length);}}),async url=>{
+ await using(createServer({getKeys:()=>keys,stallSeconds,wait:async()=>{},fetcher:async(url,o)=>{const p=JSON.parse(o.body);sent.push({url,key:o.headers.Authorization,...p});return script(p,sent.length,o.signal);}}),async url=>{
   const r=await fetch(url+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:FLASH,fallback:true,messages:[{role:'user',content:'Explain this'}],...body})}),text=(await r.text()).trim();
   result={status:r.status,events:text.split('\n').map(JSON.parse)};
  });
@@ -63,4 +63,16 @@ test('weightage files come first for exam questions only',()=>{
  const docs=[doc('book','textbook','Pipe flow and friction factor explained. '.repeat(8)),doc('weights','weightage','Pipe flow: 24 marks across three compre papers. '.repeat(8)),doc('slides','lecture','Pipe flow slides. '.repeat(10))];
  const top=q=>rank(docs,[{role:'user',content:q}]).map(s=>s.category);
  assert.equal(top('Teach pipe flow for my compre')[0],'weightage');assert.equal(top('What is pipe flow?')[0],'textbook');
+});
+test('a model that goes silent is replaced, before or after it starts replying',async()=>{
+ const never=signal=>new Promise((_,no)=>signal.addEventListener('abort',()=>no(signal.reason)));
+ const hangs=signal=>new Response(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode(': waiting\n'));signal.addEventListener('abort',()=>c.error(signal.reason));}}));
+ const r=await chat((p,n,signal)=>n===1?never(signal):n===2?hangs(signal):reply('ok'),{stallSeconds:.05});
+ assert.deepEqual(r.sent.map(s=>s.model),[FLASH,LITE,OSS]);assert.equal(r.text,'ok');assert.equal(r.events.at(-1).type,'done');
+});
+test('a model that just failed is not tried first by the next question',async()=>{
+ const sent=[];await using(createServer({getKeys:()=>both,fetcher:async(_,o)=>{const {model}=JSON.parse(o.body);sent.push(model);return model===FLASH?new Response('busy',{status:503}):reply('ok');}}),async url=>{
+  for(let i=0;i<2;i++)await(await fetch(url+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:FLASH,fallback:true,messages:[{role:'user',content:'Hi'}]})})).text();
+ });
+ assert.deepEqual(sent,[FLASH,LITE,LITE]);
 });

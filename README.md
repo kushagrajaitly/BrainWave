@@ -86,7 +86,7 @@ You need [Node.js](https://nodejs.org/) 22 or newer, a free [Supabase](https://s
 
 On Windows, `Upload.bat` and `Start.bat` do steps 5 and 6.
 
-To host it, import the repository in Vercel and add the same settings there, including `BW_INVITE`. The site stays closed until an invite password is set.
+To host it, import the repository in Vercel and add the same settings there. `BW_INVITE` is optional: without it, anyone with the link can use the site and its shared free AI quota.
 
 > [!IMPORTANT]
 > No course material is in this repository. Textbooks, past papers and their text are private, so a fresh clone starts with an empty library.

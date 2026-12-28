@@ -38,7 +38,7 @@ function offerContinue(node,text){notice(node,text);const b=document.createEleme
 async function check(){
  let problem='';
  try{const d=await(await fetch('/api/status')).json();configured=d.configured;BWPhoto.allow(d.pictures);if(d.access==='locked')askInvite();
-  problem=d.access==='unset'?'This site has no invite password yet, so it is closed.':!d.library?'The course library is not connected yet.':!configured?'Teaching is not set up yet. You can still search the course sources.':'';
+  problem=!d.library?'The course library is not connected yet.':!configured?'Teaching is not set up yet. You can still search the course sources.':'';
  }catch{problem='BrainWave can’t be reached. Check your internet connection.';}
  status.textContent=problem;status.className=problem?'error':'ready';status.hidden=!problem;setBusy(false);
 }

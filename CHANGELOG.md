@@ -10,7 +10,8 @@ BrainWave becomes a website. Earlier versions ran only on a local computer.
 - Gemini Flash as the main AI. If it is busy or out of free quota, Gemini Flash-Lite takes over, then Groq, even in the middle of an answer.
 - Pictures: add or paste a diagram, graph or question. Pictures go to Gemini only and are not saved by BrainWave.
 - Weightage files, which summarise past-paper marks for a subject, are searched first for exam questions.
-- Invite password, and a Continue button when a long lesson reaches the hosting time limit.
+- Continue button when a long lesson reaches the hosting time limit.
+- Optional invite password. Without one, the site is open to anyone with the link.
 - Upload tool that keeps the private database in step with a folder. It sends finished subjects only, and skips a scan when its converted text sits beside it.
 - Automatic tests on every push.
 

@@ -91,4 +91,4 @@ Started 26 December 2026. The earlier sections describe the local app. Where the
 - Gemini Flash answers first, then Gemini Flash-Lite, then Groq. Clarify starts with Flash-Lite, to save the larger model's free quota for lessons.
 - Student pictures are sent to Gemini and not stored by BrainWave. Figures in books are stored as written descriptions, so no file storage is needed.
 - A subject is uploaded only after its files are fully prepared.
-- Access is by one shared invite password during the test with friends.
+- The site is open to anyone with the link. An invite password can be switched on later with `BW_INVITE`.

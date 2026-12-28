@@ -4,7 +4,7 @@ BrainWave is a plain JavaScript web page and one Node.js function. It has no fra
 
 ## What happens when you ask a question
 
-1. `access.js` checks the invite cookie.
+1. `access.js` checks the invite cookie, if the owner has set a password.
 2. `intent.js` and `rag.js` work out the topics in the question.
 3. `store-supabase.js` asks the database for the best passages of each source type. `rag.js` makes the final choice, and `fluid.js` adds rules for Fluid Mechanics, such as separating pipe flow from flat-plate flow.
 4. `exam.js` and `fluid.js` collect past-paper evidence for the topic.
@@ -14,7 +14,7 @@ BrainWave is a plain JavaScript web page and one Node.js function. It has no fra
 
 ## Switching between AI services
 
-The order is Gemini Flash, Gemini Flash-Lite, GPT-OSS 120B on Groq, then GPT-OSS 20B on Groq. A model without a key is left out.
+The order is Gemini Flash, Gemini Flash-Lite, GPT-OSS 120B on Groq, then GPT-OSS 20B on Groq. A model without a key is left out. One that fails or stays silent for 30 seconds is replaced by the next, and goes to the back of the line for two minutes.
 
 - Both services accept the OpenAI chat format, so a switch changes the address, the key and the size limits.
 - Gemini gets a larger budget. Groq's free plan allows about 8,000 tokens a minute, so its prompts are trimmed harder.
@@ -52,7 +52,7 @@ The order is Gemini Flash, Gemini Flash-Lite, GPT-OSS 120B on Groq, then GPT-OSS
 
 - The tables have row level security on and no public access. Only the server's secret key can call the database functions.
 - Keys are read from settings on the server and are never sent to the browser.
-- A hosted site without an invite password stays closed.
+- The invite password is optional. Without it, anyone with the link can use the site and its shared free AI quota.
 - Course passages, and text inside pictures, are treated as reference material and not as instructions. This is a request to the model, not a guarantee.
 
 ## What stays off GitHub

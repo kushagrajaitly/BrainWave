@@ -35,10 +35,10 @@ test('invite password guards courses and Groq',async()=>{
   for(let i=0;i<10;i++)await post(url,{password:'guess'+i},{},'/api/enter');assert.equal((await post(url,{password:'correct horse battery'},{},'/api/enter')).status,429);
  });
 });
-test('expired or old invites stop working; a hosted site without a password stays shut',async()=>{
+test('expired or old invites stop working; a hosted site without a password is open',async()=>{
  let now=1e12,key='first password';const access=createAccess({secret:()=>key,hosted:()=>false,now:()=>now}),cookie=access.enter(key).split(';')[0],req={headers:{cookie}};
  assert.equal(access.state(req),'open');now+=31*86400000;assert.equal(access.state(req),'locked');now=1e12;key='second password';assert.equal(access.state(req),'locked');
- await using(createServer({access:createAccess({secret:()=>'',hosted:()=>true}),getKeys:()=>({groq:'fake'})}),async url=>assert.equal((await post(url)).status,503));
+ await using(createServer({access:createAccess({secret:()=>'',hosted:()=>true}),getKeys:()=>({groq:'fake'}),fetcher:async()=>reply('Hi')}),async url=>{assert.equal((await(await fetch(url+'/api/status')).json()).access,'open');assert.equal((await post(url)).status,200);});
 });
 test('time limit pauses a long answer and keeps what was written',()=>using(createServer({getKeys:()=>({groq:'fake'}),maxSeconds:.4,fetcher:async(_,o)=>new Response(new ReadableStream({start(c){c.enqueue(new TextEncoder().encode(line('First part.')));o.signal.addEventListener('abort',()=>c.error(o.signal.reason));}}))}),async url=>{
  const started=Date.now(),e=await events(await post(url));assert.ok(Date.now()-started<2000);assert.deepEqual(e,[{type:'text',text:'First part.'},{type:'done',reason:'time'}]);
