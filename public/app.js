@@ -37,24 +37,27 @@ function wholeBlocks(text){return (text.match(/^```/gm)||[]).length%2?text.slice
 function offerContinue(node,text){notice(node,text);const b=document.createElement('button');b.type='button';b.className='retry';b.textContent='Continue';b.onclick=()=>{if(!controller&&!interview){input.value='Continue';submit();}};node.append(b);}
 async function check(){
  let problem='';
- try{const d=await(await fetch('/api/status')).json();configured=d.configured;if(d.access==='locked')askInvite();
+ try{const d=await(await fetch('/api/status')).json();configured=d.configured;BWPhoto.allow(d.pictures);if(d.access==='locked')askInvite();
   problem=d.access==='unset'?'This site has no invite password yet, so it is closed.':!d.library?'The course library is not connected yet.':!configured?'Teaching is not set up yet. You can still search the course sources.':'';
  }catch{problem='BrainWave can’t be reached. Check your internet connection.';}
  status.textContent=problem;status.className=problem?'error':'ready';status.hidden=!problem;setBusy(false);
 }
 async function submit(ready=false){
- const text=input.value.trim();if(interview&&text)return respond(text);if(!text||controller||resourceBusy)return;
+ const text=input.value.trim()||(BWPhoto.current()&&!interview&&!$('#inspect').checked?'Explain this picture.':'');if(interview&&text)return respond(text);if(!text||controller||resourceBusy)return;
  if(!configured||$('#inspect').checked)return explore(text);
  if(!ready&&!history.length&&!localStorage.getItem(profileKey())&&/teach|study|learn|module|revise|explain|compare/i.test(text))return personalise(text,true);
  list.querySelectorAll('.retry').forEach(b=>b.remove());
  const requestMessages=[...history.slice(-20),{role:'user',content:text}];
  panel.hidden=true;manage.setAttribute('aria-expanded','false');
- if(!ready)message('user',text);input.value='';const {node,content}=message('assistant');thinking(node,true);scrollEnd();
+ const resuming=/^continue$/i.test(text)&&history.length>0,photo=BWPhoto.take(resuming);
+ const mine=ready?[...list.querySelectorAll('.message.user')].at(-1):message('user',text).node;
+ if(photo&&!resuming&&mine&&!mine.querySelector('.photo'))mine.append(BWPhoto.thumbnail(photo));
+ input.value='';const {node,content}=message('assistant');thinking(node,true);scrollEnd();
  controller=new AbortController();setBusy(true);let answer='',finished=false,reason=null,renderTimer=null;
  function scheduleRender(){if(!content.children.length){content.innerHTML='<span class="thinking">Preparing your explanation…</span>'}}
  function finishRender(){thinking(node,false);if(answer.trim())showLesson(content,answer,text)}
   try{
-  const response=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fallback:true,resume:/^continue$/i.test(text)&&history.length>0,planner:$('#planner').checked,...profile(),model:model.value,messages:requestMessages,courseId:coursesSelect.value}),signal:controller.signal});
+  const response=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fallback:true,resume:resuming,...(photo?{image:photo}:{}),planner:$('#planner').checked,...profile(),model:model.value,messages:requestMessages,courseId:coursesSelect.value}),signal:controller.signal});
   if(!response.ok){const data=await response.json();throw new Error(data.error||'Request failed.');}
   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='';
   function event(line){if(!line.trim())return;const data=JSON.parse(line);if(data.type==='usage')count(data.kind||'Lessons',data);else if(data.type==='text'){answer+=data.text;scheduleRender();}else if(data.type==='status'){feedback.textContent=data.text;}else if(data.type==='exam'){content.exam=data.profile;node.querySelector('.weight-card')?.remove();node.insertBefore(BWRender.weightage(data),content);}else if(data.type==='calculation'){let box=node.querySelector('.calculations');if(!box){box=document.createElement('details');box.className='calculations';const summary=document.createElement('summary');summary.textContent='Local calculation results';box.append(summary);node.append(box);}for(const result of data.results){const line=document.createElement('div');line.textContent=result.error?'Calculation error: '+result.error:result.results.map(r=>r.name+' = '+Number(r.value.toPrecision(9))).join(' · ');box.append(line);}}else if(data.type==='sources'){node.querySelector('.sources')?.remove();const box=document.createElement('details');box.className='sources';const summary=document.createElement('summary');summary.textContent=data.sources.length?`Retrieved ${data.sources.length} source excerpts (${data.sources[0].mode==='hybrid'?'hybrid':'keyword search'})`:'No matching course excerpts';box.append(summary);for(const source of data.sources){const line=document.createElement('div');line.textContent=`[${source.id}] ${source.name} — ${source.location}${source.category?` · ${source.category}`:""}`;box.append(line);}node.append(box);}else if(data.type==='done'){finished=true;reason=data.reason;}else if(data.type==='error')throw new Error(data.error);}
@@ -62,13 +65,13 @@ async function submit(ready=false){
   buffer+=decoder.decode();if(buffer.trim())event(buffer);if(!finished)throw new Error('Response was interrupted.');if(!answer.trim())throw new Error('The model returned no visible text. Try a shorter question.');
   const paused=reason==='length'||reason==='time';if(paused)answer=wholeBlocks(answer)||answer;history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];if(paused)offerContinue(node,'This lesson is longer than one answer. Pick up where it paused.');
  }catch(err){
-  if(answer.trim()){history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];offerContinue(node,`${err.name==='AbortError'?'Stopped.':explain(err)} The part above is saved.`);}else{failed(content,err,()=>{node.remove();input.value=text;submit(true)});input.value=text;}
+  if(answer.trim()){history=[...requestMessages,{role:'assistant',content:cleanReply(answer)}];offerContinue(node,`${err.name==='AbortError'?'Stopped.':explain(err)} The part above is saved.`);}else{BWPhoto.restore(resuming?null:photo);failed(content,err,()=>{node.remove();input.value=text;submit(true)});input.value=text;}
  }finally{finishRender();controller=null;setBusy(false);input.focus({preventScroll:true});}
 }
 $('#composer').addEventListener('submit',e=>{e.preventDefault();submit();});
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}});
 stop.addEventListener('click',()=>controller?.abort());
-function resetChat(){if(controller)return;interview=null;input.placeholder=originalHint;clearThreads();history=[];$('#clarify').hidden=true;list.querySelectorAll('.message').forEach(n=>n.remove());welcome.hidden=false;if(!document.body.classList.contains('home'))BWOcta.enter();input.value='';input.focus({preventScroll:true});}
+function resetChat(){if(controller)return;interview=null;BWPhoto.clear();input.placeholder=originalHint;clearThreads();history=[];$('#clarify').hidden=true;list.querySelectorAll('.message').forEach(n=>n.remove());welcome.hidden=false;if(!document.body.classList.contains('home'))BWOcta.enter();input.value='';input.focus({preventScroll:true});}
 newChat.addEventListener('click',resetChat);
 document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;input.focus();}));
 check();

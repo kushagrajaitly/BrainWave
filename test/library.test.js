@@ -23,7 +23,7 @@ test('Supabase search returns the same excerpts as searching every passage local
   assert.ok(same/total>=.95,`${same}/${total} identical`);
   const list=await store.list();assert.equal(list[0].files.length,docs.length);assert.equal(list[0].files[0].chunks,undefined);
   await assert.rejects(store.course('99999999-2222-4333-8444-555555555555'),{status:404});
-  await using(createServer({store,getKey:()=>'fake',fetcher:async(_,o)=>{const s=JSON.parse(o.body).messages[0].content;assert.match(s,/Selected course: Fluids/);assert.match(s,/White\.pdf/);return new Response('data: {"choices":[{"delta":{"content":"Answer [S1]"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n');}}),async url=>{
+  await using(createServer({store,getKeys:()=>({groq:'fake'}),fetcher:async(_,o)=>{const s=JSON.parse(o.body).messages[0].content;assert.match(s,/Selected course: Fluids/);assert.match(s,/White\.pdf/);return new Response('data: {"choices":[{"delta":{"content":"Answer [S1]"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n');}}),async url=>{
    const r=await fetch(url+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',courseId:COURSE,messages:ask('Teach pipe flow for my compre')})});
    const e=(await r.text()).trim().split('\n').map(JSON.parse);assert.equal(e[0].type,'exam');assert.equal(e[1].type,'sources');assert.equal(e.at(-1).reason,'stop');
   });

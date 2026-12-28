@@ -18,10 +18,10 @@ test('Two topic retrieval reserves both textbook chapters',()=>{let refs=rank(do
 }
 const plan=require('../lib/planner');
 test('Reject unsafe routing text and retain metering',async()=>{
-const r=await plan(async()=>Response.json({usage:{total_tokens:17},choices:[{message:{content:JSON.stringify({topics:['pipe friction','<script>','flat plate']})}}]}),'test','test',new AbortController().signal);
-a.deepEqual(r,{tokens:17,topics:['pipe friction','flat plate']})
+const r=await plan(async()=>Response.json({usage:{total_tokens:17},choices:[{message:{content:JSON.stringify({topics:['pipe friction','<script>','flat plate']})}}]}),{groq:'test'},'test',new AbortController().signal);
+a.deepEqual(r,{tokens:17,model:'openai/gpt-oss-20b',topics:['pipe friction','flat plate']})
 });
-test('Planner failure preserves local search',async()=>a.deepEqual((await plan(async()=>{throw Error('offline')},'test','test',new AbortController().signal)).topics,[]));
+test('Planner failure preserves local search',async()=>a.deepEqual((await plan(async()=>{throw Error('offline')},{gemini:'test'},'test',new AbortController().signal)).topics,[]));
 if(ready){
 const cases=[
  ['2022','sphere','Newtonian','hinged','cruise ship','source','cylinder','vertical plate'],
