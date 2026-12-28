@@ -12,12 +12,20 @@ function subject(folder){
  const code=folder.match(/^[A-Z]{2,5} [A-Z]\d{3}\b/)?.[0]||folder;
  return {id:KNOWN[code]||uuid(code),name:folder.replace(/\s+-\s+/,' · ').slice(0,100),folder};
 }
+// A scan and its converted text share a name. Only the text is used then, so nothing counts twice.
+// Returns the text version's path, or null when this file has none.
+function textVersion(file,files){
+ if(!/\.(?:pdf|docx|pptx|jpe?g|png|webp)$/i.test(file))return null;
+ const base=file.replace(/\.[^.\/]+$/,'').toLowerCase(),bases=[base,base.replace(/ - original$/,'')];
+ return files.find(f=>/\.(?:md|txt)$/i.test(f)&&bases.includes(f.replace(/\.[^.\/]+$/,'').toLowerCase()))||null;
+}
 function category(file){
  const [top]=file.split('/'),name=file.split('/').pop();
  if(/handout/i.test(top))return 'handout';
  if(/past papers|previous year/i.test(top))return /student answers/i.test(name)?'other':/answer|solution/i.test(name)?'solution':'paper';
  if(/textbook/i.test(top))return /solutions? manual|answers to problems/i.test(file)?'solution':'textbook';
  if(/slides|lab|notes|tutorial/i.test(top))return 'lecture';
+ if(/weightage/i.test(top))return 'weightage';
  return 'other';
 }
 async function walk(dir,prefix=''){
@@ -37,4 +45,4 @@ function openFolder(root){
   read:(course,file)=>fs.readFile(at(course,file))
  };
 }
-module.exports={openFolder,subject,category};
+module.exports={openFolder,subject,category,textVersion};

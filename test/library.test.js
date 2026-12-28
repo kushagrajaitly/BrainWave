@@ -64,7 +64,7 @@ test('upload adds, updates, moves, skips and removes files safely',async()=>{
 test('subjects and file types come from the folder names',()=>{
  assert.equal(subject('ME F212 - Fluid Mechanics').id,'1c594b80-6546-4a25-b6ef-72e736e255d2');assert.equal(subject('MATH F211 - Mathematics III').name,'MATH F211 · Mathematics III');
  assert.equal(subject('MATH F211 - Maths 3').id,subject('MATH F211 - Mathematics III').id);assert.match(subject('Notes').id,/^[a-f0-9-]{36}$/);
- for(const [file,type] of [['04 Course Handout/H.pdf','handout'],['01 Textbook/Ch 01.md','textbook'],['01 Textbook/Solutions Manual/Ch 01.md','solution'],['01 Textbook/Answers to Problems (Ch 01 to 10).md','solution'],['02 Slides/S.md','lecture'],['06 Lab/L.md','lecture'],['03 Past Papers/Compre/C - Question Paper.pdf','paper'],['03 Past Papers/Compre/C - Question Paper and Answer Key.pdf','solution'],['03 Past Papers/Quiz/Q - Question Paper with Student Answers.pdf','other'],['05 Weightage/W.md','other']])assert.equal(category(file),type,file);
+ for(const [file,type] of [['04 Course Handout/H.pdf','handout'],['01 Textbook/Ch 01.md','textbook'],['01 Textbook/Solutions Manual/Ch 01.md','solution'],['01 Textbook/Answers to Problems (Ch 01 to 10).md','solution'],['02 Slides/S.md','lecture'],['06 Lab/L.md','lecture'],['03 Past Papers/Compre/C - Question Paper.pdf','paper'],['03 Past Papers/Compre/C - Question Paper and Answer Key.pdf','solution'],['03 Past Papers/Quiz/Q - Question Paper with Student Answers.pdf','other'],['05 Weightage/W.md','weightage']])assert.equal(category(file),type,file);
 });
 test('converted books split into their original pages',()=>{
  const book=pages('# Chapter 9: Laplace\n\n[Back to the index](x.md)\n\n<a id="page-447"></a>\n\n**[Page 447]**\n\nFirst\n\n**[Page 448]**\n\nSecond');assert.deepEqual(book.map(p=>p.label),['Start','Page 447','Page 448']);assert.doesNotMatch(book.map(p=>p.text).join(''),/index|<a/);
@@ -81,4 +81,12 @@ test('text extraction for Word, PowerPoint and PDF',async()=>{
  const content='BT /F1 12 Tf 72 720 Td (Otto cycle) Tj ET',objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${content.length} >>\nstream\n${content}\nendstream`];
  let pdf='%PDF-1.4\n';const at=[];objects.forEach((o,i)=>{at.push(pdf.length);pdf+=`${i+1} 0 obj\n${o}\nendobj\n`;});const xref=pdf.length;pdf+='xref\n0 6\n0000000000 65535 f \n'+at.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
  const result=await extract('test.pdf',Buffer.from(pdf));assert.equal(result[0].label,'Page 1');assert.match(result[0].text,/Otto cycle/);
+});
+test('a scan is left out when its converted text sits beside it, and an older stored copy is removed',async()=>{
+ const {textVersion}=require('../sync/folder'),all=['03 Past Papers/A.pdf','03 Past Papers/A.md','06 Lab/L - Original.pdf','06 Lab/L.md','01 Textbook/B.pdf','02 Slides/A.pdf'];
+ assert.deepEqual(all.filter(f=>textVersion(f,all)),['03 Past Papers/A.pdf','06 Lab/L - Original.pdf']);
+ const calls=[],stored=[1,2,3,4,5].map(i=>({id:'old'+i,relativePath:`P${i}.pdf`,sourceType:'other'})),files=stored.flatMap((_,i)=>[`P${i+1}.pdf`,`P${i+1}.md`]);
+ const folder={files:async()=>files,read:async(_,f)=>{assert.match(f,/\.md$/,'scans are not even opened');return Buffer.from('Converted question text '.repeat(9)+f);}};
+ const r=await syncCourse({course:{id:COURSE,name:'T'},folder,log:()=>{},call:async(n,a)=>{calls.push(n);return n==='bw_library'?[{id:COURSE,files:stored}]:null;}});
+ assert.equal(r.added.length,5);assert.equal(r.textUsed.length,5);assert.equal(r.removed.length,5);assert.deepEqual(r.heldBack,[]);assert.deepEqual(r.failed,[]);
 });
