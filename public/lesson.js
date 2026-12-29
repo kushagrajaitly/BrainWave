@@ -189,12 +189,13 @@ function priorityTags(root,profile){
  const link=aliases.find(([r])=>r.test(title));
  const base=/fluid properties|properties of fluids|units and dimensions|basic units/.test(title);
  const t=profile?.topics?.find(x=>norm(x.topic)===title||link&&x.topic===link[1]);
+ if(profile?.counted&&(!t||!t.importance)&&!base)continue;
  let label=base?'Foundation':'Limited evidence',note=base?'Prerequisite. No standalone mark allocation established.':'No separate marks verified for this heading.',tone='neutral';
  if(t?.papers&&profile.parsed&&t.importance!=='Unknown'){
  const related=link?.[2]&&t.topic===link[1];
  label=t.importance+' · '+(related?'used in ':'')+t.papers+'/'+profile.parsed+' papers';
- if(!related&&Number.isFinite(t.share))label+=' · ≈'+t.share.toFixed(1)+'%';
- note=profile.label+' · '+t.topic+' · '+(t.refs||[]).map(r=>r.paper+' Q'+r.q).join(', ')+(related?'. Application evidence only. No separate marks for pressure.':'. Historical estimate, not predicted marks.');
+ if(!related&&Number.isFinite(t.share))label+=profile.counted?' · '+t.share+'%':' · ≈'+t.share.toFixed(1)+'%';
+ note=profile.label+' · '+t.topic+' · '+(t.refs||[]).map(r=>r.paper+' Q'+r.q).join(', ')+(related?'. Application evidence only. No separate marks for pressure.':profile.counted?'Average share of past papers, not predicted marks.':'. Historical estimate, not predicted marks.');
  tone=t.importance.toLowerCase().replace(' ','-')
  }
  const tag=el('button',label,'priority '+tone);tag.type='button';tag.title=note;tag.setAttribute('aria-expanded','false');

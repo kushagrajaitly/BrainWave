@@ -91,6 +91,7 @@ Started 26 December 2026. The earlier sections describe the local app. Where the
 - Gemini Flash answers first, then Gemini Flash-Lite, then Groq. Clarify starts with Flash-Lite, to save the larger model's free quota for lessons.
 - An AI that fails the calculator twice in a row, before writing anything, hands the question to the next AI.
 - An AI gets 10 seconds to start replying before the next one takes over.
+- Marks and importance come only from a subject's precomputed weightage file (`lib/weightage.js`). Neither the AI nor the site adds up, rates or estimates them. The AI gets the whole file, or complete parts of it when its limit is too small. The page shows it as a ranked table (Kush, 29 December 2026).
 - Student pictures are sent to Gemini and not stored by BrainWave. Figures in books are stored as written descriptions, so no file storage is needed.
 - A subject is uploaded only after its files are fully prepared.
 - The site is open to anyone with the link. An invite password can be switched on later with `BW_INVITE`.

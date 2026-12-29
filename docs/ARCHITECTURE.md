@@ -34,6 +34,7 @@ The order is Gemini Flash, Gemini Flash-Lite, GPT-OSS 120B on Groq, then GPT-OSS
 | --- | --- |
 | `api/index.js` | Entry point on Vercel |
 | `lib/server.js` | Requests, streaming, calculator rounds and time limit |
+| `lib/weightage.js` | Reads the ranking tables of a weightage file for exam importance |
 | `lib/models.js` | AI services, their order and their differences |
 | `lib/budget.js` | Approximate token budgeting |
 | `lib/rag.js`, `lib/intent.js` | Topic splitting and ranking |
