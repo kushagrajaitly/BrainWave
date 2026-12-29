@@ -47,3 +47,8 @@ test('the live search path gives the AI the full ranking, and the card shows it'
   });
  }finally{await d.close();}
 });
+test('the weightage mark is hidden and other source marks stay',()=>{
+ const code=require('node:fs').readFileSync(__dirname+'/../public/lesson.js','utf8'),at=code.indexOf('function hideWeightageMarks'),hide=new Function(code.slice(at,code.indexOf('\n',at))+';return hideWeightageMarks')();
+ assert.equal(hide('| 1 | TOPIC 4.2 Jets [S0] | 23.3% [S0] | 6 of 6 [S0] |'),'| 1 | TOPIC 4.2 Jets | 23.3% | 6 of 6 |');
+ assert.equal(hide('Pumps matter **(4.2) [S0]** most [S0, S2]. See [S1].'),'Pumps matter **(4.2)** most [S2]. See [S1].');
+});

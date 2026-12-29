@@ -6,6 +6,7 @@ What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 ha
 
 ### Fixed
 - Marks, percentages and exam importance now come only from each subject's precomputed weightage file. Gemini gets the whole file. Groq has less room, so it gets complete rankings and the asked topic, and is told what is missing.
+- The source mark of the weightage file no longer fills ranking tables. The file is still named under the answer.
 - Weightage appears as a ranked table with every module or matching topic, its average share and how many papers asked it.
 - BrainWave no longer estimates importance from past papers. Quizzes and subjects without a weightage file show no numbers.
 - Clarify no longer stops with an error on numerical questions. If an AI keeps misusing the calculator, the next one takes over.
