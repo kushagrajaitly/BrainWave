@@ -14,7 +14,7 @@ BrainWave is a plain JavaScript web page and one Node.js function. It has no fra
 
 ## Switching between AI services
 
-The order is Gemini Flash, Gemini Flash-Lite, GPT-OSS 120B on Groq, then GPT-OSS 20B on Groq. A model without a key is left out. One that fails or stays silent for 30 seconds is replaced by the next, and goes to the back of the line for two minutes.
+The order is Gemini Flash, Gemini Flash-Lite, GPT-OSS 120B on Groq, then GPT-OSS 20B on Groq. A model without a key is left out. One that fails, does not start within 10 seconds, or goes silent for 30 seconds before writing anything is replaced by the next, and goes to the back of the line for two minutes.
 
 - Both services accept the OpenAI chat format, so a switch changes the address, the key and the size limits.
 - Gemini gets a larger budget. Groq's free plan allows about 8,000 tokens a minute, so its prompts are trimmed harder.

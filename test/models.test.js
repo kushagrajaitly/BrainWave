@@ -7,9 +7,9 @@ const chunk=o=>'data: '+JSON.stringify(o)+'\n\n';
 const reply=(text,reason='stop')=>new Response(chunk({choices:[{delta:{content:text},finish_reason:reason}]})+'data: [DONE]\n\n');
 const quota=()=>new Response(JSON.stringify([{error:{code:429,details:[{quotaId:'GenerateRequestsPerDayPerProjectPerModel-FreeTier'}]}}]),{status:429});
 // Runs one chat request against a scripted AI and records what each model was sent.
-async function chat(script,{keys=both,stallSeconds,...body}={}){
+async function chat(script,{keys=both,stallSeconds,firstSeconds=stallSeconds,...body}={}){
  const sent=[];let result;
- await using(createServer({getKeys:()=>keys,stallSeconds,wait:async()=>{},fetcher:async(url,o)=>{const p=JSON.parse(o.body);sent.push({url,key:o.headers.Authorization,...p});return script(p,sent.length,o.signal);}}),async url=>{
+ await using(createServer({getKeys:()=>keys,stallSeconds,firstSeconds,wait:async()=>{},fetcher:async(url,o)=>{const p=JSON.parse(o.body);sent.push({url,key:o.headers.Authorization,...p});return script(p,sent.length,o.signal);}}),async url=>{
   const r=await fetch(url+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:FLASH,fallback:true,messages:[{role:'user',content:'Explain this'}],...body})}),text=(await r.text()).trim();
   result={status:r.status,events:text.split('\n').map(JSON.parse)};
  });
@@ -75,4 +75,10 @@ test('a model that just failed is not tried first by the next question',async()=
   for(let i=0;i<2;i++)await(await fetch(url+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:FLASH,fallback:true,messages:[{role:'user',content:'Hi'}]})})).text();
  });
  assert.deepEqual(sent,[FLASH,LITE,LITE]);
+});
+test('a model gets a short wait to start and a longer one once it is replying',async()=>{
+ const slow=signal=>new Response(new ReadableStream({async start(c){const e=new TextEncoder();c.enqueue(e.encode(': working\n\n'));await new Promise(r=>setTimeout(r,300));if(!signal.aborted){c.enqueue(e.encode(chunk({choices:[{delta:{content:'Slow but fine.'},finish_reason:'stop'}]})+'data: [DONE]\n\n'));c.close();}}}));
+ const silent=signal=>new Promise((_,no)=>signal.addEventListener('abort',()=>no(signal.reason)));
+ const a=await chat((p,n,signal)=>slow(signal),{firstSeconds:.1,stallSeconds:2});assert.equal(a.text,'Slow but fine.');assert.equal(a.sent.length,1);
+ const b=await chat((p,n,signal)=>n===1?silent(signal):reply('Backup.'),{firstSeconds:.1,stallSeconds:60});assert.equal(b.text,'Backup.');assert.equal(b.sent[1].model,LITE);
 });

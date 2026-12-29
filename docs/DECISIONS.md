@@ -90,6 +90,7 @@ Started 26 December 2026. The earlier sections describe the local app. Where the
 - Course material is context for the AI only. Students cannot open or download it, and the page shows snippets of up to 160 characters.
 - Gemini Flash answers first, then Gemini Flash-Lite, then Groq. Clarify starts with Flash-Lite, to save the larger model's free quota for lessons.
 - An AI that fails the calculator twice in a row, before writing anything, hands the question to the next AI.
+- An AI gets 10 seconds to start replying before the next one takes over.
 - Student pictures are sent to Gemini and not stored by BrainWave. Figures in books are stored as written descriptions, so no file storage is needed.
 - A subject is uploaded only after its files are fully prepared.
 - The site is open to anyone with the link. An invite password can be switched on later with `BW_INVITE`.

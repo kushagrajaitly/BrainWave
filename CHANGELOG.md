@@ -6,6 +6,7 @@ What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 ha
 
 ### Fixed
 - Clarify no longer stops with an error on numerical questions. If an AI keeps misusing the calculator, the next one takes over.
+- A backup AI takes over after 10 seconds without a reply, instead of 30.
 
 ## 0.8.0 (28 December 2026)
 
