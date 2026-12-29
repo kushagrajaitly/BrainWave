@@ -2,6 +2,11 @@
 
 What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 have no saved copy here, so they are not in this repository.
 
+## Unreleased
+
+### Fixed
+- Clarify no longer stops with an error on numerical questions. If an AI keeps misusing the calculator, the next one takes over.
+
 ## 0.8.0 (28 December 2026)
 
 BrainWave becomes a website. Earlier versions ran only on a local computer.
