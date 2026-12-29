@@ -42,7 +42,7 @@ test('the live search path gives the AI the full ranking, and the card shows it'
    const r=await fetch(url+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'gemini-3.8-flash',courseId:COURSE,messages:ask('Which topics carry the most marks in the compre?')})});
    const e=(await r.text()).trim().split('\n').map(JSON.parse);
    assert.equal(e[0].profile.hit.whole,true);assert.match(e[0].lines[0],/counts 4 Compre papers/);
-   assert.ok(prompt.includes('Included: the whole file'));assert.ok(prompt.includes('TOPIC 2.6 Welds'+pad+' | LOW | 1%'));
+   assert.ok(prompt.includes('Included: the whole file'));assert.match(prompt,/Never give a combined share/);assert.match(prompt,/exactly four columns/);assert.ok(prompt.includes('TOPIC 2.6 Welds'+pad+' | LOW | 1%'));
    assert.deepEqual(e.find(x=>x.type==='sources').sources.map(s=>s.id),['S0']);
   });
  }finally{await d.close();}
