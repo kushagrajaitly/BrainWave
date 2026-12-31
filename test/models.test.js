@@ -22,7 +22,7 @@ test('the free OpenRouter models answer first, then Groq, each with its own addr
  assert.match(r.sent[0].url,/^https:\/\/openrouter\.ai\/api\/v1\//);assert.equal(r.sent[0].key,'Bearer o-key');
  assert.match(r.sent[3].url,/^https:\/\/api\.groq\.com\//);assert.equal(r.sent[3].key,'Bearer q-key');
  assert.ok(r.sent[0].max_tokens>r.sent[3].max_completion_tokens,'Groq keeps its smaller limit');
- for(const s of r.sent.slice(0,3)){assert.match(s.model,/:free$/);assert.deepEqual(s.provider,{max_price:{prompt:0,completion:0}});assert.deepEqual(s.reasoning,{effort:'medium'});assert.equal(s.reasoning_effort,undefined);}
+ for(const s of r.sent.slice(0,3)){assert.match(s.model,/:free$/);assert.deepEqual(s.provider,{max_price:{prompt:0,completion:0}});assert.deepEqual(s.reasoning,{effort:'low'});assert.equal(s.reasoning_effort,undefined);}
  assert.equal(r.sent[3].provider,undefined);
 });
 test('when the shared daily limit is used up, the other OpenRouter models are skipped',async()=>{
@@ -41,16 +41,18 @@ test('when every free quota is used up the student gets a plain message',async()
 test('a rejected OpenRouter key names the setting to fix',async()=>{
  const r=await chat(()=>new Response('[{"error":{"message":"API key not valid."}}]',{status:401}),{keys:{openrouter:'bad'}});assert.match(r.events.at(-1).error,/OPENROUTER_API_KEY/);assert.ok(!JSON.stringify(r.events).includes('bad"'));
 });
-test('pictures go only to models that see them, never to the others',async()=>{
- const r=await chat(p=>p.model===NEMO?reply('A beam.'):quota(),{image:PICTURE});
- assert.deepEqual(r.sent.map(s=>s.model),[PARTICLE,NEMO]);
- assert.deepEqual(r.sent[1].messages.at(-1).content.map(c=>c.type),['text','image_url']);assert.equal(r.sent[1].messages.at(-1).content[1].image_url.url,PICTURE);
- assert.match(r.sent[1].messages[0].content,/attached a picture/);
- const none=await chat(()=>quota(),{image:PICTURE});assert.equal(none.sent.length,2);assert.match(none.events.at(-1).error,/quota for pictures is used up/);
- const groqOnly=await chat(()=>reply('x'),{image:PICTURE,keys:{groq:'q'}});assert.equal(groqOnly.status,400);assert.equal(groqOnly.sent.length,0);
+test('a picture becomes text first, and the answering model never gets the picture',async()=>{
+ const seen=()=>Response.json({usage:{total_tokens:9},choices:[{message:{content:'A beam, load 5 kN down at the right end.\nTopic: beam bending'}}]}),keys={...both,gemini:'g'};
+ const r=await chat(p=>p.model.startsWith('gemini')?seen():reply('M = 5L'),{image:PICTURE,keys});
+ assert.deepEqual(r.sent.map(s=>s.model),['gemini-3.5-flash-lite',GLM]);assert.equal(r.sent[0].key,'Bearer g');assert.equal(r.sent[0].messages[1].content[1].image_url.url,PICTURE);
+ assert.ok(!JSON.stringify(r.sent[1]).includes('image_url'));assert.match(r.sent[1].messages.at(-1).content,/load 5 kN down/);assert.match(r.sent[1].messages[0].content,/sent a picture/);
+ assert.match(r.events.find(e=>e.type==='picture').text,/5 kN/);assert.equal(r.text,'M = 5L');
+ const backup=await chat((p,n)=>n===1?new Response('busy',{status:503}):p.model.startsWith('gemini')?seen():reply('ok'),{image:PICTURE,keys});assert.equal(backup.sent[1].model,'gemini-3.8-flash');assert.equal(backup.text,'ok');
+ const none=await chat(()=>new Response('busy',{status:503}),{image:PICTURE,keys});assert.equal(none.status,503);assert.equal(none.sent.length,2);assert.match(none.events[0].error,/could not be read/);
+ const off=await chat(()=>reply('x'),{image:PICTURE});assert.equal(off.status,400);assert.equal(off.sent.length,0);
 });
 test('only real picture data is accepted, never a link',async()=>{
- for(const image of ['https://example.com/a.png','data:text/html;base64,PGI+','data:image/svg+xml;base64,PHN2Zz4=',42,null])assert.equal((await chat(()=>reply('x'),{image})).status,400,String(image));
+ for(const image of ['https://example.com/a.png','data:text/html;base64,PGI+','data:image/svg+xml;base64,PHN2Zz4=',42,null])assert.equal((await chat(()=>reply('x'),{image,keys:{...both,gemini:'g'}})).status,400,String(image));
 });
 const call=id=>({index:0,id,type:'function',function:{name:'calculate',arguments:JSON.stringify({steps:[{name:id,expression:'2+3'}]})}});
 test('two calculator calls in one reply stay apart',async()=>{
