@@ -38,8 +38,8 @@ test('the live search path gives the AI the full ranking, and the card shows it'
   const book={id:'b'.repeat(64),name:'Book.md',relativePath:'01 Textbook/Book.md',category:'textbook',size:1,sections:1,chunks:[{label:'Page 1',text:'Rivets carry most of the load in this chapter and are the most important fasteners.'}]};
   for(const x of [weights,book])await publish(d.call,COURSE,x);
   let prompt='';const store=createSupabaseStore(d.call);
-  await using(createServer({store,getKeys:()=>({gemini:'g'}),fetcher:async(_,o)=>{prompt=JSON.parse(o.body).messages[0].content;return new Response('data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n');}}),async url=>{
-   const r=await fetch(url+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'gemini-3.8-flash',courseId:COURSE,messages:ask('Which topics carry the most marks in the compre?')})});
+  await using(createServer({store,getKeys:()=>({openrouter:'o'}),fetcher:async(_,o)=>{prompt=JSON.parse(o.body).messages[0].content;return new Response('data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n');}}),async url=>{
+   const r=await fetch(url+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'z-ai/glm-5.3:free',courseId:COURSE,messages:ask('Which topics carry the most marks in the compre?')})});
    const e=(await r.text()).trim().split('\n').map(JSON.parse);
    assert.equal(e[0].profile.hit.whole,true);assert.match(e[0].lines[0],/counts 4 Compre papers/);
    assert.ok(prompt.includes('Included: the whole file'));assert.match(prompt,/Never give a combined share/);assert.match(prompt,/exactly four columns/);assert.ok(prompt.includes('TOPIC 2.6 Welds'+pad+' | LOW | 1%'));
