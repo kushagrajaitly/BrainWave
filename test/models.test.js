@@ -64,6 +64,16 @@ test('text after a calculation starts on a new line',async()=>{
  const r=await chat((p,n)=>n===1?new Response(chunk({choices:[{delta:{content:'First.'}}]})+chunk({choices:[{delta:{tool_calls:[call('a')]},finish_reason:'tool_calls'}]})+'data: [DONE]\n\n'):reply('## Next'));
  assert.equal(r.text,'First.\n\n## Next');
 });
+const WRITTEN='<tool_call>calculate\n<arg_key>steps</arg_key>\n<arg_value>[{"name":"F","expression":"2+3"}]</arg_value>\n</tool_call>';
+const pieces=(text,reason='stop')=>new Response(text.match(/[\s\S]{1,7}/g).map((t,i,all)=>chunk({choices:[{delta:{content:t},finish_reason:i===all.length-1?reason:null}]})).join('')+'data: [DONE]\n\n');
+test('a calculator request written as text is run, not shown',async()=>{
+ const r=await chat((p,n)=>n===1?pieces('If a < b then:\n'+WRITTEN):reply('F = 5 N'));
+ assert.equal(r.text,'If a < b then:\nF = 5 N');assert.equal(JSON.parse(r.sent[1].messages.at(-1).content).results[0].value,5);
+});
+test('a model that keeps asking for the calculator still finishes the answer',async()=>{
+ const r=await chat((p,n)=>n<5?pieces(`Part ${n}. `+WRITTEN):reply('The end.'));
+ assert.equal(r.sent.length,5);assert.match(r.sent[4].messages[0].content,/calculator is not available/);assert.match(r.text,/Part 4\.[\s\S]*The end\./);assert.doesNotMatch(r.text,/tool_call|arg_/);assert.equal(r.events.at(-1).reason,'stop');
+});
 test('a running token total is counted once',async()=>{
  const r=await chat(()=>new Response([10,20,30].map(t=>chunk({choices:[{delta:{content:'x'},finish_reason:t===30?'stop':null}],usage:{total_tokens:t}})).join('')+'data: [DONE]\n\n'));
  assert.deepEqual(r.events.filter(e=>e.type==='usage'),[{type:'usage',tokens:30,model:GLM}]);

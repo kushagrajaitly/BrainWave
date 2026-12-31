@@ -10,6 +10,8 @@ What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 ha
 - The privacy note says where questions and pictures go.
 
 ### Fixed
+- A calculator request that an AI writes as text is now run instead of shown, and the lesson carries on when no calculations are left.
+- Leftover weightage marks such as "[S0 patterns]" no longer show.
 - The AI is told not to combine shares or overstate how often a topic was asked, and answer tables wrap to fit a phone.
 - Marks, percentages and exam importance now come only from each subject's precomputed weightage file. Gemini gets the whole file. Groq has less room, so it gets complete rankings and the asked topic, and is told what is missing.
 - The source mark of the weightage file no longer fills ranking tables. The file is still named under the answer.
