@@ -102,3 +102,8 @@ test('a model gets a short wait to start and a longer one once it is replying',a
  const a=await chat((p,n,signal)=>slow(signal),{firstSeconds:.1,stallSeconds:2});assert.equal(a.text,'Slow but fine.');assert.equal(a.sent.length,1);
  const b=await chat((p,n,signal)=>n===1?silent(signal):reply('Backup.'),{firstSeconds:.1,stallSeconds:60});assert.equal(b.text,'Backup.');assert.equal(b.sent[1].model,PARTICLE);
 });
+test('the calculator accepts readable names and explains a repeated one',()=>{
+ const {execute}=require('../public/calculator'),run=steps=>JSON.parse(execute({function:{name:'calculate',arguments:JSON.stringify({steps})}}));
+ assert.deepEqual(run([{name:'Net force (N)',expression:'2*3'},{name:'2nd',expression:'4'},{name:'sum',expression:'v2nd+1'}]).results.map(x=>x.value),[6,4,5]);
+ assert.match(run([{name:'F',expression:'1'},{name:'F',expression:'2'}]).error,/F is used twice/);assert.match(run([{name:'pi',expression:'3'}]).error,/taken/);
+});
