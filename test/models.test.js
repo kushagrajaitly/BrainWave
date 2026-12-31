@@ -60,6 +60,10 @@ test('two calculator calls in one reply stay apart',async()=>{
  const [turn,...results]=r.sent[1].messages.slice(-3);
  assert.deepEqual(turn.tool_calls.map(c=>c.id),['a','b']);assert.equal(results.length,2);assert.equal(r.text,'5');
 });
+test('text after a calculation starts on a new line',async()=>{
+ const r=await chat((p,n)=>n===1?new Response(chunk({choices:[{delta:{content:'First.'}}]})+chunk({choices:[{delta:{tool_calls:[call('a')]},finish_reason:'tool_calls'}]})+'data: [DONE]\n\n'):reply('## Next'));
+ assert.equal(r.text,'First.\n\n## Next');
+});
 test('a running token total is counted once',async()=>{
  const r=await chat(()=>new Response([10,20,30].map(t=>chunk({choices:[{delta:{content:'x'},finish_reason:t===30?'stop':null}],usage:{total_tokens:t}})).join('')+'data: [DONE]\n\n'));
  assert.deepEqual(r.events.filter(e=>e.type==='usage'),[{type:'usage',tokens:30,model:GLM}]);

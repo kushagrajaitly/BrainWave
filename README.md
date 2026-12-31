@@ -30,7 +30,7 @@ It is being built first for students at BITS Pilani, one course at a time.
 - **Lessons you can read and try.** Formatted equations, tables, graphs, diagrams, sliders and practice questions with hidden hints and solutions.
 - **Checked arithmetic.** The AI hands calculations to a built-in calculator, gets the results back, and then writes the explanation.
 - **Teaches the way you learn.** A few optional questions, such as which exam you are preparing for and where you usually get stuck, shape the lesson.
-- **Keeps going when a free limit runs out.** Gemini Flash answers first, then Gemini Flash-Lite, then Groq.
+- **Keeps going when a free limit runs out.** GLM 5.3 answers first, then Particle-1, Nemotron Super VL and GPT-OSS.
 
 <div align="center">
 <img src="docs/images/lesson-clarify.jpg" alt="A lesson with a boxed equation and a process diagram on the left, and the Clarify side chat on the right answering a question about the equation" width="860">
@@ -45,7 +45,7 @@ It is being built first for students at BITS Pilani, one course at a time.
 | Server | One Node.js function on Vercel, streaming its replies |
 | Search | Keyword ranking (BM25) written in SQL, with a second ranking step in JavaScript |
 | Database | Supabase Postgres, closed to the public with row level security |
-| AI | Google Gemini, with Groq as the backup |
+| AI | Free models on OpenRouter, with Groq as the backup. Google Gemini reads pictures |
 | Tests | Node's built-in test runner, with a real Postgres running in memory |
 
 The app has one runtime dependency, `pdf-parse`, plus bundled copies of MathJax and JSZip.
@@ -57,9 +57,9 @@ flowchart LR
     F[Course files on the owner's laptop] -->|text only| D[(Private Supabase database)]
     Q[Question and optional picture] --> S[Vercel function]
     D -->|matching passages| S
-    S --> G[Gemini Flash]
-    G -.busy.-> L[Gemini Flash-Lite]
-    L -.busy.-> B[Groq]
+    S --> G[GLM 5.3]
+    G -.busy.-> L[Particle-1, then Nemotron Super VL]
+    L -.busy.-> B[GPT-OSS on Groq]
     S <--> C[Calculator]
     S --> A[Lesson with maths and visuals]
 ```
@@ -75,7 +75,7 @@ More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Product decision
 
 ## Run it
 
-You need [Node.js](https://nodejs.org/) 22 or newer, a free [Supabase](https://supabase.com/) project and a [Gemini API key](https://aistudio.google.com/apikey). A [Groq key](https://console.groq.com/keys) is optional.
+You need [Node.js](https://nodejs.org/) 22 or newer, a free [Supabase](https://supabase.com/) project and an [OpenRouter key](https://openrouter.ai/settings/keys). A [Groq key](https://console.groq.com/keys) for the backup and a [Gemini key](https://aistudio.google.com/apikey) for pictures are optional.
 
 1. Clone the repository and run `npm install`.
 2. In the Supabase SQL Editor, run all of [`supabase/schema.sql`](supabase/schema.sql).
@@ -93,7 +93,7 @@ To host it, import the repository in Vercel and add the same settings there. `BW
 
 ## Privacy
 
-Questions, pictures and matching passages go to Google Gemini or Groq to write the answer. On Gemini's free plan, [Google may use them to improve its products and people may review them](https://ai.google.dev/gemini-api/terms). The site tells students this and asks them to leave out personal details.
+Questions and matching passages go to a free model through OpenRouter, or to Groq, to write the answer. Some companies that run the free models may keep what is sent and train on it. Pictures go to Google Gemini, which turns them into text. On Gemini's free plan, [Google may use them to improve its products and people may review them](https://ai.google.dev/gemini-api/terms). The site tells students this and asks them to leave out personal details.
 
 ## Tests
 

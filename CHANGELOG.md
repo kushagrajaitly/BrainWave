@@ -4,6 +4,11 @@ What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 ha
 
 ## Unreleased
 
+### Changed
+- New AI models. GLM 5.3 answers first, then Particle-1 and Nemotron Super VL, all free through OpenRouter, then GPT-OSS on Groq. A Clarify question goes to GPT-OSS first.
+- Gemini Flash-Lite now only turns pictures into text, and the main AI answers from that text. Students can open the text under the answer to check it.
+- The privacy note says where questions and pictures go.
+
 ### Fixed
 - The AI is told not to combine shares or overstate how often a topic was asked, and answer tables wrap to fit a phone.
 - Marks, percentages and exam importance now come only from each subject's precomputed weightage file. Gemini gets the whole file. Groq has less room, so it gets complete rankings and the asked topic, and is told what is missing.
