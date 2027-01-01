@@ -12,6 +12,7 @@ What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 ha
 - The privacy note says where questions and pictures go.
 
 ### Fixed
+- "Chapter 2" now means the textbook chapter and is matched to the module that teaches it, so its weightage and course material show up.
 - A calculator request that an AI writes as text is now run instead of shown, and the lesson carries on when no calculations are left.
 - Leftover weightage marks such as "[S0 patterns]" no longer show.
 - The AI is told not to combine shares or overstate how often a topic was asked, and answer tables wrap to fit a phone.
