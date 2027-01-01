@@ -5,6 +5,7 @@ What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 ha
 ## Unreleased
 
 ### Changed
+- Answers no longer show the retrieved source excerpts, the calculation results or source marks such as "[S2]". The course search and the calculation checks still run.
 - Before each new lesson, BrainWave asks three questions about that topic. It no longer reuses old answers or assumes Compre.
 - Answers appear block by block while they are written, and Clarify answers sentence by sentence. Clarify opens with a short slide.
 - New AI models. GLM 5.3 answers first, then Particle-1 and Nemotron Super VL, all free through OpenRouter, then GPT-OSS on Groq. A Clarify question goes to GPT-OSS first.

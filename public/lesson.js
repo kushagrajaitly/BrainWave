@@ -49,9 +49,9 @@ function respond(note='',skip=false){
  if(i.start)submit(true);else message('assistant',prefs.length?'Preferences saved.':'Preferences unchanged.')
 }
 // The weightage file is already named under the answer, so its mark is not repeated in the text.
-function hideWeightageMarks(s){return s.replace(/[ \t]*\[([^\]\n]*\bS0\b[^\]\n]*)\]/g,(all,ids)=>{if(/^\s*S0\b(?!\s*[,;]\s*S\d)[^,;]{1,40}$/.test(ids))return '';if(!/^\s*S\d+(?:\s*[,;]\s*S\d+)*\s*$/.test(ids))return all;const rest=ids.match(/S\d+/g).filter(x=>x!=='S0');return rest.length?' ['+rest.join(', ')+']':''})}
+function hideSourceMarks(s){return s.replace(/[ \t]*\[\s*S\d+\b(?:\s*[,;]\s*S\d+\b)*(?:[^\]\n,;]{1,40})?\]/g,'')}
 function cleanReply(raw){
- raw=hideWeightageMarks(raw);
+ raw=hideSourceMarks(raw);
  const vars=Object.create(null);
  function convert(s){
  let d;try{d=JSON.parse(s)}catch{return ''}
