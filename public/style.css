@@ -48,7 +48,7 @@ dialog button,#clarify,.complete{padding:7px 12px;border-radius:12px;font-size:1
 .content details{margin:12px 0}
 .content summary{color:#acbcd1;cursor:pointer}
 @media(max-width:580px){body:not(.home) .composer-stack{grid-template-columns:minmax(0,1fr) auto}body:not(.home) #resource-button-label{display:none}.controls{gap:0}.controls>*{font-size:11px!important}#prompt{min-width:0}.content table{min-width:0}}
-@media(prefers-reduced-motion:no-preference){.message,.content>p:last-child{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:.35}to{opacity:1}}}
+@media(prefers-reduced-motion:no-preference){.message{animation:arrive .28s ease-out}@keyframes arrive{from{opacity:.35}to{opacity:1}}}
 .weight-card .weight-topic{padding:4px 0;grid-template-columns:1fr auto auto;line-height:1.35}
 .weight-card .weight-topic small{grid-column:auto}
 .weight-card details,.message .content .weight-card details{font-size:13px;margin:5px 0;color:#a4b2c5}

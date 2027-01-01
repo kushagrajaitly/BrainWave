@@ -2,28 +2,31 @@
 const originalHint=input.placeholder,side=$('#aside'),hand=$('#clarify');
 let interview=null,context="",selectionText="";
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
-function personalise(text,start){
+const examIn=t=>/mid.?sem/i.test(t)?'midsem':/\bcompre/i.test(t)?'compre':'';
+async function personalise(text,start){
  if(start){message('user',text);input.value=''}
  panel.hidden=true;
- const qs=[];
- if(!/compre\b|mid.?sem/i.test(text))qs.push(['Which exam are you preparing for?',['Compre','Midsem','Learning for understanding']]);
- if(!/from scratch|beginner/i.test(text))qs.push(['How familiar are you with the prerequisites?']);
- qs.push(/flow|cycle|beam|force|numerical|buoy|stress|fluid|reynold/i.test(text+' '+currentCourse()?.name)?['Where do you usually get stuck?',['Choosing a formula','Calculations','Concepts']]:['Would real-life examples help?',['Yes','Only if needed','No']]);
- interview={text,start,qs,exam:/mid.?sem/i.test(text)?'midsem':'compre',draft:input.value};input.value='';askAll()
+ const topic=text||chosen.topic||currentCourse()?.name||'',named=examIn(text)||(start&&history.length?chosen.exam:''),{content}=message('assistant');
+ const i=interview={text,start,topic,content,qs:[],exam:named,draft:input.value,wait:new AbortController()};input.value='';
+ content.append(el('span','Thinking about what to ask…','thinking'));scrollEnd();
+ let found=null;
+ try{const r=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.any([i.wait.signal,AbortSignal.timeout(18000)]),body:JSON.stringify({mode:'questions',model:model.value,courseId:coursesSelect.value,...(named?{exam:named}:{}),messages:[{role:'user',content:topic||'General study'}]})});if(r.ok)found=await r.json()}catch{}
+ if(interview!==i)return;
+ if(found?.tokens)count('Questions',found);
+ if(!named)i.qs.push(['Which exam is this for?',['Compre','Midsem','Just to understand it']]);
+ for(const {q,choices} of found?.questions||[])if(i.qs.length<3)i.qs.push([q,choices]);
+ if(!i.qs.length)i.qs.push(['How well do you know this already?',['New to me','Seen it in class','Confident']]);
+ content.replaceChildren();askAll()
 }
 // Every question sits in one card. Each is optional, and one button sends them together.
 function askAll(){
- const i=interview,{content}=message('assistant'),card=el('form','','questions');i.card=card;i.picked=i.qs.map(()=>'');
+ const i=interview,{content}=i,card=el('form','','questions');i.card=card;i.picked=i.qs.map(()=>'');
  i.qs.forEach(([q,choices],n)=>{
  const set=el('fieldset'),row=el('div','','chips');set.append(el('legend',q),row);card.append(set);
- if(choices)for(const c of choices){
+ for(const c of choices){
  const b=el('button',c);b.type='button';b.setAttribute('aria-pressed','false');
  b.onclick=()=>{i.picked[n]=i.picked[n]===c?'':c;row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===i.picked[n])))};
  row.append(b)
- }else{
- const range=el('input'),label=el('output','Slide to choose');range.type='range';range.min=0;range.max=4;range.value=2;range.setAttribute('aria-label',q);
- range.oninput=range.onclick=()=>{i.picked[n]=label.textContent=['From scratch','A little','Know the basics','Comfortable','Very confident'][range.value];range.setAttribute('aria-valuetext',label.textContent);label.className='set'};
- row.append(range,label)
  }
  });
  const actions=el('div','','question-actions'),go=el('button',i.start?'Start learning':'Save','primary'),skip=el('button','Skip?','skip');
@@ -33,14 +36,15 @@ function askAll(){
 }
 // note: text typed in the composer instead of, or as well as, the card.
 function respond(note='',skip=false){
- const i=interview;if(!i)return;interview=null;
+ const i=interview;if(!i)return;interview=null;i.wait.abort();
+ if(!i.card){i.card=el('span');i.content.replaceChildren(i.card);i.picked=[]}
  const answers=skip?[]:i.qs.map(([q],n)=>i.picked[n]&&[q,i.picked[n]]).filter(Boolean);
  if(answers.length){const sum=el('dl','','answers');for(const [q,v] of answers)sum.append(el('dt',q),el('dd',v));i.card.replaceWith(sum)}
  else i.card.replaceWith(el('span',note?'Noted.':'Skipped.','muted'));
  if(note)message('user',note);
- if(/mid.?sem/i.test(answers.map(x=>x[1]).join(' ')+' '+note))i.exam='midsem';
- const prefs=[note.slice(0,110),...answers.map(x=>x.join(' '))].filter(Boolean);
- if(prefs.length)localStorage.setItem(profileKey(),JSON.stringify({exam:i.exam,preferences:prefs.join(' ').slice(0,250),answers:[...answers,...(note?[['You added',note.slice(0,110)]]:[])]}));
+ const told=examIn(answers.map(x=>x[1]).join(' ')+' '+note)||i.exam;
+ const prefs=[note.slice(0,200),...answers.map(([q,v])=>q+' '+v+'.')].filter(Boolean);
+ if(i.start||prefs.length)chosen={topic:i.topic,...(told?{exam:told}:{}),preferences:prefs.join(' ').slice(0,700),answers:[...answers,...(note?[['You added',note.slice(0,200)]]:[])]};
  input.placeholder=originalHint;input.value=i.start?i.text:i.draft;
  if(i.start)submit(true);else message('assistant',prefs.length?'Preferences saved.':'Preferences unchanged.')
 }
@@ -64,24 +68,16 @@ function cleanReply(raw){
  .replace(/^\s*\{\s*"(?:steps|result|results)"[^\n]*$/gm,s=>convert(s))
  .trim()
 }
-function showLesson(target,raw,prompt){
+function showLesson(target,raw,prompt,stream){
  const text=cleanReply(raw);
- present(target,text||'I couldn’t verify that calculation. Please try again.');
+ if(stream?.begun)stream.finish(raw);
+ else{present(target,text||'I couldn’t verify that calculation. Please try again.');stream?.show([...target.children])}
  priorityTags(target,target.exam);
  if(!target.querySelector('figure,.visual-card svg')){
  const pattern=/buoy|archimedes|sink|float|submerged|flat.plate|boundary.layer|pipe flow|flow in a pipe|water jet|jet impact|hydrostatic|fluid statics|bernoulli/i;
  const anchor=[...target.querySelectorAll('p,h2,h3,h4')].find(p=>pattern.test(p.textContent));const first=(anchor?.nextElementSibling?.matches('p')&&anchor.matches('h2,h3,h4')?anchor.nextElementSibling:anchor)||target.querySelector('p,h2,.math-block');
  const topic=(anchor?.textContent||prompt+' '+text).match(pattern)?.[0]||(/module\s*2\b/i.test(prompt)&&/fluid mechanics/i.test(currentCourse()?.name)?'hydrostatic':'');
  if(topic&&first)first.after(/plate|boundary/i.test(topic)?BWVisual.render({type:'plate'}):illustrate(topic))
- }
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- let delay=0;
- for(const p of target.querySelectorAll(':scope > p')){
- if(p.children.length||p.textContent.length<95)continue;
- const pieces=p.textContent.match(/(?:\S+\s*){1,12}/g)||[];
- p.replaceChildren(...pieces.map(x=>el('span',x,'phrase')))
- }
- for(const child of target.querySelectorAll(':scope > :not(p:has(.phrase)), :scope > p > .phrase')){child.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:350,delay,fill:'backwards',easing:'ease-out'});delay+=Math.min(450,130+child.textContent.length*1.3);delay=Math.min(delay,6000)}
  }
 }
 const draft=$('#doubt'),log=$('#reply'),bodyLog=el('div'),launcher=$('#resume');
@@ -96,7 +92,10 @@ function clearThreads(){
  run?.abort();run=null;turns=[];detach();closeSide();draft.value='';bodyLog.replaceChildren();$('#ask button').disabled=false
 }
 function reveal(){
+ const opening=side.hidden;
  side.hidden=false;hand.hidden=true;document.body.classList.add('clarifying');launcher.setAttribute('aria-expanded','true');
+ // A short slide: from the side on a computer, from below on a phone.
+ if(opening&&!matchMedia('(prefers-reduced-motion: reduce)').matches)side.animate([{opacity:0,transform:innerWidth<=800?'translateY(56px)':'translateX(48px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'});
  draft.focus({preventScroll:true})
 }
 launcher.onclick=reveal;
@@ -147,7 +146,7 @@ $('#ask').onsubmit=async e=>{
  const resp=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({mode:'clarify',model:'openai/gpt-oss-120b',fallback:true,courseId:coursesSelect.value,messages:[...turns.slice(-10),{role:'user',content}]})});
  if(!resp.ok)throw Error((await resp.json()).error);let answer='';
  for(const line of (await resp.text()).trim().split('\n')){const x=JSON.parse(line);if(x.type==='usage')count('Clarify',x);if(x.type==='text')answer+=x.text;if(x.type==='error')throw Error(x.error)}
- if(ac.signal.aborted)return;answer=cleanReply(answer)||'Please rephrase that question.';BWRender.render(out,answer,{allowVisuals:false});
+ if(ac.signal.aborted)return;answer=cleanReply(answer)||'Please rephrase that question.';BWRender.render(out,answer,{allowVisuals:false});BWStream.sentences(out);
  turns.push({role:'user',content:selected?'Selected: '+selected.quote.slice(0,800)+'\nQuestion: '+q:q},{role:'assistant',content:answer})
  }catch(err){if(ac.signal.aborted)return;out.textContent=explain(err);if(!draft.value)draft.value=q}finally{if(run===ac){run=null;$('#ask button').disabled=false;log.scrollTop=log.scrollHeight}}
 };

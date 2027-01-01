@@ -5,6 +5,8 @@ What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 ha
 ## Unreleased
 
 ### Changed
+- Before each new lesson, BrainWave asks three questions about that topic. It no longer reuses old answers or assumes Compre.
+- Answers appear block by block while they are written, and Clarify answers sentence by sentence. Clarify opens with a short slide.
 - New AI models. GLM 5.3 answers first, then Particle-1 and Nemotron Super VL, all free through OpenRouter, then GPT-OSS on Groq. A Clarify question goes to GPT-OSS first.
 - Gemini Flash-Lite now only turns pictures into text, and the main AI answers from that text. Students can open the text under the answer to check it.
 - The privacy note says where questions and pictures go.

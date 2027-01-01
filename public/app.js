@@ -45,7 +45,7 @@ async function check(){
 async function submit(ready=false){
  const text=input.value.trim()||(BWPhoto.current()&&!interview&&!$('#inspect').checked?'Explain this picture.':'');if(interview&&text)return respond(text);if(!text||controller||resourceBusy)return;
  if(!configured||$('#inspect').checked)return explore(text);
- if(!ready&&!history.length&&!localStorage.getItem(profileKey())&&/teach|study|learn|module|revise|explain|compare/i.test(text))return personalise(text,true);
+ if(!ready&&!BWPhoto.current()&&newLesson(text))return personalise(text,true);
  list.querySelectorAll('.retry').forEach(b=>b.remove());
  const requestMessages=[...history.slice(-20),{role:'user',content:text}];
  panel.hidden=true;manage.setAttribute('aria-expanded','false');
@@ -54,8 +54,9 @@ async function submit(ready=false){
  if(photo&&!resuming&&mine&&!mine.querySelector('.photo'))mine.append(BWPhoto.thumbnail(photo));
  input.value='';const {node,content}=message('assistant');thinking(node,true);scrollEnd();
  controller=new AbortController();setBusy(true);let answer='',finished=false,reason=null,renderTimer=null;
- function scheduleRender(){if(!content.children.length){content.innerHTML='<span class="thinking">Preparing your explanation…</span>'}}
- function finishRender(){thinking(node,false);if(answer.trim())showLesson(content,answer,text)}
+ const stream=BWStream.lesson(content,{clean:cleanReply});
+ function scheduleRender(){if(!content.children.length){content.innerHTML='<span class="thinking">Preparing your explanation…</span>'}stream.push(answer)}
+ function finishRender(){thinking(node,false);if(answer.trim())showLesson(content,answer,text,stream)}
   try{
   const response=await request('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fallback:true,resume:resuming,...(photo?{image:photo}:{}),planner:$('#planner').checked,...profile(),model:model.value,messages:requestMessages,courseId:coursesSelect.value}),signal:controller.signal});
   if(!response.ok){const data=await response.json();throw new Error(data.error||'Request failed.');}
@@ -71,7 +72,7 @@ async function submit(ready=false){
 $('#composer').addEventListener('submit',e=>{e.preventDefault();submit();});
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit();}});
 stop.addEventListener('click',()=>controller?.abort());
-function resetChat(){if(controller)return;interview=null;BWPhoto.clear();input.placeholder=originalHint;clearThreads();history=[];$('#clarify').hidden=true;list.querySelectorAll('.message').forEach(n=>n.remove());welcome.hidden=false;if(!document.body.classList.contains('home'))BWOcta.enter();input.value='';input.focus({preventScroll:true});}
+function resetChat(){if(controller)return;interview=null;chosen={};BWPhoto.clear();input.placeholder=originalHint;clearThreads();history=[];$('#clarify').hidden=true;list.querySelectorAll('.message').forEach(n=>n.remove());welcome.hidden=false;if(!document.body.classList.contains('home'))BWOcta.enter();input.value='';input.focus({preventScroll:true});}
 newChat.addEventListener('click',resetChat);
 document.querySelectorAll('.example').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;input.focus();}));
 check();
@@ -79,14 +80,22 @@ check();
 const tools=document.querySelector('.controls');
 $('.composer-stack').append(tools);$('header').replaceWith($('.brand'));
 tools.insertAdjacentHTML('beforeend','<label><input type="checkbox" id="inspect"> Sources only</label><button id="stats" aria-label="Settings and usage">⚙</button>');
-const profileKey=()=> 'bw-profile-'+coursesSelect.value;
-const saved=()=>JSON.parse(localStorage.getItem(profileKey())||'{}');
-const profile=()=>{const {exam,preferences}=saved();return exam?{exam,preferences}:{}};
+// Answers last for one chat, so a new chat never assumes an exam or a topic.
+let chosen={};
+for(const k of Object.keys(localStorage))if(k.startsWith('bw-profile-'))localStorage.removeItem(k);
+const saved=()=>chosen;
+const profile=()=>{const {exam,preferences}=chosen;return {...(exam?{exam}:{}),...(preferences?{preferences}:{})}};
+// Ask before the first lesson of a chat, and again when the student moves to another topic.
+const topicWords=t=>new Set((t.toLowerCase().match(/[a-z]{4,}|\d+/g)||[]).filter(w=>!/^(?:teach|study|learn|revise|revision|explain|compare|module|chapter|please|about|with|from|scratch|compre|comprehensive|midsem|exam|want|understand|prepare|next|this|that|what|lesson|topic)$/.test(w)));
+function newLesson(text){
+ if(!history.length)return /teach|study|learn|module|chapter|revis|explain|compare|understand|prepare/i.test(text);
+ const words=topicWords(text);return /\b(?:teach|study|learn|revise)\b/i.test(text)&&words.size>0&&![...words].some(w=>topicWords(chosen.topic||'').has(w));
+}
 function count(kind,d){const k='bw-'+kind;localStorage.setItem(k,String(Number(localStorage.getItem(k)||0)+d.tokens))}
 $('#stats').onclick=()=>{
  const p=saved(),pairs=(box,rows)=>{box.replaceChildren();for(const [k,v] of rows){const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=k;d.textContent=v;box.append(t,d)}};
  const box=document.createElement(p.answers?.length?'dl':'p');
- if(p.answers?.length){box.className='answers';pairs(box,p.answers)}else box.textContent=p.preferences||'None saved yet. BrainWave asks before your first lesson.';
+ if(p.answers?.length){box.className='answers';pairs(box,p.answers)}else box.textContent=p.preferences||'None in this chat yet. BrainWave asks before each new lesson.';
  $('#prefs').replaceChildren(box);$('#forget').hidden=!p.preferences;
  $('#progress').textContent=localStorage.getItem('coverage-'+coursesSelect.value)||'Nothing marked complete yet. Use “Mark module complete” under a lesson’s exam importance.';
  pairs($('#counts'),[['Lessons','Lessons'],['Clarify','Clarify'],['Pictures','Pictures'],['Search','Routing']].map(([k,id])=>[k,Number(localStorage.getItem('bw-'+id)||0).toLocaleString()+' tokens']));
@@ -94,7 +103,7 @@ $('#stats').onclick=()=>{
 $('#settings').addEventListener('click',e=>{if(e.target===$('#settings'))$('#settings').close()});
 $('#dismiss').onclick=()=>$('#settings').close();
 $('#edit').onclick=()=>{$('#settings').close();if(!controller&&!interview)personalise('',false)};
-$('#forget').onclick=()=>{localStorage.removeItem(profileKey());$('#settings').close()};
+$('#forget').onclick=()=>{chosen={topic:chosen.topic};$('#settings').close()};
 function present(target,text){
  const slides=text.split(/(?=^## Module \d+\b)/im).filter(s=>s.trim());
  const intro=slides.length&& !/^## Module /i.test(slides[0])?slides.shift():'';
