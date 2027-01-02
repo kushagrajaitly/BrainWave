@@ -6,9 +6,9 @@ const HOME='/admin/diagram-lab',PASS='made-up-test-password';
 const right=()=>{const out=[];for(const wet of ['left','right'])for(const rise of ['right','left'])for(const [angle,length,depth] of [[30,2,0],[60,3,1],[45,4,2]])out.push({wet,rise,angle,length,depth});return [...out,null,null,null];};
 const model=(content,{sent=[],left=40,status=200,finish='stop'}={})=>async(url,o)=>{
  if(url.endsWith('/key'))return Response.json({data:{free_model_daily_requests:{remaining:left}}});
- sent.push(JSON.parse(o.body));return status===200?Response.json({choices:[{message:{content},finish_reason:finish}],usage:{prompt_tokens:900,completion_tokens:700,total_tokens:1600}}):new Response('no',{status});
+ sent.push(JSON.parse(o.body));return status===200?Response.json({choices:[{message:{content},finish_reason:finish}],usage:{prompt_tokens:900,completion_tokens:700,total_tokens:1600}}):new Response('refused, key was k-secret',{status});
 };
-const start=(fetcher,env={BW_DIAGRAM_LAB:PASS},more={})=>{const getKeys=()=>({openrouter:'k'});return createServer({fetcher,getKeys,lab:createLab({fetcher,getKeys,env:()=>env,...more})});};
+const start=(fetcher,env={BW_DIAGRAM_LAB:PASS},more={})=>{const getKeys=()=>({openrouter:'k-secret'});return createServer({fetcher,getKeys,lab:createLab({fetcher,getKeys,env:()=>env,...more})});};
 const post=(url,path,body,headers={})=>fetch(url+HOME+path,{method:'POST',headers:{'Content-Type':'application/json',Origin:url,...headers},body:JSON.stringify(body)});
 async function enter(url){const r=await post(url,'/enter',{password:PASS});assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0];}
 const ticket=async(url,Cookie)=>(await (await fetch(url+HOME,{headers:{Cookie}})).text()).match(/data-ticket="([^"]+)"/)[1];
@@ -62,7 +62,7 @@ test('wrong answers are withheld and count as failures',async()=>{
 });
 test('malformed, cut-off or refused answers fail closed without a retry',async()=>{
  for(const [content,options] of [['Sorry, no.',{}],['[1,2]',{}],['{"a":1}',{}],['[{"wet":',{finish:'length'}],['',{}],['x',{status:429}],['x',{status:500}]]){
-  const sent=[];await using(start(model(content,{...options,sent})),async url=>{const r=await run(url);assert.ok(r.error);assert.equal(r.results,undefined);assert.equal(sent.length,1);});
+  const sent=[];await using(start(model(content,{...options,sent})),async url=>{const r=await run(url);assert.ok(r.error);assert.equal(r.results,undefined);assert.doesNotMatch(JSON.stringify(r),/k-secret/);if(options.status===429)assert.match(r.error,/busy/);assert.equal(sent.length,1);});
  }
 });
 test('nothing is sent when few free requests are left or the number is unknown',async()=>{
