@@ -16,7 +16,7 @@ const run=async url=>(await post(url,'/run',{ticket:await ticket(url)})).json();
 test('the lab exists only on its own preview, or locally when switched on',async()=>{
  const none=()=>assert.fail('no call expected');
  for(const env of [{},{BW_DIAGRAM_LAB:'0'},{VERCEL:'1',VERCEL_ENV:'production',VERCEL_GIT_COMMIT_REF:'main',BW_DIAGRAM_LAB:'1'},{VERCEL:'1',VERCEL_ENV:'production',VERCEL_GIT_COMMIT_REF:'diagram-lab'},{VERCEL:'1',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'other',BW_DIAGRAM_LAB:'1'}])await using(start(none,env),async url=>{
-  for(const path of ['','/lab.js','/other'])assert.equal((await fetch(url+HOME+path)).status,404,path);
+  for(const path of ['','/lab.js','/lesson','/lesson.js','/other'])assert.equal((await fetch(url+HOME+path)).status,404,path);
   assert.equal((await post(url,'/run',{})).status,404);
  });
  await using(start(none,{VERCEL:'1',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'diagram-lab'}),async url=>assert.equal((await fetch(url+HOME)).status,200));
@@ -69,6 +69,26 @@ test('a fenced answer is read, and the alternative text says which way the water
 test('stray characters around a complete list are ignored and reported, but a broken list still fails',async()=>{
  await using(start(model(JSON.stringify(right())+'}’')),async url=>{const r=await run(url);assert.equal(r.stats.drawn,12);assert.equal(r.stats.extra,true);});
  for(const bad of [JSON.stringify(right())+' ['+'1]',JSON.stringify(right()).slice(0,-6)+']'])await using(start(model(bad)),async url=>assert.ok((await run(url)).error));
+});
+const stream=(text,{finish='stop',sent=[]}={})=>async(url,o)=>{
+ if(url.endsWith('/key'))return Response.json({data:{free_model_daily_requests:{remaining:40}}});
+ sent.push(JSON.parse(o.body));const lines=text.match(/[\s\S]{1,40}/g).map(t=>'data: '+JSON.stringify({choices:[{delta:{content:t}}]})).concat('data: '+JSON.stringify({choices:[{delta:{},finish_reason:finish}],usage:{prompt_tokens:10,completion_tokens:20,total_tokens:30}}),'data: [DONE]');
+ return new Response(lines.join('\n\n')+'\n\n');
+};
+const fence=v=>'```brainwave\n'+(typeof v==='string'?v:JSON.stringify(v))+'\n```\n';
+test('a lesson draws valid gates, refuses bad ones, and counts pictures it cannot draw',()=>{
+ const gate={type:'gate',title:'Sloping gate',wet:'left',rise:'right',angle:60,length:3,depth:1},sent=[];
+ const text='## Gates\nWater pushes.\n\n'+fence(gate)+'More.\n'+fence({...gate,angle:90})+fence({...gate,extra:1})+fence('{"type":"gate",')+fence({type:'missing',title:'L gate'})+fence({type:'diagram',nodes:[]})+fence({type:'practice',title:'Try'})+'End.';
+ return using(start(stream(text,{sent}),undefined,{material:async()=>'made-up material'}),async url=>{
+  const r=await (await post(url,'/lesson',{ticket:await ticket(url)})).json();
+  assert.deepEqual(r.count,{gates:4,drawn:1,withheld:4,missing:1,otherVisuals:0,practice:1});
+  assert.equal(r.cut,'');assert.equal(r.stats.usage.total_tokens,30);assert.match(r.pieces.find(p=>p.kind==='gate').alt,/67\.66 kN/);
+  assert.equal(r.lesson,text);assert.equal(sent.length,1);assert.match(sent[0].messages[1].content,/made-up material/);assert.equal(sent[0].tools,undefined);assert.equal(sent[0].model,'z-ai/glm-5.3:free');
+ });
+});
+test('a lesson that stops early says so, and none is sent without course material',async()=>{
+ await using(start(stream('Half a lesson',{finish:'length'}),undefined,{material:async()=>'x'}),async url=>assert.match((await (await post(url,'/lesson',{ticket:await ticket(url)})).json()).cut,/length/));
+ const sent=[];await using(start(stream('x',{sent})),async url=>assert.match((await (await post(url,'/lesson',{ticket:await ticket(url)})).json()).error,/library/));assert.equal(sent.length,0);
 });
 test('student pages and chat do not mention the lab',async()=>{
  const fs=require('node:fs');for(const f of fs.readdirSync(__dirname+'/../public').filter(f=>/\.(js|html|css)$/.test(f)))assert.doesNotMatch(fs.readFileSync(__dirname+'/../public/'+f,'utf8'),/admin\/diagram-lab/,f);
