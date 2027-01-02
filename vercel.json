@@ -7,7 +7,7 @@
     "api/index.js": {
       "maxDuration": 300,
       "supportsCancellation": true,
-      "includeFiles": "lib/teaching-prompt.txt"
+      "includeFiles": "lib/{teaching-prompt.txt,lab/**}"
     }
   },
   "crons": [
@@ -16,7 +16,9 @@
     { "path": "/api/awake?run=3", "schedule": "0 18 * * *" }
   ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" }
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/admin/diagram-lab", "destination": "/api/index" },
+    { "source": "/admin/diagram-lab/(.*)", "destination": "/api/index" }
   ],
   "headers": [
     {

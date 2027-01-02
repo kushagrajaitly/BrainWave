@@ -11,7 +11,7 @@ function createLocalServer(handler){
  return http.createServer((req,res)=>{
   for(const {key,value} of headers[0].headers)res.setHeader(key,value);
   const route=req.url.split('?')[0];
-  if(route.startsWith('/api/'))return handler(req,res);
+  if(route.startsWith('/api/')||route.startsWith('/admin/'))return handler(req,res);
   let file;try{file=path.join(PUBLIC,decodeURIComponent(route==='/'?'/index.html':route));}catch{file='';}
   if(req.method!=='GET'||!file.startsWith(PUBLIC+path.sep)||!TYPES[path.extname(file)]||!fs.existsSync(file)){res.writeHead(404);return res.end('Not found');}
   res.writeHead(200,{'Content-Type':TYPES[path.extname(file)],'Cache-Control':'no-store'});fs.createReadStream(file).pipe(res);

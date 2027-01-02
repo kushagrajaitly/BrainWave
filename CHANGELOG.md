@@ -4,6 +4,9 @@ What changed in each version of BrainWave, newest first. Versions 0.2 and 0.4 ha
 
 ## Unreleased
 
+### Added
+- A private page for testing a new diagram engine, switched off unless `BW_DIAGRAM_LAB` is set. It never opens on the live site, and lessons do not use it.
+
 ### Changed
 - Answers no longer show the retrieved source excerpts, the calculation results or source marks such as "[S2]". The course search and the calculation checks still run.
 - Before each new lesson, BrainWave asks three questions about that topic. It no longer reuses old answers or assumes Compre.

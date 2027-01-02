@@ -17,3 +17,9 @@ BrainWave Upload/
 
 node_modules/
 *.log
+
+# Output of lib/lab/bench.mjs
+/offline.html
+/offline.json
+/live.html
+/live.json

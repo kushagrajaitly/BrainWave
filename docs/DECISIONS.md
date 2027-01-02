@@ -95,3 +95,12 @@ Started 26 December 2026. The earlier sections describe the local app. Where the
 - Student pictures are sent to Gemini and not stored by BrainWave. Figures in books are stored as written descriptions, so no file storage is needed.
 - A subject is uploaded only after its files are fully prepared.
 - The site is open to anyone with the link. An invite password can be switched on later with `BW_INVITE`.
+
+## Private diagram lab
+Requested by Kush on 2 January 2027 as a private, admin-only test. It is not part of lessons, and must not be until Kush approves it.
+- The AI only reads the question and returns a few values. The site's own code checks them, works out the physics and draws the picture, so the AI never draws or writes picture code.
+- The first version covers one flat rectangular gate under still water. It draws the water side, the slope, the centroid, the centre of pressure and the resultant force.
+- The page is `/admin/diagram-lab`, with its code in `lib/lab.js` and `lib/lab/`. The site has no accounts, so `BW_DIAGRAM_LAB` is both the switch and the owner's password (16 characters or more). Without it the page does not exist. It also never opens on the live site (`VERCEL_ENV=production`), only on previews and locally.
+- One click sends one fixed request to the first free model, with no retry and no backup model. Nothing is sent when 10 or fewer of the day's free requests are left. The one-at-a-time rule and used tickets are kept in memory, so they hold within one server instance only.
+- Answers that do not match the held-back key are withheld and count as failures. A perfect score in `node lib/lab/bench.mjs` proves only the drawing code, because it uses known answers.
+- To roll back, remove `BW_DIAGRAM_LAB` and redeploy, or revert the lab commit.
