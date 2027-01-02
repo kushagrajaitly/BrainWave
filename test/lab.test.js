@@ -66,6 +66,10 @@ test('only one test runs at a time',()=>{
 test('a fenced answer is read, and the alternative text says which way the water pushes',()=>using(start(model('```json\n'+JSON.stringify(right())+'\n```')),async url=>{
  const r=await run(url);assert.equal(r.stats.drawn,12);assert.match(r.results[0].alt,/Water on the left.*slopes up to the right at 30°.*towards the right with 9\.81 kN.*66\.7%/);
 }));
+test('stray characters around a complete list are ignored and reported, but a broken list still fails',async()=>{
+ await using(start(model(JSON.stringify(right())+'}’')),async url=>{const r=await run(url);assert.equal(r.stats.drawn,12);assert.equal(r.stats.extra,true);});
+ for(const bad of [JSON.stringify(right())+' ['+'1]',JSON.stringify(right()).slice(0,-6)+']'])await using(start(model(bad)),async url=>assert.ok((await run(url)).error));
+});
 test('student pages and chat do not mention the lab',async()=>{
  const fs=require('node:fs');for(const f of fs.readdirSync(__dirname+'/../public').filter(f=>/\.(js|html|css)$/.test(f)))assert.doesNotMatch(fs.readFileSync(__dirname+'/../public/'+f,'utf8'),/admin\/diagram-lab/,f);
  await using(createLocalServer(createHandler({getKeys:()=>({openrouter:'k'})})),async url=>{assert.equal((await fetch(url+HOME)).status,404);assert.deepEqual(Object.keys(await (await fetch(url+'/api/status')).json()),['configured','pictures','library','access','models']);});
